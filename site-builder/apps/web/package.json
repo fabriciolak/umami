@@ -1,0 +1,29 @@
+{
+  "name": "@sb/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@sb/examples": "workspace:*",
+    "@sb/ops": "workspace:*",
+    "@sb/renderer": "workspace:*",
+    "@sb/schema": "workspace:*",
+    "@sb/style": "workspace:*",
+    "lucide-react": "^1.0.0",
+    "next": "^16.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "5.9.3"
+  }
+}
