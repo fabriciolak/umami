@@ -15,6 +15,8 @@ Este diretório organiza a ideia em documentos que dá para discutir, cortar e t
 | [08-roadmap.md](08-roadmap.md) | Fases, ordem de construção, riscos e decisões em aberto |
 | [09-infraestrutura.md](09-infraestrutura.md) | Cloudflare por cliente, onde guardar cada coisa, exportação e contrato |
 
+Aviso: os documentos 02 a 07 descrevem a primeira proposta, com o site guardado como árvore JSON. A decisão mudou para HTML como fonte (ver `00-visao.md`); o que eles dizem sobre slots, modo cliente, publicação e eventos continua valendo como ideia.
+
 ## A ideia em uma frase
 
 A IA monta o primeiro rascunho do site como uma árvore de componentes validada; o usuário ajusta essa mesma árvore num editor visual; o site publicado é só uma renderização dela.

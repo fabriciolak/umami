@@ -1,0 +1,3483 @@
+{
+  "generatedAt": "2026-11-27T18:07:20.667Z",
+  "source": "ui-ux-pro-max + MagicUI + Uiverse curated",
+  "counts": {
+    "palettes": 194,
+    "typography": 74,
+    "cards": 8,
+    "buttons": 8,
+    "uxGuidelines": 80
+  },
+  "palettes": [
+    {
+      "id": "pal-1",
+      "name": "SaaS (General)",
+      "accent": "#2563EB",
+      "secondary": "#EA580C",
+      "bg": "#F8FAFC",
+      "ink": "#1E293B",
+      "card": "#FFFFFF",
+      "notes": "Trust blue + orange CTA contrast [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-2",
+      "name": "Micro SaaS",
+      "accent": "#6366F1",
+      "secondary": "#059669",
+      "bg": "#F5F3FF",
+      "ink": "#1E1B4B",
+      "card": "#FFFFFF",
+      "notes": "Indigo primary + emerald CTA [Accent adjusted from #10B981]"
+    },
+    {
+      "id": "pal-3",
+      "name": "E-commerce",
+      "accent": "#059669",
+      "secondary": "#EA580C",
+      "bg": "#ECFDF5",
+      "ink": "#064E3B",
+      "card": "#FFFFFF",
+      "notes": "Success green + urgency orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-4",
+      "name": "E-commerce Luxury",
+      "accent": "#1C1917",
+      "secondary": "#A16207",
+      "bg": "#FAFAF9",
+      "ink": "#0C0A09",
+      "card": "#FFFFFF",
+      "notes": "Premium dark + gold accent [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-5",
+      "name": "B2B Service",
+      "accent": "#0F172A",
+      "secondary": "#0369A1",
+      "bg": "#F8FAFC",
+      "ink": "#020617",
+      "card": "#FFFFFF",
+      "notes": "Professional navy + blue CTA"
+    },
+    {
+      "id": "pal-6",
+      "name": "Financial Dashboard",
+      "accent": "#0F172A",
+      "secondary": "#22C55E",
+      "bg": "#020617",
+      "ink": "#F8FAFC",
+      "card": "#0E1223",
+      "notes": "Dark bg + green positive indicators"
+    },
+    {
+      "id": "pal-7",
+      "name": "Analytics Dashboard",
+      "accent": "#1E40AF",
+      "secondary": "#D97706",
+      "bg": "#F8FAFC",
+      "ink": "#1E3A8A",
+      "card": "#FFFFFF",
+      "notes": "Blue data + amber highlights [Accent adjusted from #F59E0B]"
+    },
+    {
+      "id": "pal-8",
+      "name": "Healthcare App",
+      "accent": "#0891B2",
+      "secondary": "#059669",
+      "bg": "#ECFEFF",
+      "ink": "#164E63",
+      "card": "#FFFFFF",
+      "notes": "Calm cyan + health green"
+    },
+    {
+      "id": "pal-9",
+      "name": "Educational App",
+      "accent": "#4F46E5",
+      "secondary": "#EA580C",
+      "bg": "#EEF2FF",
+      "ink": "#1E1B4B",
+      "card": "#FFFFFF",
+      "notes": "Playful indigo + energetic orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-10",
+      "name": "Creative Agency",
+      "accent": "#EC4899",
+      "secondary": "#0891B2",
+      "bg": "#FDF2F8",
+      "ink": "#831843",
+      "card": "#FFFFFF",
+      "notes": "Bold pink + cyan accent [Accent adjusted from #06B6D4]"
+    },
+    {
+      "id": "pal-11",
+      "name": "Portfolio/Personal",
+      "accent": "#18181B",
+      "secondary": "#2563EB",
+      "bg": "#FAFAFA",
+      "ink": "#09090B",
+      "card": "#FFFFFF",
+      "notes": "Monochrome + blue accent"
+    },
+    {
+      "id": "pal-12",
+      "name": "Gaming",
+      "accent": "#7C3AED",
+      "secondary": "#F43F5E",
+      "bg": "#0F0F23",
+      "ink": "#E2E8F0",
+      "card": "#1E1C35",
+      "notes": "Neon purple + rose action"
+    },
+    {
+      "id": "pal-13",
+      "name": "Government/Public Service",
+      "accent": "#0F172A",
+      "secondary": "#0369A1",
+      "bg": "#F8FAFC",
+      "ink": "#020617",
+      "card": "#FFFFFF",
+      "notes": "High contrast navy + blue"
+    },
+    {
+      "id": "pal-14",
+      "name": "Fintech/Crypto",
+      "accent": "#F59E0B",
+      "secondary": "#8B5CF6",
+      "bg": "#0F172A",
+      "ink": "#F8FAFC",
+      "card": "#222735",
+      "notes": "Gold trust + purple tech"
+    },
+    {
+      "id": "pal-15",
+      "name": "Social Media App",
+      "accent": "#E11D48",
+      "secondary": "#2563EB",
+      "bg": "#FFF1F2",
+      "ink": "#881337",
+      "card": "#FFFFFF",
+      "notes": "Vibrant rose + engagement blue"
+    },
+    {
+      "id": "pal-16",
+      "name": "Productivity Tool",
+      "accent": "#0D9488",
+      "secondary": "#EA580C",
+      "bg": "#F0FDFA",
+      "ink": "#134E4A",
+      "card": "#FFFFFF",
+      "notes": "Teal focus + action orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-17",
+      "name": "Design System/Component Library",
+      "accent": "#4F46E5",
+      "secondary": "#EA580C",
+      "bg": "#EEF2FF",
+      "ink": "#312E81",
+      "card": "#FFFFFF",
+      "notes": "Indigo brand + doc hierarchy [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-18",
+      "name": "AI/Chatbot Platform",
+      "accent": "#7C3AED",
+      "secondary": "#0891B2",
+      "bg": "#FAF5FF",
+      "ink": "#1E1B4B",
+      "card": "#FFFFFF",
+      "notes": "AI purple + cyan interactions [Accent adjusted from #06B6D4]"
+    },
+    {
+      "id": "pal-19",
+      "name": "NFT/Web3 Platform",
+      "accent": "#8B5CF6",
+      "secondary": "#FBBF24",
+      "bg": "#0F0F23",
+      "ink": "#F8FAFC",
+      "card": "#1E1D35",
+      "notes": "Purple tech + gold value"
+    },
+    {
+      "id": "pal-20",
+      "name": "Creator Economy Platform",
+      "accent": "#EC4899",
+      "secondary": "#EA580C",
+      "bg": "#FDF2F8",
+      "ink": "#831843",
+      "card": "#FFFFFF",
+      "notes": "Creator pink + engagement orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-21",
+      "name": "Remote Work/Collaboration Tool",
+      "accent": "#6366F1",
+      "secondary": "#059669",
+      "bg": "#F5F3FF",
+      "ink": "#312E81",
+      "card": "#FFFFFF",
+      "notes": "Calm indigo + success green [Accent adjusted from #10B981]"
+    },
+    {
+      "id": "pal-22",
+      "name": "Mental Health App",
+      "accent": "#8B5CF6",
+      "secondary": "#059669",
+      "bg": "#FAF5FF",
+      "ink": "#4C1D95",
+      "card": "#FFFFFF",
+      "notes": "Calming lavender + wellness green [Accent adjusted from #10B981]"
+    },
+    {
+      "id": "pal-23",
+      "name": "Pet Tech App",
+      "accent": "#F97316",
+      "secondary": "#2563EB",
+      "bg": "#FFF7ED",
+      "ink": "#9A3412",
+      "card": "#FFFFFF",
+      "notes": "Playful orange + trust blue"
+    },
+    {
+      "id": "pal-24",
+      "name": "Smart Home/IoT Dashboard",
+      "accent": "#1E293B",
+      "secondary": "#22C55E",
+      "bg": "#0F172A",
+      "ink": "#F8FAFC",
+      "card": "#1B2336",
+      "notes": "Dark tech + status green"
+    },
+    {
+      "id": "pal-25",
+      "name": "EV/Charging Ecosystem",
+      "accent": "#0891B2",
+      "secondary": "#16A34A",
+      "bg": "#ECFEFF",
+      "ink": "#164E63",
+      "card": "#FFFFFF",
+      "notes": "Electric cyan + eco green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-26",
+      "name": "Subscription Box Service",
+      "accent": "#D946EF",
+      "secondary": "#EA580C",
+      "bg": "#FDF4FF",
+      "ink": "#86198F",
+      "card": "#FFFFFF",
+      "notes": "Excitement purple + urgency orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-27",
+      "name": "Podcast Platform",
+      "accent": "#1E1B4B",
+      "secondary": "#F97316",
+      "bg": "#0F0F23",
+      "ink": "#F8FAFC",
+      "card": "#1B1B30",
+      "notes": "Dark audio + warm accent"
+    },
+    {
+      "id": "pal-28",
+      "name": "Dating App",
+      "accent": "#E11D48",
+      "secondary": "#EA580C",
+      "bg": "#FFF1F2",
+      "ink": "#881337",
+      "card": "#FFFFFF",
+      "notes": "Romantic rose + warm orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-29",
+      "name": "Micro-Credentials/Badges Platform",
+      "accent": "#0369A1",
+      "secondary": "#A16207",
+      "bg": "#F0F9FF",
+      "ink": "#0C4A6E",
+      "card": "#FFFFFF",
+      "notes": "Trust blue + achievement gold [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-30",
+      "name": "Knowledge Base/Documentation",
+      "accent": "#475569",
+      "secondary": "#2563EB",
+      "bg": "#F8FAFC",
+      "ink": "#1E293B",
+      "card": "#FFFFFF",
+      "notes": "Neutral grey + link blue"
+    },
+    {
+      "id": "pal-31",
+      "name": "Hyperlocal Services",
+      "accent": "#059669",
+      "secondary": "#EA580C",
+      "bg": "#ECFDF5",
+      "ink": "#064E3B",
+      "card": "#FFFFFF",
+      "notes": "Location green + action orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-32",
+      "name": "Beauty/Spa/Wellness Service",
+      "accent": "#EC4899",
+      "secondary": "#8B5CF6",
+      "bg": "#FDF2F8",
+      "ink": "#831843",
+      "card": "#FFFFFF",
+      "notes": "Soft pink + lavender luxury"
+    },
+    {
+      "id": "pal-33",
+      "name": "Luxury/Premium Brand",
+      "accent": "#1C1917",
+      "secondary": "#A16207",
+      "bg": "#FAFAF9",
+      "ink": "#0C0A09",
+      "card": "#FFFFFF",
+      "notes": "Premium black + gold accent [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-34",
+      "name": "Restaurant/Food Service",
+      "accent": "#DC2626",
+      "secondary": "#A16207",
+      "bg": "#FEF2F2",
+      "ink": "#450A0A",
+      "card": "#FFFFFF",
+      "notes": "Appetizing red + warm gold [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-35",
+      "name": "Fitness/Gym App",
+      "accent": "#F97316",
+      "secondary": "#22C55E",
+      "bg": "#1F2937",
+      "ink": "#F8FAFC",
+      "card": "#313742",
+      "notes": "Energy orange + success green"
+    },
+    {
+      "id": "pal-36",
+      "name": "Real Estate/Property",
+      "accent": "#0F766E",
+      "secondary": "#0369A1",
+      "bg": "#F0FDFA",
+      "ink": "#134E4A",
+      "card": "#FFFFFF",
+      "notes": "Trust teal + professional blue"
+    },
+    {
+      "id": "pal-37",
+      "name": "Travel/Tourism Agency",
+      "accent": "#0EA5E9",
+      "secondary": "#EA580C",
+      "bg": "#F0F9FF",
+      "ink": "#0C4A6E",
+      "card": "#FFFFFF",
+      "notes": "Sky blue + adventure orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-38",
+      "name": "Hotel/Hospitality",
+      "accent": "#1E3A8A",
+      "secondary": "#A16207",
+      "bg": "#F8FAFC",
+      "ink": "#1E40AF",
+      "card": "#FFFFFF",
+      "notes": "Luxury navy + gold service [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-39",
+      "name": "Wedding/Event Planning",
+      "accent": "#DB2777",
+      "secondary": "#A16207",
+      "bg": "#FDF2F8",
+      "ink": "#831843",
+      "card": "#FFFFFF",
+      "notes": "Romantic pink + elegant gold [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-40",
+      "name": "Legal Services",
+      "accent": "#1E3A8A",
+      "secondary": "#B45309",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Authority navy + trust gold"
+    },
+    {
+      "id": "pal-41",
+      "name": "Insurance Platform",
+      "accent": "#0369A1",
+      "secondary": "#16A34A",
+      "bg": "#F0F9FF",
+      "ink": "#0C4A6E",
+      "card": "#FFFFFF",
+      "notes": "Security blue + protected green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-42",
+      "name": "Banking/Traditional Finance",
+      "accent": "#0F172A",
+      "secondary": "#A16207",
+      "bg": "#F8FAFC",
+      "ink": "#020617",
+      "card": "#FFFFFF",
+      "notes": "Trust navy + premium gold [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-43",
+      "name": "Online Course/E-learning",
+      "accent": "#0D9488",
+      "secondary": "#EA580C",
+      "bg": "#F0FDFA",
+      "ink": "#134E4A",
+      "card": "#FFFFFF",
+      "notes": "Progress teal + achievement orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-44",
+      "name": "Non-profit/Charity",
+      "accent": "#0891B2",
+      "secondary": "#EA580C",
+      "bg": "#ECFEFF",
+      "ink": "#164E63",
+      "card": "#FFFFFF",
+      "notes": "Compassion blue + action orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-45",
+      "name": "Music Streaming",
+      "accent": "#1E1B4B",
+      "secondary": "#22C55E",
+      "bg": "#0F0F23",
+      "ink": "#F8FAFC",
+      "card": "#1B1B30",
+      "notes": "Dark audio + play green"
+    },
+    {
+      "id": "pal-46",
+      "name": "Video Streaming/OTT",
+      "accent": "#0F0F23",
+      "secondary": "#E11D48",
+      "bg": "#000000",
+      "ink": "#F8FAFC",
+      "card": "#0C0C0D",
+      "notes": "Cinema dark + play red"
+    },
+    {
+      "id": "pal-47",
+      "name": "Job Board/Recruitment",
+      "accent": "#0369A1",
+      "secondary": "#16A34A",
+      "bg": "#F0F9FF",
+      "ink": "#0C4A6E",
+      "card": "#FFFFFF",
+      "notes": "Professional blue + success green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-48",
+      "name": "Marketplace (P2P)",
+      "accent": "#7C3AED",
+      "secondary": "#16A34A",
+      "bg": "#FAF5FF",
+      "ink": "#4C1D95",
+      "card": "#FFFFFF",
+      "notes": "Trust purple + transaction green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-49",
+      "name": "Logistics/Delivery",
+      "accent": "#2563EB",
+      "secondary": "#EA580C",
+      "bg": "#EFF6FF",
+      "ink": "#1E40AF",
+      "card": "#FFFFFF",
+      "notes": "Tracking blue + delivery orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-50",
+      "name": "Agriculture/Farm Tech",
+      "accent": "#15803D",
+      "secondary": "#A16207",
+      "bg": "#F0FDF4",
+      "ink": "#14532D",
+      "card": "#FFFFFF",
+      "notes": "Earth green + harvest gold [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-51",
+      "name": "Construction/Architecture",
+      "accent": "#64748B",
+      "secondary": "#EA580C",
+      "bg": "#F8FAFC",
+      "ink": "#334155",
+      "card": "#FFFFFF",
+      "notes": "Industrial grey + safety orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-52",
+      "name": "Automotive/Car Dealership",
+      "accent": "#1E293B",
+      "secondary": "#DC2626",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Premium dark + action red"
+    },
+    {
+      "id": "pal-53",
+      "name": "Photography Studio",
+      "accent": "#18181B",
+      "secondary": "#F8FAFC",
+      "bg": "#000000",
+      "ink": "#FAFAFA",
+      "card": "#0C0C0C",
+      "notes": "Pure black + white contrast"
+    },
+    {
+      "id": "pal-54",
+      "name": "Coworking Space",
+      "accent": "#F59E0B",
+      "secondary": "#2563EB",
+      "bg": "#FFFBEB",
+      "ink": "#78350F",
+      "card": "#FFFFFF",
+      "notes": "Energetic amber + booking blue"
+    },
+    {
+      "id": "pal-55",
+      "name": "Home Services (Plumber/Electrician)",
+      "accent": "#1E40AF",
+      "secondary": "#EA580C",
+      "bg": "#EFF6FF",
+      "ink": "#1E3A8A",
+      "card": "#FFFFFF",
+      "notes": "Professional blue + urgent orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-56",
+      "name": "Childcare/Daycare",
+      "accent": "#F472B6",
+      "secondary": "#16A34A",
+      "bg": "#FDF2F8",
+      "ink": "#9D174D",
+      "card": "#FFFFFF",
+      "notes": "Soft pink + safe green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-57",
+      "name": "Senior Care/Elderly",
+      "accent": "#0369A1",
+      "secondary": "#16A34A",
+      "bg": "#F0F9FF",
+      "ink": "#0C4A6E",
+      "card": "#FFFFFF",
+      "notes": "Calm blue + reassuring green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-58",
+      "name": "Medical Clinic",
+      "accent": "#0891B2",
+      "secondary": "#16A34A",
+      "bg": "#F0FDFA",
+      "ink": "#134E4A",
+      "card": "#FFFFFF",
+      "notes": "Medical teal + health green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-59",
+      "name": "Pharmacy/Drug Store",
+      "accent": "#15803D",
+      "secondary": "#0369A1",
+      "bg": "#F0FDF4",
+      "ink": "#14532D",
+      "card": "#FFFFFF",
+      "notes": "Pharmacy green + trust blue"
+    },
+    {
+      "id": "pal-60",
+      "name": "Dental Practice",
+      "accent": "#0EA5E9",
+      "secondary": "#0EA5E9",
+      "bg": "#F0F9FF",
+      "ink": "#0C4A6E",
+      "card": "#FFFFFF",
+      "notes": "Fresh blue + smile yellow [Accent adjusted from #FBBF24]"
+    },
+    {
+      "id": "pal-61",
+      "name": "Veterinary Clinic",
+      "accent": "#0D9488",
+      "secondary": "#EA580C",
+      "bg": "#F0FDFA",
+      "ink": "#134E4A",
+      "card": "#FFFFFF",
+      "notes": "Caring teal + warm orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-62",
+      "name": "Florist/Plant Shop",
+      "accent": "#15803D",
+      "secondary": "#EC4899",
+      "bg": "#F0FDF4",
+      "ink": "#14532D",
+      "card": "#FFFFFF",
+      "notes": "Natural green + floral pink"
+    },
+    {
+      "id": "pal-63",
+      "name": "Bakery/Cafe",
+      "accent": "#92400E",
+      "secondary": "#92400E",
+      "bg": "#FEF3C7",
+      "ink": "#78350F",
+      "card": "#FFFFFF",
+      "notes": "Warm brown + cream white [Accent adjusted from #F8FAFC]"
+    },
+    {
+      "id": "pal-64",
+      "name": "Brewery/Winery",
+      "accent": "#7C2D12",
+      "secondary": "#A16207",
+      "bg": "#FEF2F2",
+      "ink": "#450A0A",
+      "card": "#FFFFFF",
+      "notes": "Deep burgundy + craft gold [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-65",
+      "name": "Airline",
+      "accent": "#1E3A8A",
+      "secondary": "#EA580C",
+      "bg": "#EFF6FF",
+      "ink": "#1E40AF",
+      "card": "#FFFFFF",
+      "notes": "Sky blue + booking orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-66",
+      "name": "News/Media Platform",
+      "accent": "#DC2626",
+      "secondary": "#1E40AF",
+      "bg": "#FEF2F2",
+      "ink": "#450A0A",
+      "card": "#FFFFFF",
+      "notes": "Breaking red + link blue"
+    },
+    {
+      "id": "pal-67",
+      "name": "Magazine/Blog",
+      "accent": "#18181B",
+      "secondary": "#EC4899",
+      "bg": "#FAFAFA",
+      "ink": "#09090B",
+      "card": "#FFFFFF",
+      "notes": "Editorial black + accent pink"
+    },
+    {
+      "id": "pal-68",
+      "name": "Freelancer Platform",
+      "accent": "#6366F1",
+      "secondary": "#16A34A",
+      "bg": "#EEF2FF",
+      "ink": "#312E81",
+      "card": "#FFFFFF",
+      "notes": "Creative indigo + hire green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-69",
+      "name": "Marketing Agency",
+      "accent": "#EC4899",
+      "secondary": "#0891B2",
+      "bg": "#FDF2F8",
+      "ink": "#831843",
+      "card": "#FFFFFF",
+      "notes": "Bold pink + creative cyan [Accent adjusted from #06B6D4]"
+    },
+    {
+      "id": "pal-70",
+      "name": "Event Management",
+      "accent": "#7C3AED",
+      "secondary": "#EA580C",
+      "bg": "#FAF5FF",
+      "ink": "#4C1D95",
+      "card": "#FFFFFF",
+      "notes": "Excitement purple + action orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-71",
+      "name": "Membership/Community",
+      "accent": "#7C3AED",
+      "secondary": "#16A34A",
+      "bg": "#FAF5FF",
+      "ink": "#4C1D95",
+      "card": "#FFFFFF",
+      "notes": "Community purple + join green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-72",
+      "name": "Newsletter Platform",
+      "accent": "#0369A1",
+      "secondary": "#EA580C",
+      "bg": "#F0F9FF",
+      "ink": "#0C4A6E",
+      "card": "#FFFFFF",
+      "notes": "Trust blue + subscribe orange [Accent adjusted from #F97316]"
+    },
+    {
+      "id": "pal-73",
+      "name": "Digital Products/Downloads",
+      "accent": "#6366F1",
+      "secondary": "#16A34A",
+      "bg": "#EEF2FF",
+      "ink": "#312E81",
+      "card": "#FFFFFF",
+      "notes": "Digital indigo + buy green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-74",
+      "name": "Church/Religious Organization",
+      "accent": "#7C3AED",
+      "secondary": "#A16207",
+      "bg": "#FAF5FF",
+      "ink": "#4C1D95",
+      "card": "#FFFFFF",
+      "notes": "Spiritual purple + warm gold [Accent adjusted from #CA8A04]"
+    },
+    {
+      "id": "pal-75",
+      "name": "Sports Team/Club",
+      "accent": "#DC2626",
+      "secondary": "#DC2626",
+      "bg": "#FEF2F2",
+      "ink": "#7F1D1D",
+      "card": "#FFFFFF",
+      "notes": "Team red + championship gold [Accent adjusted from #FBBF24]"
+    },
+    {
+      "id": "pal-76",
+      "name": "Museum/Gallery",
+      "accent": "#18181B",
+      "secondary": "#18181B",
+      "bg": "#FAFAFA",
+      "ink": "#09090B",
+      "card": "#FFFFFF",
+      "notes": "Gallery black + white space [Accent adjusted from #F8FAFC]"
+    },
+    {
+      "id": "pal-77",
+      "name": "Theater/Cinema",
+      "accent": "#1E1B4B",
+      "secondary": "#CA8A04",
+      "bg": "#0F0F23",
+      "ink": "#F8FAFC",
+      "card": "#1B1B30",
+      "notes": "Dramatic dark + spotlight gold"
+    },
+    {
+      "id": "pal-78",
+      "name": "Language Learning App",
+      "accent": "#4F46E5",
+      "secondary": "#16A34A",
+      "bg": "#EEF2FF",
+      "ink": "#312E81",
+      "card": "#FFFFFF",
+      "notes": "Learning indigo + progress green [Accent adjusted from #22C55E]"
+    },
+    {
+      "id": "pal-79",
+      "name": "Coding Bootcamp",
+      "accent": "#0F172A",
+      "secondary": "#22C55E",
+      "bg": "#020617",
+      "ink": "#F8FAFC",
+      "card": "#0E1223",
+      "notes": "Terminal dark + success green"
+    },
+    {
+      "id": "pal-80",
+      "name": "Cybersecurity Platform",
+      "accent": "#00FF41",
+      "secondary": "#FF3333",
+      "bg": "#000000",
+      "ink": "#E0E0E0",
+      "card": "#0C130E",
+      "notes": "Matrix green + alert red"
+    },
+    {
+      "id": "pal-81",
+      "name": "Developer Tool / IDE",
+      "accent": "#1E293B",
+      "secondary": "#22C55E",
+      "bg": "#0F172A",
+      "ink": "#F8FAFC",
+      "card": "#1B2336",
+      "notes": "Code dark + run green"
+    },
+    {
+      "id": "pal-82",
+      "name": "Biotech / Life Sciences",
+      "accent": "#0EA5E9",
+      "secondary": "#059669",
+      "bg": "#F0F9FF",
+      "ink": "#0C4A6E",
+      "card": "#FFFFFF",
+      "notes": "DNA blue + life green [Accent adjusted from #10B981]"
+    },
+    {
+      "id": "pal-83",
+      "name": "Space Tech / Aerospace",
+      "accent": "#F8FAFC",
+      "secondary": "#3B82F6",
+      "bg": "#0B0B10",
+      "ink": "#F8FAFC",
+      "card": "#1E1E23",
+      "notes": "Star white + launch blue"
+    },
+    {
+      "id": "pal-84",
+      "name": "Architecture / Interior",
+      "accent": "#171717",
+      "secondary": "#A16207",
+      "bg": "#FFFFFF",
+      "ink": "#171717",
+      "card": "#FFFFFF",
+      "notes": "Minimal black + accent gold [Accent adjusted from #D4AF37]"
+    },
+    {
+      "id": "pal-85",
+      "name": "Quantum Computing Interface",
+      "accent": "#00FFFF",
+      "secondary": "#FF00FF",
+      "bg": "#050510",
+      "ink": "#E0E0FF",
+      "card": "#101823",
+      "notes": "Quantum cyan + interference purple"
+    },
+    {
+      "id": "pal-86",
+      "name": "Biohacking / Longevity App",
+      "accent": "#FF4D4D",
+      "secondary": "#059669",
+      "bg": "#F5F5F7",
+      "ink": "#1C1C1E",
+      "card": "#FFFFFF",
+      "notes": "Bio red/blue + vitality green [Accent adjusted from #00E676]"
+    },
+    {
+      "id": "pal-87",
+      "name": "Autonomous Drone Fleet Manager",
+      "accent": "#00FF41",
+      "secondary": "#FF3333",
+      "bg": "#0D1117",
+      "ink": "#E6EDF3",
+      "card": "#182424",
+      "notes": "Terminal green + alert red"
+    },
+    {
+      "id": "pal-88",
+      "name": "Generative Art Platform",
+      "accent": "#18181B",
+      "secondary": "#EC4899",
+      "bg": "#FAFAFA",
+      "ink": "#09090B",
+      "card": "#FFFFFF",
+      "notes": "Canvas neutral + creative pink"
+    },
+    {
+      "id": "pal-89",
+      "name": "Spatial Computing OS / App",
+      "accent": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "bg": "#888888",
+      "ink": "#000000",
+      "card": "#999999",
+      "notes": "Glass white + system blue [Accent adjusted from #007AFF]"
+    },
+    {
+      "id": "pal-90",
+      "name": "Sustainable Energy / Climate Tech",
+      "accent": "#059669",
+      "secondary": "#059669",
+      "bg": "#ECFDF5",
+      "ink": "#064E3B",
+      "card": "#FFFFFF",
+      "notes": "Nature green + solar gold [Accent adjusted from #FBBF24]"
+    },
+    {
+      "id": "pal-91",
+      "name": "Personal Finance Tracker",
+      "accent": "#1E40AF",
+      "secondary": "#059669",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Trust blue + profit green on dark"
+    },
+    {
+      "id": "pal-92",
+      "name": "Chat & Messaging App",
+      "accent": "#2563EB",
+      "secondary": "#059669",
+      "bg": "#FFFFFF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Messenger blue + online green"
+    },
+    {
+      "id": "pal-93",
+      "name": "Notes & Writing App",
+      "accent": "#78716C",
+      "secondary": "#D97706",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Warm ink + amber accent on cream"
+    },
+    {
+      "id": "pal-94",
+      "name": "Habit Tracker",
+      "accent": "#D97706",
+      "secondary": "#059669",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Streak amber + habit green"
+    },
+    {
+      "id": "pal-95",
+      "name": "Food Delivery / On-Demand",
+      "accent": "#EA580C",
+      "secondary": "#2563EB",
+      "bg": "#FFF7ED",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Appetizing orange + trust blue"
+    },
+    {
+      "id": "pal-96",
+      "name": "Ride Hailing / Transportation",
+      "accent": "#1E293B",
+      "secondary": "#2563EB",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Map dark + route blue"
+    },
+    {
+      "id": "pal-97",
+      "name": "Recipe & Cooking App",
+      "accent": "#9A3412",
+      "secondary": "#059669",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Warm terracotta + fresh green"
+    },
+    {
+      "id": "pal-98",
+      "name": "Meditation & Mindfulness",
+      "accent": "#7C3AED",
+      "secondary": "#059669",
+      "bg": "#FAF5FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Calm lavender + mindful green"
+    },
+    {
+      "id": "pal-99",
+      "name": "Weather App",
+      "accent": "#0284C7",
+      "secondary": "#F59E0B",
+      "bg": "#F0F9FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Sky blue + sun amber"
+    },
+    {
+      "id": "pal-100",
+      "name": "Diary & Journal App",
+      "accent": "#92400E",
+      "secondary": "#6366F1",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Warm journal brown + ink violet"
+    },
+    {
+      "id": "pal-101",
+      "name": "CRM & Client Management",
+      "accent": "#2563EB",
+      "secondary": "#059669",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Professional blue + deal green"
+    },
+    {
+      "id": "pal-102",
+      "name": "Inventory & Stock Management",
+      "accent": "#334155",
+      "secondary": "#059669",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Industrial slate + stock green"
+    },
+    {
+      "id": "pal-103",
+      "name": "Flashcard & Study Tool",
+      "accent": "#7C3AED",
+      "secondary": "#059669",
+      "bg": "#FAF5FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Study purple + correct green"
+    },
+    {
+      "id": "pal-104",
+      "name": "Booking & Appointment App",
+      "accent": "#0284C7",
+      "secondary": "#059669",
+      "bg": "#F0F9FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Calendar blue + available green"
+    },
+    {
+      "id": "pal-105",
+      "name": "Invoice & Billing Tool",
+      "accent": "#1E3A5F",
+      "secondary": "#059669",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Navy professional + paid green"
+    },
+    {
+      "id": "pal-106",
+      "name": "Grocery & Shopping List",
+      "accent": "#059669",
+      "secondary": "#D97706",
+      "bg": "#ECFDF5",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Fresh green + food amber"
+    },
+    {
+      "id": "pal-107",
+      "name": "Timer & Pomodoro",
+      "accent": "#DC2626",
+      "secondary": "#059669",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Focus red on dark + break green"
+    },
+    {
+      "id": "pal-108",
+      "name": "Parenting & Baby Tracker",
+      "accent": "#EC4899",
+      "secondary": "#0284C7",
+      "bg": "#FDF2F8",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Soft pink + trust blue"
+    },
+    {
+      "id": "pal-109",
+      "name": "Scanner & Document Manager",
+      "accent": "#1E293B",
+      "secondary": "#2563EB",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Document grey + scan blue"
+    },
+    {
+      "id": "pal-110",
+      "name": "Calendar & Scheduling App",
+      "accent": "#2563EB",
+      "secondary": "#059669",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Calendar blue + event green"
+    },
+    {
+      "id": "pal-111",
+      "name": "Password Manager",
+      "accent": "#1E3A5F",
+      "secondary": "#059669",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Vault dark blue + secure green"
+    },
+    {
+      "id": "pal-112",
+      "name": "Expense Splitter / Bill Split",
+      "accent": "#059669",
+      "secondary": "#DC2626",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Balance green + owe red"
+    },
+    {
+      "id": "pal-113",
+      "name": "Voice Recorder & Memo",
+      "accent": "#DC2626",
+      "secondary": "#2563EB",
+      "bg": "#FFFFFF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Recording red + waveform blue"
+    },
+    {
+      "id": "pal-114",
+      "name": "Bookmark & Read-Later",
+      "accent": "#D97706",
+      "secondary": "#2563EB",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Warm amber + link blue"
+    },
+    {
+      "id": "pal-115",
+      "name": "Translator App",
+      "accent": "#2563EB",
+      "secondary": "#EA580C",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Global blue + teal + accent orange"
+    },
+    {
+      "id": "pal-116",
+      "name": "Calculator & Unit Converter",
+      "accent": "#EA580C",
+      "secondary": "#2563EB",
+      "bg": "#1C1917",
+      "ink": "#FFFFFF",
+      "card": "#262321",
+      "notes": "Operation orange on dark"
+    },
+    {
+      "id": "pal-117",
+      "name": "Alarm & World Clock",
+      "accent": "#D97706",
+      "secondary": "#6366F1",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Time amber + night indigo on dark"
+    },
+    {
+      "id": "pal-118",
+      "name": "File Manager & Transfer",
+      "accent": "#2563EB",
+      "secondary": "#D97706",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Folder blue + file amber"
+    },
+    {
+      "id": "pal-119",
+      "name": "Email Client",
+      "accent": "#2563EB",
+      "secondary": "#DC2626",
+      "bg": "#FFFFFF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Inbox blue + priority red"
+    },
+    {
+      "id": "pal-120",
+      "name": "Casual Puzzle Game",
+      "accent": "#EC4899",
+      "secondary": "#F59E0B",
+      "bg": "#FDF2F8",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Cheerful pink + reward gold"
+    },
+    {
+      "id": "pal-121",
+      "name": "Trivia & Quiz Game",
+      "accent": "#2563EB",
+      "secondary": "#F59E0B",
+      "bg": "#EFF6FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Quiz blue + gold leaderboard"
+    },
+    {
+      "id": "pal-122",
+      "name": "Card & Board Game",
+      "accent": "#15803D",
+      "secondary": "#D97706",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Felt green + gold on dark"
+    },
+    {
+      "id": "pal-123",
+      "name": "Idle & Clicker Game",
+      "accent": "#D97706",
+      "secondary": "#7C3AED",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Coin gold + prestige purple"
+    },
+    {
+      "id": "pal-124",
+      "name": "Word & Crossword Game",
+      "accent": "#15803D",
+      "secondary": "#D97706",
+      "bg": "#FFFFFF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Word green + letter amber"
+    },
+    {
+      "id": "pal-125",
+      "name": "Arcade & Retro Game",
+      "accent": "#DC2626",
+      "secondary": "#22C55E",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Neon red+blue on dark + score green"
+    },
+    {
+      "id": "pal-126",
+      "name": "Photo Editor & Filters",
+      "accent": "#7C3AED",
+      "secondary": "#0891B2",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Editor violet + filter cyan on dark"
+    },
+    {
+      "id": "pal-127",
+      "name": "Short Video Editor",
+      "accent": "#EC4899",
+      "secondary": "#2563EB",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Video pink on dark + timeline blue"
+    },
+    {
+      "id": "pal-128",
+      "name": "Drawing & Sketching Canvas",
+      "accent": "#7C3AED",
+      "secondary": "#0891B2",
+      "bg": "#1C1917",
+      "ink": "#FFFFFF",
+      "card": "#262321",
+      "notes": "Canvas purple + tool teal on dark"
+    },
+    {
+      "id": "pal-129",
+      "name": "Music Creation & Beat Maker",
+      "accent": "#7C3AED",
+      "secondary": "#22C55E",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Studio purple + waveform green on dark"
+    },
+    {
+      "id": "pal-130",
+      "name": "Meme & Sticker Maker",
+      "accent": "#EC4899",
+      "secondary": "#2563EB",
+      "bg": "#FFFFFF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Viral pink + comedy yellow + share blue"
+    },
+    {
+      "id": "pal-131",
+      "name": "AI Photo & Avatar Generator",
+      "accent": "#7C3AED",
+      "secondary": "#EC4899",
+      "bg": "#FAF5FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "AI purple + generation pink"
+    },
+    {
+      "id": "pal-132",
+      "name": "Link-in-Bio Page Builder",
+      "accent": "#2563EB",
+      "secondary": "#EC4899",
+      "bg": "#FFFFFF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Brand blue + creator purple"
+    },
+    {
+      "id": "pal-133",
+      "name": "Wardrobe & Outfit Planner",
+      "accent": "#BE185D",
+      "secondary": "#D97706",
+      "bg": "#FDF2F8",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Fashion rose + gold accent"
+    },
+    {
+      "id": "pal-134",
+      "name": "Plant Care Tracker",
+      "accent": "#15803D",
+      "secondary": "#D97706",
+      "bg": "#F0FDF4",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Nature green + sun yellow"
+    },
+    {
+      "id": "pal-135",
+      "name": "Book & Reading Tracker",
+      "accent": "#78716C",
+      "secondary": "#D97706",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Book brown + page amber"
+    },
+    {
+      "id": "pal-136",
+      "name": "Couple & Relationship App",
+      "accent": "#BE185D",
+      "secondary": "#DC2626",
+      "bg": "#FDF2F8",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Romance rose + love red"
+    },
+    {
+      "id": "pal-137",
+      "name": "Family Calendar & Chores",
+      "accent": "#2563EB",
+      "secondary": "#D97706",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Family blue + chore green"
+    },
+    {
+      "id": "pal-138",
+      "name": "Mood Tracker",
+      "accent": "#7C3AED",
+      "secondary": "#D97706",
+      "bg": "#FAF5FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Mood purple + insight amber"
+    },
+    {
+      "id": "pal-139",
+      "name": "Gift & Wishlist",
+      "accent": "#DC2626",
+      "secondary": "#EC4899",
+      "bg": "#FFF1F2",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Gift red + gold + surprise pink"
+    },
+    {
+      "id": "pal-140",
+      "name": "Running & Cycling GPS",
+      "accent": "#EA580C",
+      "secondary": "#059669",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Energetic orange + pace green on dark"
+    },
+    {
+      "id": "pal-141",
+      "name": "Yoga & Stretching Guide",
+      "accent": "#6B7280",
+      "secondary": "#0891B2",
+      "bg": "#F5F5F0",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Sage neutral + calm teal"
+    },
+    {
+      "id": "pal-142",
+      "name": "Sleep Tracker",
+      "accent": "#4338CA",
+      "secondary": "#7C3AED",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Night indigo + dream violet on dark"
+    },
+    {
+      "id": "pal-143",
+      "name": "Calorie & Nutrition Counter",
+      "accent": "#059669",
+      "secondary": "#EA580C",
+      "bg": "#ECFDF5",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Healthy green + macro orange"
+    },
+    {
+      "id": "pal-144",
+      "name": "Period & Cycle Tracker",
+      "accent": "#BE185D",
+      "secondary": "#7C3AED",
+      "bg": "#FDF2F8",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Blush rose + fertility lavender"
+    },
+    {
+      "id": "pal-145",
+      "name": "Medication & Pill Reminder",
+      "accent": "#0284C7",
+      "secondary": "#DC2626",
+      "bg": "#F0F9FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Medical blue + alert red"
+    },
+    {
+      "id": "pal-146",
+      "name": "Water & Hydration Reminder",
+      "accent": "#0284C7",
+      "secondary": "#0891B2",
+      "bg": "#F0F9FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Refreshing blue + water cyan"
+    },
+    {
+      "id": "pal-147",
+      "name": "Fasting & Intermittent Timer",
+      "accent": "#6366F1",
+      "secondary": "#059669",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Fasting indigo on dark + eating green"
+    },
+    {
+      "id": "pal-148",
+      "name": "Anonymous Community / Confession",
+      "accent": "#475569",
+      "secondary": "#0891B2",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Protective grey + subtle teal on dark"
+    },
+    {
+      "id": "pal-149",
+      "name": "Local Events & Discovery",
+      "accent": "#EA580C",
+      "secondary": "#2563EB",
+      "bg": "#FFF7ED",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Event orange + map blue"
+    },
+    {
+      "id": "pal-150",
+      "name": "Study Together / Virtual Coworking",
+      "accent": "#2563EB",
+      "secondary": "#059669",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Focus blue + session green"
+    },
+    {
+      "id": "pal-151",
+      "name": "Coding Challenge & Practice",
+      "accent": "#22C55E",
+      "secondary": "#D97706",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Code green + difficulty amber on dark"
+    },
+    {
+      "id": "pal-152",
+      "name": "Kids Learning (ABC & Math)",
+      "accent": "#2563EB",
+      "secondary": "#EC4899",
+      "bg": "#EFF6FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Learning blue + play yellow + fun pink"
+    },
+    {
+      "id": "pal-153",
+      "name": "Music Instrument Learning",
+      "accent": "#DC2626",
+      "secondary": "#D97706",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Musical red + warm amber"
+    },
+    {
+      "id": "pal-154",
+      "name": "Parking Finder",
+      "accent": "#2563EB",
+      "secondary": "#DC2626",
+      "bg": "#F0F9FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Available blue/green + occupied red"
+    },
+    {
+      "id": "pal-155",
+      "name": "Public Transit Guide",
+      "accent": "#2563EB",
+      "secondary": "#EA580C",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Transit blue + line colors"
+    },
+    {
+      "id": "pal-156",
+      "name": "Road Trip Planner",
+      "accent": "#EA580C",
+      "secondary": "#D97706",
+      "bg": "#FFF7ED",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Adventure orange + map teal"
+    },
+    {
+      "id": "pal-157",
+      "name": "VPN & Privacy Tool",
+      "accent": "#1E3A5F",
+      "secondary": "#22C55E",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Shield dark + connected green"
+    },
+    {
+      "id": "pal-158",
+      "name": "Emergency SOS & Safety",
+      "accent": "#DC2626",
+      "secondary": "#2563EB",
+      "bg": "#FFF1F2",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Alert red + safety blue"
+    },
+    {
+      "id": "pal-159",
+      "name": "Wallpaper & Theme App",
+      "accent": "#7C3AED",
+      "secondary": "#2563EB",
+      "bg": "#FAF5FF",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Aesthetic purple + trending pink"
+    },
+    {
+      "id": "pal-160",
+      "name": "White Noise & Ambient Sound",
+      "accent": "#475569",
+      "secondary": "#4338CA",
+      "bg": "#0F172A",
+      "ink": "#FFFFFF",
+      "card": "#192134",
+      "notes": "Ambient grey + deep indigo on dark"
+    },
+    {
+      "id": "pal-161",
+      "name": "Home Decoration & Interior Design",
+      "accent": "#78716C",
+      "secondary": "#D97706",
+      "bg": "#FAF5F2",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Interior warm grey + gold accent"
+    },
+    {
+      "id": "pal-162",
+      "name": "Academic Journal / Scholarly Publishing",
+      "accent": "#1E3A5F",
+      "secondary": "#B45309",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Scholarly navy + citation gold + serif accent"
+    },
+    {
+      "id": "pal-163",
+      "name": "API Developer Portal",
+      "accent": "#0F172A",
+      "secondary": "#22C55E",
+      "bg": "#020617",
+      "ink": "#F8FAFC",
+      "card": "#0E1223",
+      "notes": "Code dark + endpoint green + syntax colors"
+    },
+    {
+      "id": "pal-164",
+      "name": "Forum / Discussion Board",
+      "accent": "#475569",
+      "secondary": "#2563EB",
+      "bg": "#F8FAFC",
+      "ink": "#1E293B",
+      "card": "#FFFFFF",
+      "notes": "Neutral grey + topic accent + unread indicator"
+    },
+    {
+      "id": "pal-165",
+      "name": "Directory / Listing Site",
+      "accent": "#059669",
+      "secondary": "#D97706",
+      "bg": "#ECFDF5",
+      "ink": "#064E3B",
+      "card": "#FFFFFF",
+      "notes": "Category green + verified badge + map accent"
+    },
+    {
+      "id": "pal-166",
+      "name": "Status Page / Incident Management",
+      "accent": "#16A34A",
+      "secondary": "#DC2626",
+      "bg": "#F0FDF4",
+      "ink": "#14532D",
+      "card": "#FFFFFF",
+      "notes": "Operational green + incident red + maintenance amber"
+    },
+    {
+      "id": "pal-167",
+      "name": "Wiki / Encyclopedia",
+      "accent": "#1E3A8A",
+      "secondary": "#7C3AED",
+      "bg": "#F8FAFC",
+      "ink": "#1E40AF",
+      "card": "#FFFFFF",
+      "notes": "Knowledge blue + link purple + clean white"
+    },
+    {
+      "id": "pal-168",
+      "name": "Auction Platform",
+      "accent": "#0F172A",
+      "secondary": "#16A34A",
+      "bg": "#020617",
+      "ink": "#F8FAFC",
+      "card": "#0E1223",
+      "notes": "Dark luxury + bid green + outbid red + urgency"
+    },
+    {
+      "id": "pal-169",
+      "name": "Changelog / Release Notes",
+      "accent": "#475569",
+      "secondary": "#059669",
+      "bg": "#F8FAFC",
+      "ink": "#1E293B",
+      "card": "#FFFFFF",
+      "notes": "Feature green + fix blue + breaking red badges"
+    },
+    {
+      "id": "pal-170",
+      "name": "Citizen Science Platform",
+      "accent": "#15803D",
+      "secondary": "#D97706",
+      "bg": "#F0FDF4",
+      "ink": "#14532D",
+      "card": "#FFFFFF",
+      "notes": "Discovery green + volunteer badge + data neutral"
+    },
+    {
+      "id": "pal-171",
+      "name": "Classifieds / Buy-Sell",
+      "accent": "#2563EB",
+      "secondary": "#16A34A",
+      "bg": "#EFF6FF",
+      "ink": "#1E40AF",
+      "card": "#FFFFFF",
+      "notes": "Listing blue + price green + seller badge"
+    },
+    {
+      "id": "pal-172",
+      "name": "Conference / Symposium Landing Page",
+      "accent": "#1E3A5F",
+      "secondary": "#A16207",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Academic navy + gold keynote + track chips"
+    },
+    {
+      "id": "pal-173",
+      "name": "Crowdfunding Platform",
+      "accent": "#D97706",
+      "secondary": "#16A34A",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Funding progress amber + goal green + urgency"
+    },
+    {
+      "id": "pal-174",
+      "name": "Digital Signage / Kiosk",
+      "accent": "#0F172A",
+      "secondary": "#EF4444",
+      "bg": "#020617",
+      "ink": "#F8FAFC",
+      "card": "#0E1223",
+      "notes": "High contrast dark + brand accent + large touch targets"
+    },
+    {
+      "id": "pal-175",
+      "name": "E-signature / Document Workflow",
+      "accent": "#1E3A5F",
+      "secondary": "#16A34A",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Trust navy + signature green + audit trail"
+    },
+    {
+      "id": "pal-176",
+      "name": "Feature Flag / Config Management",
+      "accent": "#0F172A",
+      "secondary": "#16A34A",
+      "bg": "#020617",
+      "ink": "#F8FAFC",
+      "card": "#0E1223",
+      "notes": "Enabled green + disabled grey + experimental amber"
+    },
+    {
+      "id": "pal-177",
+      "name": "Government Portal / Civic Services",
+      "accent": "#1E40AF",
+      "secondary": "#16A34A",
+      "bg": "#EFF6FF",
+      "ink": "#1E3A8A",
+      "card": "#FFFFFF",
+      "notes": "Professional blue + service green + accessibility"
+    },
+    {
+      "id": "pal-178",
+      "name": "Grant / Funding Portal",
+      "accent": "#1E3A5F",
+      "secondary": "#16A34A",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Institution navy + funding green + deadline urgency"
+    },
+    {
+      "id": "pal-179",
+      "name": "LMS (Learning Management System)",
+      "accent": "#0D9488",
+      "secondary": "#D97706",
+      "bg": "#F0FDFA",
+      "ink": "#134E4A",
+      "card": "#FFFFFF",
+      "notes": "Education teal + course amber + grade green"
+    },
+    {
+      "id": "pal-180",
+      "name": "No-code / Low-code Builder",
+      "accent": "#7C3AED",
+      "secondary": "#EC4899",
+      "bg": "#FAF5FF",
+      "ink": "#4C1D95",
+      "card": "#FFFFFF",
+      "notes": "Builder purple + component pink + canvas neutral"
+    },
+    {
+      "id": "pal-181",
+      "name": "Open Source Project Landing",
+      "accent": "#0F172A",
+      "secondary": "#A16207",
+      "bg": "#020617",
+      "ink": "#F8FAFC",
+      "card": "#0E1223",
+      "notes": "Dark code + star gold + fork silver + sponsor purple"
+    },
+    {
+      "id": "pal-182",
+      "name": "Patient Portal / Health Records",
+      "accent": "#0284C7",
+      "secondary": "#16A34A",
+      "bg": "#F0F9FF",
+      "ink": "#0C4A6E",
+      "card": "#FFFFFF",
+      "notes": "Clinical blue + health green + alert red"
+    },
+    {
+      "id": "pal-183",
+      "name": "Patent / IP Database",
+      "accent": "#475569",
+      "secondary": "#A16207",
+      "bg": "#F8FAFC",
+      "ink": "#1E293B",
+      "card": "#FFFFFF",
+      "notes": "Formal neutral + patent type chips + status badges"
+    },
+    {
+      "id": "pal-184",
+      "name": "Q&A Community Platform",
+      "accent": "#2563EB",
+      "secondary": "#D97706",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Knowledge blue + accepted green + reputation gold"
+    },
+    {
+      "id": "pal-185",
+      "name": "Research Lab / University Department",
+      "accent": "#1E3A5F",
+      "secondary": "#A16207",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Institutional navy + research accent + serif headings"
+    },
+    {
+      "id": "pal-186",
+      "name": "Resume / CV Builder",
+      "accent": "#1E3A5F",
+      "secondary": "#16A34A",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Professional navy + section accent + success green"
+    },
+    {
+      "id": "pal-187",
+      "name": "Review Platform",
+      "accent": "#F59E0B",
+      "secondary": "#16A34A",
+      "bg": "#FFFBEB",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Star gold + positive green + negative red"
+    },
+    {
+      "id": "pal-188",
+      "name": "RPA / Automation Dashboard",
+      "accent": "#0F172A",
+      "secondary": "#16A34A",
+      "bg": "#020617",
+      "ink": "#F8FAFC",
+      "card": "#0E1223",
+      "notes": "Dark terminal + running green + failed red + queued amber"
+    },
+    {
+      "id": "pal-189",
+      "name": "Survey / Form Builder",
+      "accent": "#0D9488",
+      "secondary": "#D97706",
+      "bg": "#F0FDFA",
+      "ink": "#134E4A",
+      "card": "#FFFFFF",
+      "notes": "Question teal + progress green + submit blue"
+    },
+    {
+      "id": "pal-190",
+      "name": "Telemedicine Platform",
+      "accent": "#0891B2",
+      "secondary": "#16A34A",
+      "bg": "#F0FDFA",
+      "ink": "#134E4A",
+      "card": "#FFFFFF",
+      "notes": "Medical teal + video green + waiting amber"
+    },
+    {
+      "id": "pal-191",
+      "name": "Testimonial & Social Proof Widget",
+      "accent": "#7C3AED",
+      "secondary": "#F59E0B",
+      "bg": "#FAF5FF",
+      "ink": "#4C1D95",
+      "card": "#FFFFFF",
+      "notes": "Trust purple + quote gold + verified blue"
+    },
+    {
+      "id": "pal-192",
+      "name": "Ticketing / Box Office",
+      "accent": "#0F172A",
+      "secondary": "#16A34A",
+      "bg": "#020617",
+      "ink": "#F8FAFC",
+      "card": "#0E1223",
+      "notes": "Event theme colors + available green + sold-out red"
+    },
+    {
+      "id": "pal-193",
+      "name": "GIS / Web Map Dashboard",
+      "accent": "#0F766E",
+      "secondary": "#EA580C",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "card": "#FFFFFF",
+      "notes": "Teal chrome + orange selection accent; data layers use colorblind-safe ramps and keep thes"
+    },
+    {
+      "id": "pal-194",
+      "name": "Earth Observation / Satellite Imagery Viewer",
+      "accent": "#38BDF8",
+      "secondary": "#FBBF24",
+      "bg": "#111318",
+      "ink": "#E5E7EB",
+      "card": "#1A1D24",
+      "notes": "Neutral dark-grey chrome (not pure black) so imagery colors read true + amber AOI and sele"
+    }
+  ],
+  "typography": [
+    {
+      "id": "typ-1",
+      "name": "Classic Elegant",
+      "category": "Serif + Sans",
+      "headingFont": "Playfair Display",
+      "bodyFont": "Inter",
+      "mood": "elegant,  luxury,  sophisticated",
+      "bestFor": "Luxury brands, fashion, spa, beauty, editorial, magazines, high-end e-commerce"
+    },
+    {
+      "id": "typ-2",
+      "name": "Modern Professional",
+      "category": "Sans + Sans",
+      "headingFont": "Poppins",
+      "bodyFont": "Open Sans",
+      "mood": "modern,  professional,  clean",
+      "bestFor": "SaaS, corporate sites, business apps, startups, professional services"
+    },
+    {
+      "id": "typ-3",
+      "name": "Tech Startup",
+      "category": "Sans + Sans",
+      "headingFont": "Space Grotesk",
+      "bodyFont": "DM Sans",
+      "mood": "tech,  startup,  modern",
+      "bestFor": "Tech companies, startups, SaaS, developer tools, AI products"
+    },
+    {
+      "id": "typ-4",
+      "name": "Editorial Classic",
+      "category": "Serif + Serif",
+      "headingFont": "Cormorant Garamond",
+      "bodyFont": "Libre Baskerville",
+      "mood": "editorial,  classic,  literary",
+      "bestFor": "Publishing, blogs, news sites, literary magazines, book covers"
+    },
+    {
+      "id": "typ-5",
+      "name": "Minimal Swiss",
+      "category": "Sans + Sans",
+      "headingFont": "Inter",
+      "bodyFont": "Inter",
+      "mood": "minimal,  clean,  swiss",
+      "bestFor": "Dashboards, admin panels, documentation, enterprise apps, design systems"
+    },
+    {
+      "id": "typ-6",
+      "name": "Playful Creative",
+      "category": "Display + Sans",
+      "headingFont": "Fredoka",
+      "bodyFont": "Nunito",
+      "mood": "playful,  friendly,  fun",
+      "bestFor": "Children's apps, educational, gaming, creative tools, entertainment"
+    },
+    {
+      "id": "typ-7",
+      "name": "Bold Statement",
+      "category": "Display + Sans",
+      "headingFont": "Bebas Neue",
+      "bodyFont": "Source Sans 3",
+      "mood": "bold,  impactful,  strong",
+      "bestFor": "Marketing sites, portfolios, agencies, event pages, sports"
+    },
+    {
+      "id": "typ-8",
+      "name": "Wellness Calm",
+      "category": "Serif + Sans",
+      "headingFont": "Lora",
+      "bodyFont": "Raleway",
+      "mood": "calm,  wellness,  health",
+      "bestFor": "Health apps, wellness, spa, meditation, yoga, organic brands"
+    },
+    {
+      "id": "typ-9",
+      "name": "Developer Mono",
+      "category": "Mono + Sans",
+      "headingFont": "JetBrains Mono",
+      "bodyFont": "IBM Plex Sans",
+      "mood": "code,  developer,  technical",
+      "bestFor": "Developer tools, documentation, code editors, tech blogs, CLI apps"
+    },
+    {
+      "id": "typ-10",
+      "name": "Retro Vintage",
+      "category": "Display + Serif",
+      "headingFont": "Abril Fatface",
+      "bodyFont": "Merriweather",
+      "mood": "retro,  vintage,  nostalgic",
+      "bestFor": "Vintage brands, breweries, restaurants, creative portfolios, posters"
+    },
+    {
+      "id": "typ-11",
+      "name": "Geometric Modern",
+      "category": "Sans + Sans",
+      "headingFont": "Outfit",
+      "bodyFont": "Work Sans",
+      "mood": "geometric,  modern,  clean",
+      "bestFor": "General purpose, portfolios, agencies, modern brands, landing pages"
+    },
+    {
+      "id": "typ-12",
+      "name": "Luxury Serif",
+      "category": "Serif + Sans",
+      "headingFont": "Cormorant",
+      "bodyFont": "Montserrat",
+      "mood": "luxury,  high-end,  fashion",
+      "bestFor": "Fashion brands, luxury e-commerce, jewelry, high-end services"
+    },
+    {
+      "id": "typ-13",
+      "name": "Friendly SaaS",
+      "category": "Sans + Sans",
+      "headingFont": "Plus Jakarta Sans",
+      "bodyFont": "Plus Jakarta Sans",
+      "mood": "friendly,  modern,  saas",
+      "bestFor": "SaaS products, web apps, dashboards, B2B, productivity tools"
+    },
+    {
+      "id": "typ-14",
+      "name": "News Editorial",
+      "category": "Serif + Sans",
+      "headingFont": "Newsreader",
+      "bodyFont": "Roboto",
+      "mood": "news,  editorial,  journalism",
+      "bestFor": "News sites, blogs, magazines, journalism, content-heavy sites"
+    },
+    {
+      "id": "typ-15",
+      "name": "Handwritten Charm",
+      "category": "Script + Sans",
+      "headingFont": "Caveat",
+      "bodyFont": "Quicksand",
+      "mood": "handwritten,  personal,  friendly",
+      "bestFor": "Personal blogs, invitations, creative portfolios, lifestyle brands"
+    },
+    {
+      "id": "typ-16",
+      "name": "Corporate Trust",
+      "category": "Sans + Sans",
+      "headingFont": "Lexend",
+      "bodyFont": "Source Sans 3",
+      "mood": "corporate,  trustworthy,  accessible",
+      "bestFor": "Enterprise, government, healthcare, finance, accessibility-focused"
+    },
+    {
+      "id": "typ-17",
+      "name": "Brutalist Raw",
+      "category": "Mono + Mono",
+      "headingFont": "Space Mono",
+      "bodyFont": "Space Mono",
+      "mood": "brutalist,  raw,  technical",
+      "bestFor": "Brutalist designs, developer portfolios, experimental, tech art"
+    },
+    {
+      "id": "typ-18",
+      "name": "Fashion Forward",
+      "category": "Sans + Sans",
+      "headingFont": "Syne",
+      "bodyFont": "Manrope",
+      "mood": "fashion,  avant-garde,  creative",
+      "bestFor": "Fashion brands, creative agencies, art galleries, design studios"
+    },
+    {
+      "id": "typ-19",
+      "name": "Soft Rounded",
+      "category": "Sans + Sans",
+      "headingFont": "Varela Round",
+      "bodyFont": "Nunito Sans",
+      "mood": "soft,  rounded,  friendly",
+      "bestFor": "Children's products, pet apps, friendly brands, wellness, soft UI"
+    },
+    {
+      "id": "typ-20",
+      "name": "Premium Sans (DM Sans)",
+      "category": "Sans + Sans",
+      "headingFont": "DM Sans",
+      "bodyFont": "DM Sans",
+      "mood": "premium,  modern,  clean",
+      "bestFor": "Premium brands, modern agencies, SaaS, portfolios, startups"
+    },
+    {
+      "id": "typ-21",
+      "name": "Vietnamese Friendly",
+      "category": "Sans + Sans",
+      "headingFont": "Be Vietnam Pro",
+      "bodyFont": "Noto Sans",
+      "mood": "vietnamese,  international,  readable",
+      "bestFor": "Vietnamese sites, multilingual apps, international products"
+    },
+    {
+      "id": "typ-22",
+      "name": "Japanese Elegant",
+      "category": "Serif + Sans",
+      "headingFont": "Noto Serif JP",
+      "bodyFont": "Noto Sans JP",
+      "mood": "japanese,  elegant,  traditional",
+      "bestFor": "Japanese sites, Japanese restaurants, cultural sites, anime/manga"
+    },
+    {
+      "id": "typ-23",
+      "name": "Korean Modern",
+      "category": "Sans + Sans",
+      "headingFont": "Noto Sans KR",
+      "bodyFont": "Noto Sans KR",
+      "mood": "korean,  modern,  clean",
+      "bestFor": "Korean sites, K-beauty, K-pop, Korean businesses, multilingual"
+    },
+    {
+      "id": "typ-24",
+      "name": "Chinese Traditional",
+      "category": "Serif + Sans",
+      "headingFont": "Noto Serif TC",
+      "bodyFont": "Noto Sans TC",
+      "mood": "chinese,  traditional,  elegant",
+      "bestFor": "Traditional Chinese sites, cultural content, Taiwan/Hong Kong markets"
+    },
+    {
+      "id": "typ-25",
+      "name": "Chinese Simplified",
+      "category": "Sans + Sans",
+      "headingFont": "Noto Sans SC",
+      "bodyFont": "Noto Sans SC",
+      "mood": "chinese,  simplified,  modern",
+      "bestFor": "Simplified Chinese sites, mainland China market, business apps"
+    },
+    {
+      "id": "typ-26",
+      "name": "Arabic Elegant",
+      "category": "Serif + Sans",
+      "headingFont": "Noto Naskh Arabic",
+      "bodyFont": "Noto Sans Arabic",
+      "mood": "arabic,  elegant,  traditional",
+      "bestFor": "Arabic sites, Middle East market, Islamic content, bilingual sites"
+    },
+    {
+      "id": "typ-27",
+      "name": "Thai Modern",
+      "category": "Sans + Sans",
+      "headingFont": "Noto Sans Thai",
+      "bodyFont": "Noto Sans Thai",
+      "mood": "thai,  modern,  readable",
+      "bestFor": "Thai sites, Southeast Asia, tourism, Thai restaurants"
+    },
+    {
+      "id": "typ-28",
+      "name": "Hebrew Modern",
+      "category": "Sans + Sans",
+      "headingFont": "Noto Sans Hebrew",
+      "bodyFont": "Noto Sans Hebrew",
+      "mood": "hebrew,  modern,  RTL",
+      "bestFor": "Hebrew sites, Israeli market, Jewish content, bilingual sites"
+    },
+    {
+      "id": "typ-29",
+      "name": "Legal Professional",
+      "category": "Serif + Sans",
+      "headingFont": "EB Garamond",
+      "bodyFont": "Lato",
+      "mood": "legal,  professional,  traditional",
+      "bestFor": "Law firms, legal services, contracts, formal documents, government"
+    },
+    {
+      "id": "typ-30",
+      "name": "Medical Clean",
+      "category": "Sans + Sans",
+      "headingFont": "Figtree",
+      "bodyFont": "Noto Sans",
+      "mood": "medical,  clean,  accessible",
+      "bestFor": "Healthcare, medical clinics, pharma, health apps, accessibility"
+    },
+    {
+      "id": "typ-31",
+      "name": "Financial Trust",
+      "category": "Sans + Sans",
+      "headingFont": "IBM Plex Sans",
+      "bodyFont": "IBM Plex Sans",
+      "mood": "financial,  trustworthy,  professional",
+      "bestFor": "Banks, finance, insurance, investment, fintech, enterprise"
+    },
+    {
+      "id": "typ-32",
+      "name": "Real Estate Luxury",
+      "category": "Serif + Sans",
+      "headingFont": "Cinzel",
+      "bodyFont": "Josefin Sans",
+      "mood": "real estate,  luxury,  elegant",
+      "bestFor": "Real estate, luxury properties, architecture, interior design"
+    },
+    {
+      "id": "typ-33",
+      "name": "Restaurant Menu",
+      "category": "Serif + Sans",
+      "headingFont": "Playfair Display SC",
+      "bodyFont": "Karla",
+      "mood": "restaurant,  menu,  culinary",
+      "bestFor": "Restaurants, cafes, food blogs, culinary, hospitality"
+    },
+    {
+      "id": "typ-34",
+      "name": "Art Deco",
+      "category": "Display + Sans",
+      "headingFont": "Poiret One",
+      "bodyFont": "Didact Gothic",
+      "mood": "art deco,  vintage,  1920s",
+      "bestFor": "Vintage events, art deco themes, luxury hotels, classic cocktails"
+    },
+    {
+      "id": "typ-35",
+      "name": "Magazine Style",
+      "category": "Serif + Sans",
+      "headingFont": "Libre Bodoni",
+      "bodyFont": "Public Sans",
+      "mood": "magazine,  editorial,  publishing",
+      "bestFor": "Magazines, online publications, editorial content, journalism"
+    },
+    {
+      "id": "typ-36",
+      "name": "Crypto/Web3",
+      "category": "Sans + Sans",
+      "headingFont": "Orbitron",
+      "bodyFont": "Exo 2",
+      "mood": "crypto,  web3,  futuristic",
+      "bestFor": "Crypto platforms, NFT, blockchain, web3, futuristic tech"
+    },
+    {
+      "id": "typ-37",
+      "name": "Gaming Bold",
+      "category": "Display + Sans",
+      "headingFont": "Russo One",
+      "bodyFont": "Chakra Petch",
+      "mood": "gaming,  bold,  action",
+      "bestFor": "Gaming, esports, action games, competitive sports, entertainment"
+    },
+    {
+      "id": "typ-38",
+      "name": "Indie/Craft",
+      "category": "Display + Sans",
+      "headingFont": "Amatic SC",
+      "bodyFont": "Cabin",
+      "mood": "indie,  craft,  handmade",
+      "bestFor": "Craft brands, indie products, artisan, handmade, organic products"
+    },
+    {
+      "id": "typ-39",
+      "name": "Startup Bold (Outfit + Rubik)",
+      "category": "Sans + Sans",
+      "headingFont": "Outfit",
+      "bodyFont": "Rubik",
+      "mood": "startup,  bold,  modern",
+      "bestFor": "Startups, pitch decks, product launches, bold brands"
+    },
+    {
+      "id": "typ-40",
+      "name": "E-commerce Clean",
+      "category": "Sans + Sans",
+      "headingFont": "Rubik",
+      "bodyFont": "Nunito Sans",
+      "mood": "ecommerce,  clean,  shopping",
+      "bestFor": "E-commerce, online stores, product pages, retail, shopping"
+    },
+    {
+      "id": "typ-41",
+      "name": "Academic/Research",
+      "category": "Serif + Sans",
+      "headingFont": "Crimson Pro",
+      "bodyFont": "Atkinson Hyperlegible",
+      "mood": "academic,  research,  scholarly",
+      "bestFor": "Universities, research papers, academic journals, educational"
+    },
+    {
+      "id": "typ-42",
+      "name": "Dashboard Data",
+      "category": "Mono + Sans",
+      "headingFont": "Fira Code",
+      "bodyFont": "Fira Sans",
+      "mood": "dashboard,  data,  analytics",
+      "bestFor": "Dashboards, analytics, data visualization, admin panels"
+    },
+    {
+      "id": "typ-43",
+      "name": "Music/Entertainment",
+      "category": "Display + Sans",
+      "headingFont": "Righteous",
+      "bodyFont": "Poppins",
+      "mood": "music,  entertainment,  fun",
+      "bestFor": "Music platforms, entertainment, events, festivals, performers"
+    },
+    {
+      "id": "typ-44",
+      "name": "Minimalist Portfolio",
+      "category": "Sans + Sans",
+      "headingFont": "Archivo",
+      "bodyFont": "Space Grotesk",
+      "mood": "minimal,  portfolio,  designer",
+      "bestFor": "Design portfolios, creative professionals, minimalist brands"
+    },
+    {
+      "id": "typ-45",
+      "name": "Kids/Education",
+      "category": "Display + Sans",
+      "headingFont": "Baloo 2",
+      "bodyFont": "Comic Neue",
+      "mood": "kids,  education,  playful",
+      "bestFor": "Children's apps, educational games, kid-friendly content"
+    },
+    {
+      "id": "typ-46",
+      "name": "Wedding/Romance",
+      "category": "Script + Serif",
+      "headingFont": "Great Vibes",
+      "bodyFont": "Cormorant Infant",
+      "mood": "wedding,  romance,  elegant",
+      "bestFor": "Wedding sites, invitations, romantic brands, bridal"
+    },
+    {
+      "id": "typ-47",
+      "name": "Science/Tech",
+      "category": "Sans + Sans",
+      "headingFont": "Exo",
+      "bodyFont": "Roboto Mono",
+      "mood": "science,  technology,  research",
+      "bestFor": "Science, research, tech documentation, data-heavy sites"
+    },
+    {
+      "id": "typ-48",
+      "name": "Accessibility First",
+      "category": "Sans + Sans",
+      "headingFont": "Atkinson Hyperlegible",
+      "bodyFont": "Atkinson Hyperlegible",
+      "mood": "accessible,  readable,  inclusive",
+      "bestFor": "Accessibility-critical sites, government, healthcare, inclusive design"
+    },
+    {
+      "id": "typ-49",
+      "name": "Sports/Fitness",
+      "category": "Sans + Sans",
+      "headingFont": "Barlow Condensed",
+      "bodyFont": "Barlow",
+      "mood": "sports,  fitness,  athletic",
+      "bestFor": "Sports, fitness, gyms, athletic brands, competition"
+    },
+    {
+      "id": "typ-50",
+      "name": "Luxury Minimalist",
+      "category": "Serif + Sans",
+      "headingFont": "Bodoni Moda",
+      "bodyFont": "Jost",
+      "mood": "luxury,  minimalist,  high-end",
+      "bestFor": "Luxury minimalist brands, high-end fashion, premium products"
+    },
+    {
+      "id": "typ-51",
+      "name": "Tech/HUD Mono",
+      "category": "Mono + Mono",
+      "headingFont": "Share Tech Mono",
+      "bodyFont": "Fira Code",
+      "mood": "tech,  futuristic,  hud",
+      "bestFor": "Sci-fi interfaces, developer tools, cybersecurity, dashboards"
+    },
+    {
+      "id": "typ-52",
+      "name": "Pixel Retro",
+      "category": "Display + Sans",
+      "headingFont": "Press Start 2P",
+      "bodyFont": "VT323",
+      "mood": "pixel,  retro,  gaming",
+      "bestFor": "Pixel art games, retro websites, creative portfolios"
+    },
+    {
+      "id": "typ-53",
+      "name": "Neubrutalist Bold",
+      "category": "Display + Sans",
+      "headingFont": "Lexend Mega",
+      "bodyFont": "Public Sans",
+      "mood": "bold,  neubrutalist,  loud",
+      "bestFor": "Neubrutalist designs, Gen Z brands, bold marketing"
+    },
+    {
+      "id": "typ-54",
+      "name": "Academic/Archival",
+      "category": "Serif + Serif",
+      "headingFont": "EB Garamond",
+      "bodyFont": "Crimson Text",
+      "mood": "academic,  old-school,  university",
+      "bestFor": "University sites, archives, research papers, history"
+    },
+    {
+      "id": "typ-55",
+      "name": "Spatial Clear",
+      "category": "Sans + Sans",
+      "headingFont": "Inter",
+      "bodyFont": "Inter",
+      "mood": "spatial,  legible,  glass",
+      "bestFor": "Spatial computing, AR/VR, glassmorphism interfaces"
+    },
+    {
+      "id": "typ-56",
+      "name": "Kinetic Motion",
+      "category": "Display + Mono",
+      "headingFont": "Syncopate",
+      "bodyFont": "Space Mono",
+      "mood": "kinetic,  motion,  futuristic",
+      "bestFor": "Music festivals, automotive, high-energy brands"
+    },
+    {
+      "id": "typ-57",
+      "name": "Gen Z Brutal",
+      "category": "Display + Sans",
+      "headingFont": "Anton",
+      "bodyFont": "Epilogue",
+      "mood": "brutal,  loud,  shouty",
+      "bestFor": "Gen Z marketing, streetwear, viral campaigns"
+    },
+    {
+      "id": "typ-58",
+      "name": "Bauhaus Geometric",
+      "category": "Geometric Sans + Single Weight",
+      "headingFont": "Outfit",
+      "bodyFont": "Outfit",
+      "mood": "bauhaus,  geometric,  constructivist",
+      "bestFor": "Bauhaus mobile apps, bold editorial mobile, design-forward branding apps, art/cu"
+    },
+    {
+      "id": "typ-59",
+      "name": "Minimalist Monochrome Editorial",
+      "category": "Serif + Serif + Mono (Triple Stack)",
+      "headingFont": "Playfair Display",
+      "bodyFont": "Source Serif 4",
+      "mood": "monochrome,  editorial,  austere",
+      "bestFor": "Luxury fashion mobile apps, editorial publications, digital exhibitions, portfol"
+    },
+    {
+      "id": "typ-60",
+      "name": "Modern Dark Cinema (Inter System)",
+      "category": "Sans + Mono",
+      "headingFont": "Inter",
+      "bodyFont": "Inter",
+      "mood": "dark,  cinematic,  technical",
+      "bestFor": "Developer tools, fintech/trading, AI dashboards, streaming platforms, high-end p"
+    },
+    {
+      "id": "typ-61",
+      "name": "SaaS Mobile Boutique (Calistoga + Inter)",
+      "category": "Display Serif + Sans + Mono",
+      "headingFont": "Calistoga",
+      "bodyFont": "Inter",
+      "mood": "saas,  boutique,  electric",
+      "bestFor": "B2B SaaS mobile, fintech apps, analytics dashboards, marketing tools, operations"
+    },
+    {
+      "id": "typ-62",
+      "name": "Terminal CLI Monospace",
+      "category": "Mono + Mono (Single Family)",
+      "headingFont": "JetBrains Mono",
+      "bodyFont": "JetBrains Mono",
+      "mood": "terminal,  cli,  hacker",
+      "bestFor": "Developer tools, Web3/blockchain apps, hacker aesthetic, sci-fi games, ARG, secu"
+    },
+    {
+      "id": "typ-63",
+      "name": "Kinetic Brutalism (Space Grotesk)",
+      "category": "Geometric Sans (Single Dominant)",
+      "headingFont": "Space Grotesk",
+      "bodyFont": "Space Grotesk",
+      "mood": "kinetic,  brutalist,  aggressive",
+      "bestFor": "Music/culture apps, sports platforms, brand flagship mobile, performance dashboa"
+    },
+    {
+      "id": "typ-64",
+      "name": "Flat Design Mobile (System Bold)",
+      "category": "Sans + Sans",
+      "headingFont": "Inter",
+      "bodyFont": "Inter",
+      "mood": "flat,  clean,  system",
+      "bestFor": "Cross-platform apps, dashboards, system UI, onboarding, marketing pages, informa"
+    },
+    {
+      "id": "typ-65",
+      "name": "Material You MD3 (Roboto System)",
+      "category": "Sans (System Default)",
+      "headingFont": "Roboto",
+      "bodyFont": "Roboto",
+      "mood": "material design 3,  md3,  android",
+      "bestFor": "Android apps, cross-platform tools, productivity software, data-heavy B2B dashbo"
+    },
+    {
+      "id": "typ-66",
+      "name": "Neo Brutalism Mobile (Space Grotesk Bold)",
+      "category": "Geometric Sans (Bold-Only)",
+      "headingFont": "Space Grotesk",
+      "bodyFont": "Space Grotesk",
+      "mood": "neo brutalism,  pop art,  loud",
+      "bestFor": "Creative tools, Gen-Z marketing, e-commerce for youth culture, content portfolio"
+    },
+    {
+      "id": "typ-67",
+      "name": "Bold Typography Mobile (Inter Poster)",
+      "category": "Sans + Serif (Display) + Mono",
+      "headingFont": "Inter",
+      "bodyFont": "Playfair Display",
+      "mood": "bold typography,  editorial,  poster",
+      "bestFor": "Creative brand flagships, reading platforms, event apps, flash pages, luxury mob"
+    },
+    {
+      "id": "typ-68",
+      "name": "Academia Mobile (Cormorant + Crimson + Cinzel)",
+      "category": "Serif + Book Serif + Engraved (Triple Stack)",
+      "headingFont": "Cormorant Garamond",
+      "bodyFont": "Crimson Pro",
+      "mood": "academia,  library,  mahogany",
+      "bestFor": "Knowledge management apps, scholarly reading tools, personal brand portfolios, R"
+    },
+    {
+      "id": "typ-69",
+      "name": "Cyberpunk Mobile (Orbitron + JetBrains Mono)",
+      "category": "Tech Display + Mono",
+      "headingFont": "Orbitron",
+      "bodyFont": "JetBrains Mono",
+      "mood": "cyberpunk,  neon,  glitch",
+      "bestFor": "Gaming companion apps, fintech/crypto, data visualization, dark brand apps, cybe"
+    },
+    {
+      "id": "typ-70",
+      "name": "Web3 Bitcoin DeFi (Space Grotesk + Inter + Mono)",
+      "category": "Geometric Sans + Sans + Mono (Triple)",
+      "headingFont": "Space Grotesk",
+      "bodyFont": "Inter",
+      "mood": "web3,  bitcoin,  defi",
+      "bestFor": "DeFi protocols and wallets, NFT platforms, metaverse social apps, high-tech bran"
+    },
+    {
+      "id": "typ-71",
+      "name": "Claymorphism Mobile (Nunito + DM Sans)",
+      "category": "Display Rounded + Geometric Sans",
+      "headingFont": "Nunito",
+      "bodyFont": "DM Sans",
+      "mood": "claymorphism,  clay,  rounded",
+      "bestFor": "Children education apps, teen social, brand mascot apps, creative tools, fintech"
+    },
+    {
+      "id": "typ-72",
+      "name": "Enterprise SaaS Mobile (Plus Jakarta Sans)",
+      "category": "Geometric Sans (Single Family)",
+      "headingFont": "Plus Jakarta Sans",
+      "bodyFont": "Plus Jakarta Sans",
+      "mood": "enterprise,  saas,  b2b",
+      "bestFor": "B2B SaaS apps, productivity tools, government and finance mobile apps, admin das"
+    },
+    {
+      "id": "typ-73",
+      "name": "Sketch Hand-Drawn Mobile (Kalam + Patrick Hand)",
+      "category": "Handwritten + Handwritten (Dual)",
+      "headingFont": "Kalam",
+      "bodyFont": "Patrick Hand",
+      "mood": "sketch,  hand-drawn,  handwriting",
+      "bestFor": "Journaling apps, prototype tools, children's picturebook apps, creative platform"
+    },
+    {
+      "id": "typ-74",
+      "name": "Neumorphism Mobile (Plus Jakarta Sans + System)",
+      "category": "Geometric Sans (System Fallback)",
+      "headingFont": "Plus Jakarta Sans",
+      "bodyFont": "Plus Jakarta Sans",
+      "mood": "neumorphism,  soft ui,  monochromatic",
+      "bestFor": "Smart home controls, minimal tools, aesthetic dashboards, health monitors, brand"
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-elevated",
+      "name": "Elevado Limpo",
+      "tags": "limpo branco sombra saas",
+      "styles": {
+        "background": "#FFFFFF",
+        "color": "#141416",
+        "border": "1px solid rgba(20,20,22,0.08)",
+        "borderRadius": "18px",
+        "boxShadow": "0 16px 38px -16px rgba(15,23,42,0.16)",
+        "dataPcFx": "hover-lift"
+      }
+    },
+    {
+      "id": "card-glass",
+      "name": "Vidro Fosco",
+      "tags": "glass blur translucido moderno",
+      "styles": {
+        "background": "rgba(255,255,255,0.74)",
+        "color": "#141416",
+        "backdropFilter": "blur(16px)",
+        "border": "1px solid rgba(255,255,255,0.55)",
+        "borderRadius": "18px",
+        "boxShadow": "0 12px 32px -12px rgba(15,23,42,0.14)"
+      }
+    },
+    {
+      "id": "card-bento",
+      "name": "Bento Suave",
+      "tags": "bento apple cinza suave",
+      "styles": {
+        "background": "#F5F4F1",
+        "color": "#18181B",
+        "border": "1px solid rgba(24,24,27,0.07)",
+        "borderRadius": "22px",
+        "boxShadow": "inset 0 1px 0 rgba(255,255,255,0.85)"
+      }
+    },
+    {
+      "id": "card-dark",
+      "name": "Obsidian Pro",
+      "tags": "dark preto contraste pro",
+      "styles": {
+        "background": "linear-gradient(180deg, #1E1F24 0%, #131417 100%)",
+        "color": "#F4F4F5",
+        "border": "1px solid rgba(255,255,255,0.12)",
+        "borderRadius": "18px",
+        "boxShadow": "0 22px 48px -18px rgba(0,0,0,0.52)"
+      }
+    },
+    {
+      "id": "card-editorial",
+      "name": "Editorial 1px",
+      "tags": "swiss reto minimalista hairline",
+      "styles": {
+        "background": "#FBF9F5",
+        "color": "#1A1816",
+        "border": "1px solid rgba(26,24,22,0.18)",
+        "borderRadius": "10px",
+        "boxShadow": "none"
+      }
+    },
+    {
+      "id": "card-shimmer",
+      "name": "Dark Shimmer",
+      "tags": "magicui brilho animado destaque",
+      "styles": {
+        "background": "linear-gradient(135deg, #18181B 0%, #27272A 100%)",
+        "color": "#FAFAFA",
+        "border": "1px solid rgba(255,255,255,0.16)",
+        "borderRadius": "18px",
+        "boxShadow": "0 18px 40px -16px rgba(0,0,0,0.44)",
+        "dataPcFx": "shimmer-beam"
+      }
+    },
+    {
+      "id": "card-3d-tilt",
+      "name": "Interativo 3D",
+      "tags": "3d perspectiva interativo hover",
+      "styles": {
+        "background": "#FFFFFF",
+        "color": "#141416",
+        "border": "1px solid rgba(20,20,22,0.1)",
+        "borderRadius": "18px",
+        "boxShadow": "0 16px 36px -14px rgba(0,0,0,0.15)",
+        "dataPcFx": "tilt-3d"
+      }
+    },
+    {
+      "id": "card-outline",
+      "name": "Contorno Limpo",
+      "tags": "transparente minimalista linha",
+      "styles": {
+        "background": "transparent",
+        "border": "1px solid rgba(24,24,27,0.2)",
+        "borderRadius": "14px",
+        "boxShadow": "none"
+      }
+    }
+  ],
+  "buttons": [
+    {
+      "id": "btn-pill-dark",
+      "name": "Pílula Sólida",
+      "tags": "solido arredondado primario",
+      "styles": {
+        "background": "#141416",
+        "color": "#FFFFFF",
+        "borderRadius": "999px",
+        "border": "1px solid transparent",
+        "boxShadow": "0 8px 20px -8px rgba(0,0,0,0.34)",
+        "textAlign": "center",
+        "justifyContent": "center",
+        "dataPcFx": "hover-lift"
+      }
+    },
+    {
+      "id": "btn-shimmer",
+      "name": "Shimmer CTA",
+      "tags": "magicui brilho animado cta",
+      "styles": {
+        "background": "linear-gradient(180deg, #27272A 0%, #141416 100%)",
+        "color": "#FFFFFF",
+        "borderRadius": "999px",
+        "border": "1px solid rgba(255,255,255,0.18)",
+        "boxShadow": "0 10px 24px -8px rgba(0,0,0,0.4)",
+        "textAlign": "center",
+        "justifyContent": "center",
+        "dataPcFx": "shimmer-beam"
+      }
+    },
+    {
+      "id": "btn-outline",
+      "name": "Contorno Nítido",
+      "tags": "secundario transparente borda",
+      "styles": {
+        "background": "transparent",
+        "color": "#141416",
+        "border": "1.5px solid #141416",
+        "borderRadius": "999px",
+        "boxShadow": "none",
+        "textAlign": "center",
+        "justifyContent": "center"
+      }
+    },
+    {
+      "id": "btn-editorial",
+      "name": "Reto SaaS",
+      "tags": "linear vercel reto moderno",
+      "styles": {
+        "background": "#141416",
+        "color": "#FAFAFA",
+        "borderRadius": "8px",
+        "border": "1px solid transparent",
+        "boxShadow": "0 2px 8px rgba(0,0,0,0.16)",
+        "textAlign": "center",
+        "justifyContent": "center"
+      }
+    },
+    {
+      "id": "btn-soft",
+      "name": "Suave Neutro",
+      "tags": "cinza claro discreto",
+      "styles": {
+        "background": "#EFEFED",
+        "color": "#141416",
+        "borderRadius": "10px",
+        "border": "1px solid rgba(20,20,22,0.08)",
+        "boxShadow": "none",
+        "textAlign": "center",
+        "justifyContent": "center"
+      }
+    },
+    {
+      "id": "btn-glass",
+      "name": "Vidro Fosco",
+      "tags": "glass blur sobre imagem",
+      "styles": {
+        "background": "rgba(255,255,255,0.78)",
+        "color": "#141416",
+        "backdropFilter": "blur(10px)",
+        "border": "1px solid rgba(20,20,22,0.14)",
+        "borderRadius": "999px",
+        "boxShadow": "0 6px 18px -8px rgba(0,0,0,0.15)",
+        "textAlign": "center",
+        "justifyContent": "center"
+      }
+    },
+    {
+      "id": "btn-white-pop",
+      "name": "Branco Destaque",
+      "tags": "fundo escuro contraste",
+      "styles": {
+        "background": "#FFFFFF",
+        "color": "#141416",
+        "borderRadius": "999px",
+        "border": "1px solid rgba(20,20,22,0.08)",
+        "boxShadow": "0 10px 24px -10px rgba(0,0,0,0.26)",
+        "textAlign": "center",
+        "justifyContent": "center",
+        "dataPcFx": "hover-lift"
+      }
+    },
+    {
+      "id": "btn-glow-accent",
+      "name": "Borda Luminosa",
+      "tags": "destaque glow hover",
+      "styles": {
+        "background": "#18181B",
+        "color": "#FFFFFF",
+        "borderRadius": "12px",
+        "border": "1px solid rgba(255,255,255,0.2)",
+        "boxShadow": "0 0 0 1px rgba(255,255,255,0.1), 0 10px 26px -8px rgba(0,0,0,0.38)",
+        "textAlign": "center",
+        "justifyContent": "center",
+        "dataPcFx": "border-beam"
+      }
+    }
+  ],
+  "uxGuidelines": [
+    {
+      "id": "ux-1",
+      "category": "Navigation",
+      "title": "Smooth Scroll",
+      "doText": "Use scroll-behavior: smooth on html element",
+      "dontText": "Jump directly without transition",
+      "severity": "High"
+    },
+    {
+      "id": "ux-2",
+      "category": "Navigation",
+      "title": "Sticky Navigation",
+      "doText": "Add padding-top to body equal to nav height",
+      "dontText": "Let nav overlap first section content",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-3",
+      "category": "Navigation",
+      "title": "Active State",
+      "doText": "Highlight active nav item with color/underline",
+      "dontText": "No visual feedback on current location",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-4",
+      "category": "Navigation",
+      "title": "Back Button",
+      "doText": "Preserve navigation history properly",
+      "dontText": "Break browser/app back button behavior",
+      "severity": "High"
+    },
+    {
+      "id": "ux-5",
+      "category": "Navigation",
+      "title": "Deep Linking",
+      "doText": "Update URL on state/view changes",
+      "dontText": "Static URLs for dynamic content",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-6",
+      "category": "Navigation",
+      "title": "Breadcrumbs",
+      "doText": "Use for sites with 3+ levels of depth",
+      "dontText": "Use for flat single-level sites",
+      "severity": "Low"
+    },
+    {
+      "id": "ux-7",
+      "category": "Animation",
+      "title": "Excessive Motion",
+      "doText": "Animate 1-2 key elements per view maximum",
+      "dontText": "Animate everything that moves",
+      "severity": "High"
+    },
+    {
+      "id": "ux-8",
+      "category": "Animation",
+      "title": "Duration Timing",
+      "doText": "Use shared motion tokens and test that feedback stays responsive",
+      "dontText": "Present 150-300ms or any cutoff as a universal requirement",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-9",
+      "category": "Animation",
+      "title": "Reduced Motion",
+      "doText": "Check prefers-reduced-motion media query",
+      "dontText": "Ignore accessibility motion settings",
+      "severity": "High"
+    },
+    {
+      "id": "ux-10",
+      "category": "Animation",
+      "title": "Loading States",
+      "doText": "Use skeleton screens or spinners",
+      "dontText": "Leave UI frozen with no feedback",
+      "severity": "High"
+    },
+    {
+      "id": "ux-11",
+      "category": "Animation",
+      "title": "Hover vs Tap",
+      "doText": "Use click/tap for primary interactions",
+      "dontText": "Rely only on hover for important actions",
+      "severity": "High"
+    },
+    {
+      "id": "ux-12",
+      "category": "Animation",
+      "title": "Continuous Animation",
+      "doText": "Use for loading indicators only",
+      "dontText": "Use for decorative elements",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-13",
+      "category": "Animation",
+      "title": "Transform Performance",
+      "doText": "Use transform and opacity for animations",
+      "dontText": "Animate width/height/top/left properties",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-14",
+      "category": "Animation",
+      "title": "Easing Functions",
+      "doText": "Use deceleration when arriving acceleration when leaving and linear for constant-rate progress",
+      "dontText": "Reject linear easing even for steady rotation or progress",
+      "severity": "Low"
+    },
+    {
+      "id": "ux-15",
+      "category": "Layout",
+      "title": "Z-Index Management",
+      "doText": "Define z-index scale system (10 20 30 50)",
+      "dontText": "Use arbitrary large z-index values",
+      "severity": "High"
+    },
+    {
+      "id": "ux-16",
+      "category": "Layout",
+      "title": "Overflow Hidden",
+      "doText": "Test all content fits within containers",
+      "dontText": "Blindly apply overflow-hidden",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-17",
+      "category": "Layout",
+      "title": "Fixed Positioning",
+      "doText": "Account for safe areas and other fixed elements",
+      "dontText": "Stack multiple fixed elements carelessly",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-18",
+      "category": "Layout",
+      "title": "Stacking Context",
+      "doText": "Understand what creates new stacking context",
+      "dontText": "Expect z-index to work across contexts",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-19",
+      "category": "Layout",
+      "title": "Content Jumping",
+      "doText": "Reserve appropriate space or keep async states in a stable content-driven container",
+      "dontText": "Insert compact text or media without a layout strategy",
+      "severity": "High"
+    },
+    {
+      "id": "ux-20",
+      "category": "Layout",
+      "title": "Viewport Units",
+      "doText": "Use dvh or account for mobile browser chrome",
+      "dontText": "Use 100vh for full-screen mobile layouts",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-21",
+      "category": "Layout",
+      "title": "Container Width",
+      "doText": "Limit max-width for text content (65-75ch)",
+      "dontText": "Let text span full viewport width",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-22",
+      "category": "Touch",
+      "title": "Touch Target Size",
+      "doText": "Use 44pt on iOS and 48dp on Android; for web use the separate WCAG Target Size rule",
+      "dontText": "Treat one unit or minimum as universal across platforms",
+      "severity": "High"
+    },
+    {
+      "id": "ux-23",
+      "category": "Touch",
+      "title": "Touch Spacing",
+      "doText": "Minimum 8px gap between touch targets",
+      "dontText": "Tightly packed clickable elements",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-24",
+      "category": "Touch",
+      "title": "Gesture Conflicts",
+      "doText": "Avoid horizontal swipe on main content",
+      "dontText": "Override system gestures",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-25",
+      "category": "Touch",
+      "title": "Tap Delay",
+      "doText": "Use touch-action CSS or fastclick",
+      "dontText": "Default mobile tap handling",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-26",
+      "category": "Touch",
+      "title": "Pull to Refresh",
+      "doText": "Disable where not needed",
+      "dontText": "Enable by default everywhere",
+      "severity": "Low"
+    },
+    {
+      "id": "ux-27",
+      "category": "Touch",
+      "title": "Haptic Feedback",
+      "doText": "Use for confirmations and important actions",
+      "dontText": "Overuse vibration feedback",
+      "severity": "Low"
+    },
+    {
+      "id": "ux-28",
+      "category": "Interaction",
+      "title": "Focus States",
+      "doText": "Use a visible focus ring on every interactive control, including modal controls",
+      "dontText": "Remove focus outline without replacement",
+      "severity": "High"
+    },
+    {
+      "id": "ux-29",
+      "category": "Interaction",
+      "title": "Hover States",
+      "doText": "Change cursor and add subtle visual change",
+      "dontText": "No hover feedback on clickable elements",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-30",
+      "category": "Interaction",
+      "title": "Active States",
+      "doText": "Add pressed/active state visual change",
+      "dontText": "No feedback during interaction",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-31",
+      "category": "Interaction",
+      "title": "Disabled States",
+      "doText": "Reduce opacity and change cursor",
+      "dontText": "Confuse disabled with normal state",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-32",
+      "category": "Interaction",
+      "title": "Loading Buttons",
+      "doText": "Disable button and show loading state",
+      "dontText": "Allow multiple clicks during processing",
+      "severity": "High"
+    },
+    {
+      "id": "ux-33",
+      "category": "Interaction",
+      "title": "Error Feedback",
+      "doText": "Show clear error messages near problem",
+      "dontText": "Silent failures with no feedback",
+      "severity": "High"
+    },
+    {
+      "id": "ux-34",
+      "category": "Interaction",
+      "title": "Success Feedback",
+      "doText": "Show success message or visual change",
+      "dontText": "No confirmation of completed action",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-35",
+      "category": "Interaction",
+      "title": "Confirmation Dialogs",
+      "doText": "Confirm before delete/irreversible actions",
+      "dontText": "Delete without confirmation",
+      "severity": "High"
+    },
+    {
+      "id": "ux-36",
+      "category": "Accessibility",
+      "title": "Color Contrast",
+      "doText": "Minimum 4.5:1 ratio for normal text",
+      "dontText": "Low contrast text",
+      "severity": "High"
+    },
+    {
+      "id": "ux-37",
+      "category": "Accessibility",
+      "title": "Color Only",
+      "doText": "Use icons/text in addition to color",
+      "dontText": "Red/green only for error/success",
+      "severity": "High"
+    },
+    {
+      "id": "ux-38",
+      "category": "Accessibility",
+      "title": "Alt Text",
+      "doText": "Descriptive alt text for meaningful images",
+      "dontText": "Empty or missing alt attributes",
+      "severity": "High"
+    },
+    {
+      "id": "ux-39",
+      "category": "Accessibility",
+      "title": "Heading Hierarchy",
+      "doText": "Use sequential heading levels h1-h6",
+      "dontText": "Skip heading levels or misuse for styling",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-40",
+      "category": "Accessibility",
+      "title": "ARIA Labels",
+      "doText": "Add aria-label for icon-only buttons",
+      "dontText": "Icon buttons without labels",
+      "severity": "High"
+    },
+    {
+      "id": "ux-41",
+      "category": "Accessibility",
+      "title": "Keyboard Navigation",
+      "doText": "Keep tab order aligned with visual order and test every action without a pointer",
+      "dontText": "Keyboard traps or illogical tab order",
+      "severity": "High"
+    },
+    {
+      "id": "ux-42",
+      "category": "Accessibility",
+      "title": "Screen Reader",
+      "doText": "Use semantic HTML and ARIA properly",
+      "dontText": "Div soup with no semantics",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-43",
+      "category": "Accessibility",
+      "title": "Form Labels",
+      "doText": "Use label with for attribute or wrap input",
+      "dontText": "Placeholder-only inputs",
+      "severity": "High"
+    },
+    {
+      "id": "ux-44",
+      "category": "Accessibility",
+      "title": "Error Messages",
+      "doText": "Use aria-live or role=alert for errors",
+      "dontText": "Visual-only error indication",
+      "severity": "High"
+    },
+    {
+      "id": "ux-45",
+      "category": "Accessibility",
+      "title": "Skip Links",
+      "doText": "Provide skip to main content link",
+      "dontText": "No skip link on nav-heavy pages",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-46",
+      "category": "Performance",
+      "title": "Image Optimization",
+      "doText": "Use appropriate size and format (WebP)",
+      "dontText": "Unoptimized full-size images",
+      "severity": "High"
+    },
+    {
+      "id": "ux-47",
+      "category": "Performance",
+      "title": "Lazy Loading",
+      "doText": "Lazy load below-fold images and content",
+      "dontText": "Load everything upfront",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-48",
+      "category": "Performance",
+      "title": "Code Splitting",
+      "doText": "Split code by route/feature",
+      "dontText": "Single large bundle",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-49",
+      "category": "Performance",
+      "title": "Caching",
+      "doText": "Set appropriate cache headers",
+      "dontText": "No caching strategy",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-50",
+      "category": "Performance",
+      "title": "Font Loading",
+      "doText": "Use font-display swap or optional",
+      "dontText": "Invisible text during font load",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-51",
+      "category": "Performance",
+      "title": "Third Party Scripts",
+      "doText": "Load non-critical scripts async/defer",
+      "dontText": "Synchronous third-party scripts",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-52",
+      "category": "Performance",
+      "title": "Bundle Size",
+      "doText": "Monitor and minimize bundle size",
+      "dontText": "Ignore bundle size growth",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-53",
+      "category": "Performance",
+      "title": "Render Blocking",
+      "doText": "Inline critical CSS defer non-critical",
+      "dontText": "Large blocking CSS files",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-54",
+      "category": "Forms",
+      "title": "Input Labels",
+      "doText": "Always show label above or beside input",
+      "dontText": "Placeholder as only label",
+      "severity": "High"
+    },
+    {
+      "id": "ux-55",
+      "category": "Forms",
+      "title": "Error Placement",
+      "doText": "Show a specific error below the input and reference it with aria-describedby",
+      "dontText": "Show only a top-level error without identifying each invalid field",
+      "severity": "High"
+    },
+    {
+      "id": "ux-56",
+      "category": "Forms",
+      "title": "Inline Validation",
+      "doText": "Validate on blur for most fields",
+      "dontText": "Validate only on submit",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-57",
+      "category": "Forms",
+      "title": "Input Types",
+      "doText": "Use email tel number url etc",
+      "dontText": "Text input for everything",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-58",
+      "category": "Forms",
+      "title": "Autofill Support",
+      "doText": "Use autocomplete attribute properly",
+      "dontText": "Block or ignore autofill",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-59",
+      "category": "Forms",
+      "title": "Required Indicators",
+      "doText": "Use asterisk or (required) text",
+      "dontText": "No indication of required fields",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-60",
+      "category": "Forms",
+      "title": "Password Visibility",
+      "doText": "Toggle to show/hide password",
+      "dontText": "No visibility toggle",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-61",
+      "category": "Forms",
+      "title": "Submit Feedback",
+      "doText": "Show loading then success/error state",
+      "dontText": "No feedback after submit",
+      "severity": "High"
+    },
+    {
+      "id": "ux-62",
+      "category": "Forms",
+      "title": "Input Affordance",
+      "doText": "Use distinct input styling",
+      "dontText": "Inputs that look like plain text",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-63",
+      "category": "Forms",
+      "title": "Mobile Keyboards",
+      "doText": "Use inputmode attribute",
+      "dontText": "Default keyboard for all inputs",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-64",
+      "category": "Responsive",
+      "title": "Mobile First",
+      "doText": "Start with mobile styles then add breakpoints",
+      "dontText": "Desktop-first causing mobile issues",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-65",
+      "category": "Responsive",
+      "title": "Breakpoint Testing",
+      "doText": "Test at 320 375 414 768 1024 1440",
+      "dontText": "Only test on your device",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-66",
+      "category": "Responsive",
+      "title": "Touch Friendly",
+      "doText": "Increase touch targets on mobile",
+      "dontText": "Same tiny buttons on mobile",
+      "severity": "High"
+    },
+    {
+      "id": "ux-67",
+      "category": "Responsive",
+      "title": "Readable Font Size",
+      "doText": "Minimum 16px body text on mobile",
+      "dontText": "Tiny text on mobile",
+      "severity": "High"
+    },
+    {
+      "id": "ux-68",
+      "category": "Responsive",
+      "title": "Viewport Meta",
+      "doText": "Use width=device-width initial-scale=1",
+      "dontText": "Missing or incorrect viewport",
+      "severity": "High"
+    },
+    {
+      "id": "ux-69",
+      "category": "Responsive",
+      "title": "Horizontal Scroll",
+      "doText": "Ensure content fits viewport width",
+      "dontText": "Content wider than viewport",
+      "severity": "High"
+    },
+    {
+      "id": "ux-70",
+      "category": "Responsive",
+      "title": "Image Scaling",
+      "doText": "Use max-width: 100% on images",
+      "dontText": "Fixed width images overflow",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-71",
+      "category": "Responsive",
+      "title": "Table Handling",
+      "doText": "Use horizontal scroll or card layout",
+      "dontText": "Wide tables breaking layout",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-72",
+      "category": "Typography",
+      "title": "Line Height",
+      "doText": "Use 1.5-1.75 for body text",
+      "dontText": "Cramped or excessive line height",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-73",
+      "category": "Typography",
+      "title": "Line Length",
+      "doText": "Limit to 65-75 characters per line",
+      "dontText": "Full-width text on large screens",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-74",
+      "category": "Typography",
+      "title": "Font Size Scale",
+      "doText": "Use consistent modular scale",
+      "dontText": "Random font sizes",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-75",
+      "category": "Typography",
+      "title": "Font Loading",
+      "doText": "Reserve space with fallback font",
+      "dontText": "Layout shift when fonts load",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-76",
+      "category": "Typography",
+      "title": "Contrast Readability",
+      "doText": "Use darker text on light backgrounds",
+      "dontText": "Gray text on gray background",
+      "severity": "High"
+    },
+    {
+      "id": "ux-77",
+      "category": "Typography",
+      "title": "Heading Clarity",
+      "doText": "Clear size/weight difference",
+      "dontText": "Headings similar to body text",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-78",
+      "category": "Feedback",
+      "title": "Loading Indicators",
+      "doText": "Follow platform and component guidance; preserve layout focus and accessible busy status",
+      "dontText": "Apply one timing threshold to every operation or leave long waits unexplained",
+      "severity": "High"
+    },
+    {
+      "id": "ux-79",
+      "category": "Feedback",
+      "title": "Empty States",
+      "doText": "Show helpful message and action",
+      "dontText": "Blank empty screens",
+      "severity": "Medium"
+    },
+    {
+      "id": "ux-80",
+      "category": "Feedback",
+      "title": "Error Recovery",
+      "doText": "Provide clear next steps",
+      "dontText": "Error without recovery path",
+      "severity": "Medium"
+    }
+  ]
+}

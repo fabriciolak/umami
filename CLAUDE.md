@@ -8,4 +8,4 @@
 
 ## Projeto
 
-Plataforma de agência para criar, publicar e manter sites de clientes, com dois modos: construtor (a agência, editor completo e IA) e cliente (conteúdo liberado, configurações e pedidos de alteração). Visão completa em `docs/00-visao.md`; especificação em `docs/`; código em `apps/` e `packages/` (ver `README.md`).
+Plataforma de agência para criar, publicar e manter sites de clientes, com dois modos: construtor (a agência, editor completo e IA) e cliente (conteúdo liberado, configurações e pedidos de alteração). Visão completa em `docs/00-visao.md`; especificação em `docs/`; código em `apps/studio` (editor, servidor, workspaces e onboarding) e skills da IA em `skills/` (ver `README.md`).

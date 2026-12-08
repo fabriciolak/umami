@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+.estudio/
+# dados locais de cada pessoa (criados pelo servidor)
+data/state.json
+data/library.json
+data/client.log
+data/annotations.json
+data/references.json
+data/references/
+# sobras dos testes
+tests/e2e/*.png
+tests/e2e/chrome-prof*/
+dist/
+# workspaces criados localmente
+workspaces/

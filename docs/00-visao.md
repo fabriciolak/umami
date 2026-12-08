@@ -74,11 +74,11 @@ Cada site precisa parecer um projeto independente, mas não precisa de um servid
 6. Entrega o acesso ao cliente.
 7. O cliente mantém o conteúdo e manda pedidos para o resto.
 
-## O que aproveitar do PageCraft
+## Base do editor
 
-O [PageCraft](https://github.com/matheusmongarde/pagecraft) é MIT: dá para usar o código, mudar e vender, desde que o aviso de licença e os créditos continuem junto. Os blocos dele também vêm de projetos MIT, listados no README de lá.
+O editor partiu de um fork de um editor visual de código aberto (licença MIT). Os avisos de licença ficam em `apps/studio/LICENSE-editor` e `apps/studio/THIRD_PARTY_NOTICES.md` e não aparecem na interface.
 
-O que ele já tem e serve aqui:
+O que veio pronto:
 
 - editor que trabalha direto no HTML da página, com seleção, guias, snap, seleção múltipla, cadeado e desfazer;
 - 248 seções prontas que vestem as cores e fontes da página;
@@ -88,20 +88,29 @@ O que ele já tem e serve aqui:
 - vídeo controlado pelo scroll;
 - "Tirar slop" com 32 regras;
 - 9.161 ícones com busca em português;
-- galeria pessoal de seções e estilos;
 - IA pontual: troca um elemento, oferece duas versões e revisa o próprio resultado com um print.
 
-O que falta para virar a plataforma: login, agência, clientes, vários sites, várias páginas por site, hospedagem, domínios, back-end e banco, modo cliente e pedidos de alteração. O PageCraft é uma ferramenta local de uma pessoa, aberta pelo Claude Code ou pelo Codex.
+## Decisão: HTML como fonte
 
-## Decisão em aberto: HTML ou árvore JSON
+O site é guardado como HTML. Qualquer página gerada por IA abre direto no editor, e o que se salva é o próprio HTML, sem prender o cliente à ferramenta. A antiga base em árvore JSON foi removida. Os slots do cliente vão virar atributos no próprio HTML (`data-slot="titulo"`), e o painel do cliente só edita os elementos marcados.
 
-Esta é a escolha que mais muda o código.
+## Estúdio: workspaces e onboarding
 
-O PageCraft guarda o site como HTML. Qualquer página gerada por IA abre direto no editor, e o que se salva é o próprio HTML, sem prender ninguém à ferramenta. Para o público "quem desenha com IA", isso é uma vantagem grande.
+Cada projeto é um workspace com pasta própria (`apps/studio/workspaces/<id>`). Ao criar, escolhe-se o tipo:
 
-A base que existe neste repositório guarda o site como uma árvore JSON validada. Isso facilita o modo cliente, as edições da IA por operação, os tokens globais e a validação, mas um HTML vindo de outra IA precisaria ser convertido, e a conversão perde detalhes. O editor daqui também tem bem menos recursos que o PageCraft.
+- **site**: só o front (`index.html`);
+- **plataforma**: front e back. Além do `index.html`, recebe `api/index.js` (Worker da Cloudflare), `db/schema.sql` (D1), `wrangler.toml` e `BACKEND.md`.
 
-A recomendação é usar o HTML como fonte, partindo de um fork do editor do PageCraft, e construir a plataforma em volta dele. Os slots do cliente viram atributos no próprio HTML (`data-slot="titulo"`), e o painel do cliente só edita os elementos marcados. Desta base atual aproveitam-se as ideias que o PageCraft não tem: operações com desfazer validadas no servidor, slots, modo cliente e a especificação de publicação.
+O onboarding tem quatro passos e foi desenhado para gastar pouco token:
+
+1. **Conversa**: duas ou três frases sobre o projeto, ação principal, contato e referências opcionais (imagens reduzidas no navegador para 1024 px). Uma prévia do site muda enquanto a pessoa digita, montada localmente, sem IA.
+2. **Orientação**: clima, cor, letra, fundo, cantos, ritmo e movimento em chips. O clima sugere o resto. A prévia muda na hora.
+3. **Identidade**: uma única chamada de IA devolve a identidade visual e a estrutura do site em JSON. Enquanto ela roda, o quadro mostra o rascunho local. A pessoa aprova ("segue a ideia"), ajusta com IA (chamada curta) ou ajusta na hora sem IA (outra cor, outra fonte, fundo, cantos, mexer nas seções).
+4. **Construção**: o esqueleto sai da biblioteca de seções na hora. Depois a IA escreve uma seção por chamada; a primeira roda sozinha para gravar o cache das skills e da direção, e as outras rodam três por vez lendo esse cache. Se uma falhar, fica a seção da biblioteca.
+
+Motores: Claude ou Codex no terminal (assinatura), API da Anthropic (por token, com cache) ou "sem IA", que monta tudo com a biblioteca e não gasta nada. O uso de cada chamada fica registrado no workspace.
+
+As skills ficam em `skills/` (markdown com cabeçalho de escopo e etapas). Cada chamada leva só as skills da etapa e do tipo do workspace. As de back-end entram em `skills/back`.
 
 ## Como cobrar
 
@@ -119,13 +128,11 @@ A recomendação é usar o HTML como fonte, partindo de um fork do editor do Pag
 | Framer | experiência de edição visual e papel de editor de conteúdo |
 | Lovable | IA que gera o site e cria o back-end (banco, login, arquivos) junto |
 | Relume | sitemap e wireframe com IA para agências, antes do design |
-| PageCraft | editor direto no HTML, seções, efeitos, tirar slop |
 | Cloudflare for SaaS | domínios de cliente com certificado automático |
 | Neon e Supabase | banco por site quando o isolamento lógico não bastar |
 
 ## Próximos passos
 
-1. Decidir entre HTML e árvore JSON.
-2. MVP da plataforma: agência, clientes e sites; editor do construtor; publicar com domínio; painel do cliente com slots e pedidos de alteração.
-3. Primeiro recurso de back-end: formulários com leads no banco e aviso por e-mail.
-4. Depois: coleções de conteúdo, IA no painel do cliente, analytics e A/B.
+1. MVP da plataforma: agência, clientes e sites; editor do construtor; publicar com domínio; painel do cliente com slots e pedidos de alteração.
+2. Primeiro recurso de back-end: formulários com leads no banco e aviso por e-mail.
+3. Depois: coleções de conteúdo, IA no painel do cliente, analytics e A/B.
