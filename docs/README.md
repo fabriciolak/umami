@@ -4,6 +4,7 @@ Este diretório organiza a ideia em documentos que dá para discutir, cortar e t
 
 | Doc | O que responde |
 | --- | --- |
+| [00-visao.md](00-visao.md) | Posicionamento atual: ferramenta da agência, modos construtor e cliente, workspace por site. Prevalece sobre os outros |
 | [01-produto.md](01-produto.md) | Para quem é, o que entra e o que fica de fora |
 | [02-modelo-de-dados.md](02-modelo-de-dados.md) | Como é a árvore JSON, slots, estilos, tokens e o que vai pro banco |
 | [03-editor.md](03-editor.md) | Seleção por níveis, operações, desfazer, modos simples e avançado |
