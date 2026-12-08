@@ -952,7 +952,15 @@ function boot() {
       case 'SET_TEXT': {
         const el = byId(m.id);
         if (!el) break;
-        domChange(el, () => (el.textContent = m.text));
+        domChange(el, () => {
+          const icones = Array.from(el.children).filter((k) => k.tagName.toLowerCase() === 'svg');
+          if (!icones.length) return void (el.textContent = m.text);
+          // com ícone: troca só o texto e deixa o SVG onde estava (antes ou depois do texto)
+          const antes = el.firstElementChild === icones[0] && !(el.firstChild?.nodeType === 3 && el.firstChild.textContent?.trim());
+          Array.from(el.childNodes).forEach((n) => !icones.includes(n as Element) && n.remove());
+          if (antes) el.append(' ' + m.text);
+          else el.prepend(m.text + ' ');
+        });
         emitTree();
         break;
       }

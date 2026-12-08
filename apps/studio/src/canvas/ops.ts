@@ -265,7 +265,8 @@ export function contentFields(): FieldSection[] {
       }
       const kids = Array.from(el.children);
       const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      const pure = kids.every((k) => SIMPLE.test(k.tagName) && !k.children.length);
+      // ícone em SVG ao lado do texto não impede editar o texto (o SET_TEXT preserva o ícone)
+      const pure = kids.every((k) => (SIMPLE.test(k.tagName) && !k.children.length) || k.tagName.toLowerCase() === 'svg');
       if (el.tagName === 'A') {
         const href = el.getAttribute('href') || '';
         if (pure && text) {
