@@ -22,7 +22,7 @@ O caminho recomendado é começar como ferramenta da agência. Se funcionar, o s
 
 ## Os dois modos
 
-O construtor tem tudo: editor completo, IA sem limite de escopo, seções prontas, efeitos, estados, recortes, código, backend, publicação e domínios.
+O construtor tem tudo: editor completo, IA sem limite de escopo, código, backend, publicação e domínios.
 
 O cliente vê o mesmo site, com outro painel:
 
@@ -39,7 +39,7 @@ O cliente vê o mesmo site, com outro painel:
 
 O pedido de alteração resolve o equilíbrio entre "não quero o cliente quebrando o site" e "não quero deixar tão limitado". O cliente mexe no que é dele sozinho, e o que mexe na estrutura chega para você como tarefa, que pode entrar na mensalidade ou ser cobrada à parte.
 
-O nível de liberdade é configurável por site. Um cliente mais experiente pode ganhar permissão para adicionar seções da galeria ou mexer no layout de uma página específica, sem ganhar o editor inteiro.
+O nível de liberdade é configurável por site. Um cliente mais experiente pode ganhar permissão para adicionar seções ou mexer no layout de uma página específica, sem ganhar o editor inteiro.
 
 ## Organização
 
@@ -78,17 +78,17 @@ Cada site precisa parecer um projeto independente, mas não precisa de um servid
 
 O editor partiu de um fork de um editor visual de código aberto (licença MIT). Os avisos de licença ficam em `apps/studio/LICENSE-editor` e `apps/studio/THIRD_PARTY_NOTICES.md` e não aparecem na interface.
 
-O que veio pronto:
+O motor que veio do fork trabalha direto no HTML da página: seleção, guias, snap, seleção múltipla, cadeado, desfazer e a IA pontual que troca um elemento. A biblioteca de 248 seções e as 194 paletas ficaram só no onboarding, para montar o esqueleto e sugerir a identidade.
 
-- editor que trabalha direto no HTML da página, com seleção, guias, snap, seleção múltipla, cadeado e desfazer;
-- 248 seções prontas que vestem as cores e fontes da página;
-- 194 paletas e 61 pares de fonte;
-- 42 efeitos e um motor de movimento que roda no site publicado sem biblioteca externa;
-- estados (modo escuro, troca de conteúdo com transição), recortes, formas e degradê entre seções;
-- vídeo controlado pelo scroll;
-- "Tirar slop" com 32 regras;
-- 9.161 ícones com busca em português;
-- IA pontual: troca um elemento, oferece duas versões e revisa o próprio resultado com um print.
+## Editor
+
+A interface segue o Site Editor do deco e traz só o básico de um construtor como Framer e Webflow, sem galeria de seções prontas, temas, ícones ou efeitos. O editor fica dentro da casca do estúdio: a barra lateral mostra a navegação do workspace (visão geral, editor, identidade, back-end, configurações) e pode ser recolhida só em ícones.
+
+- **Topo**: trilha (Workspaces › projeto › Editor › elemento), estado de salvo, desfazer, refazer e Salvar.
+- **Barra**: Visual ou Conteúdo, aparelho (computador, tablet, celular), endereço com o seletor de página, abrir numa aba nova e recarregar.
+- **Painel da esquerda**: o nome e o caminho da página, a lista de seções (arrastar para reordenar, ocultar) e "Adicionar seção" com quatro estruturas (com título, duas colunas, três colunas, vazia). O botão de camadas mostra a árvore inteira. O "+" abre os elementos básicos: estrutura (bloco, pilha, linha, grade, card, espaço, divisor), texto (título, parágrafo, link, botão, lista, citação), mídia (imagem, vídeo) e formulário (formulário, campo, texto longo, caixa de marcar, lista de opções).
+- **Propriedades**: ao selecionar algo, o painel troca para as propriedades dele: conteúdo (link, imagem), organizar o que está dentro, espaçamento, tamanho, posição, texto, fundo, borda, cantos, sombra, opacidade e avançado.
+- **Conteúdo**: textos, links e imagens de cada seção em formulário, com a página ao lado como o visitante vê. É a base do modo cliente.
 
 ## Decisão: HTML como fonte
 

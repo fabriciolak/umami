@@ -165,7 +165,6 @@ export function mountOverlay(callbacks: OverlayCallbacks) {
     });
     return b;
   };
-  btn('swap', 'Trocar esta seção por uma pronta (ou clique duas vezes no fundo dela)', 'Trocar');
   lockBtn = btn('lock', 'Travar / destravar');
   btn('parent', 'Selecionar o bloco de fora (Esc)');
   btn('duplicate', 'Duplicar (⌘D)');

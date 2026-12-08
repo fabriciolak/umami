@@ -1,7 +1,7 @@
 // Casa do estúdio: barra lateral, home "Hoje", lista de workspaces, skills e IA.
 // A rota mora na URL (?ws=id&v=aba ou ?p=pagina) para o voltar do navegador funcionar.
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { Blocks, BookOpen, Cpu, Globe, Home, LayoutGrid, Plus, Server, X } from 'lucide-react';
+import { ArrowLeft, Blocks, BookOpen, Cpu, Globe, Home, LayoutGrid, Palette, PanelLeft, PenLine, Plus, Server, Settings, X } from 'lucide-react';
 import { api, ENGINE_INFO, fmtTokens, QUALITY_INFO, somaUso, type IaConfig, type Skill, type Tipo, type Workspace } from './api';
 import { MiniSite } from './Identidade';
 import { WorkspaceView } from './WorkspaceView';
@@ -36,6 +36,18 @@ export default function Studio() {
   const [lista, setLista] = useState<Workspace[]>([]);
   const [ia, setIaState] = useState<IaConfig | null>(null);
   const [novo, setNovo] = useState<false | { descricao?: string }>(false);
+  const [compacta, setCompacta] = useState(() => {
+    try {
+      return localStorage.getItem('st-compacta') === '1';
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('st-compacta', compacta ? '1' : '0');
+    } catch {}
+  }, [compacta]);
 
   const ir = useCallback((r: Rota) => {
     history.pushState(null, '', urlDe(r));
@@ -53,45 +65,70 @@ export default function Studio() {
 
   const atual = 'ws' in rota ? lista.find((w) => w.id === rota.ws) : undefined;
 
-  if ('ws' in rota && rota.v === 'editor') {
-    return <EditorDoWorkspace id={rota.ws} nome={atual?.nome || 'Workspace'} onVoltar={() => { recarregar(); ir({ ws: rota.ws, v: 'site' }); }} />;
-  }
+  const noEditor = 'ws' in rota && rota.v === 'editor';
 
   return (
-    <div className="st">
+    <div className={`st ${compacta ? 'compact' : ''}`}>
       <aside className="st-side">
         <div className="st-logo">
-          <img src="/logo.svg" alt="" /> Estúdio
+          <img src="/logo.svg" alt="" /> <span className="txt">Estúdio</span>
+          <button className="st-collapse" onClick={() => setCompacta((c) => !c)} title={compacta ? 'Abrir a barra lateral' : 'Recolher a barra lateral'} aria-label={compacta ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}>
+            <PanelLeft size={15} />
+          </button>
         </div>
-        <Item icon={<Home size={15} />} on={'p' in rota && rota.p === 'home'} onClick={() => ir({ p: 'home' })}>Hoje</Item>
-        <Item icon={<LayoutGrid size={15} />} on={'p' in rota && rota.p === 'workspaces'} onClick={() => ir({ p: 'workspaces' })}>Workspaces</Item>
-        <Item icon={<BookOpen size={15} />} on={'p' in rota && rota.p === 'skills'} onClick={() => ir({ p: 'skills' })}>Skills</Item>
-        <Item icon={<Cpu size={15} />} on={'p' in rota && rota.p === 'ia'} onClick={() => ir({ p: 'ia' })}>IA e custo</Item>
+        {'ws' in rota ? (
+          <>
+            <Item icon={<ArrowLeft size={15} />} onClick={() => ir({ p: 'workspaces' })}>Todos os workspaces</Item>
+            <div className="st-ws-name" title={atual?.nome}>
+              <span className="dot" style={{ background: atual?.onboarding.direcao?.cores.destaque || 'var(--line-2)' }} />
+              <span className="txt">{atual?.nome || 'Workspace'}</span>
+            </div>
+            <Item icon={<Globe size={15} />} on={rota.v === 'site'} onClick={() => ir({ ws: rota.ws, v: 'site' })}>{atual?.status === 'onboarding' ? 'Criação' : 'Visão geral'}</Item>
+            <Item icon={<PenLine size={15} />} on={rota.v === 'editor'} onClick={() => ir({ ws: rota.ws, v: 'editor' })}>Editor</Item>
+            <Item icon={<Palette size={15} />} on={rota.v === 'identidade'} onClick={() => ir({ ws: rota.ws, v: 'identidade' })}>Identidade</Item>
+            {atual?.tipo === 'plataforma' && <Item icon={<Server size={15} />} on={rota.v === 'backend'} onClick={() => ir({ ws: rota.ws, v: 'backend' })}>Back-end</Item>}
+            <Item icon={<Settings size={15} />} on={rota.v === 'config'} onClick={() => ir({ ws: rota.ws, v: 'config' })}>Configurações</Item>
+          </>
+        ) : (
+          <>
+            <Item icon={<Home size={15} />} on={rota.p === 'home'} onClick={() => ir({ p: 'home' })}>Hoje</Item>
+            <Item icon={<LayoutGrid size={15} />} on={rota.p === 'workspaces'} onClick={() => ir({ p: 'workspaces' })}>Workspaces</Item>
+            <Item icon={<BookOpen size={15} />} on={rota.p === 'skills'} onClick={() => ir({ p: 'skills' })}>Skills</Item>
+            <Item icon={<Cpu size={15} />} on={rota.p === 'ia'} onClick={() => ir({ p: 'ia' })}>IA e custo</Item>
 
-        {lista.length > 0 && (
-          <div className="st-ws-links st-scroll">
-            <div className="st-nav-label">Recentes</div>
-            {lista.slice(0, 8).map((w) => (
-              <Item
-                key={w.id}
-                icon={<span className="dot" style={{ background: w.onboarding.direcao?.cores.destaque || 'var(--line-2)' }} />}
-                on={'ws' in rota && rota.ws === w.id}
-                onClick={() => ir({ ws: w.id, v: 'site' })}
-              >
-                {w.nome}
-              </Item>
-            ))}
-          </div>
+            {lista.length > 0 && (
+              <div className="st-ws-links st-scroll">
+                <div className="st-nav-label">Recentes</div>
+                {lista.slice(0, 8).map((w) => (
+                  <Item
+                    key={w.id}
+                    icon={<span className="dot" style={{ background: w.onboarding.direcao?.cores.destaque || 'var(--line-2)' }} />}
+                    onClick={() => ir({ ws: w.id, v: 'site' })}
+                  >
+                    {w.nome}
+                  </Item>
+                ))}
+              </div>
+            )}
+          </>
         )}
         <div className="st-side-foot">
-          <button className="st-btn pri full" onClick={() => setNovo({})}>
-            <Plus size={15} /> Novo workspace
+          <button className="st-btn pri full" onClick={() => setNovo({})} title="Novo workspace">
+            <Plus size={15} /> <span className="txt">Novo workspace</span>
           </button>
         </div>
       </aside>
 
-      <main className="st-main">
-        {'ws' in rota ? (
+      <main className={`st-main ${noEditor ? 'st-main-editor' : ''}`}>
+        {'ws' in rota && rota.v === 'editor' ? (
+          <EditorDoWorkspace
+            key={rota.ws}
+            id={rota.ws}
+            nome={atual?.nome || 'Workspace'}
+            onVoltar={() => { recarregar(); ir({ ws: rota.ws, v: 'site' }); }}
+            onWorkspaces={() => { recarregar(); ir({ p: 'workspaces' }); }}
+          />
+        ) : 'ws' in rota ? (
           atual ? (
             <WorkspaceView key={atual.id} ws={atual} ia={ia} aba={rota.v} irPara={(v) => ir({ ws: atual.id, v })} onMudou={recarregar} onVoltar={() => ir({ p: 'home' })} />
           ) : (
@@ -123,14 +160,14 @@ export default function Studio() {
 
 function Item({ icon, on, onClick, children }: { icon: React.ReactNode; on?: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button className={`st-nav-item ${on ? 'on' : ''}`} onClick={onClick}>
+    <button className={`st-nav-item ${on ? 'on' : ''}`} onClick={onClick} title={typeof children === 'string' ? children : undefined}>
       {icon}
       <span className="txt">{children}</span>
     </button>
   );
 }
 
-function EditorDoWorkspace({ id, nome, onVoltar }: { id: string; nome: string; onVoltar: () => void }) {
+function EditorDoWorkspace({ id, nome, onVoltar, onWorkspaces }: { id: string; nome: string; onVoltar: () => void; onWorkspaces: () => void }) {
   const [pronto, setPronto] = useState(false);
   const [erro, setErro] = useState('');
   useEffect(() => {
@@ -140,7 +177,7 @@ function EditorDoWorkspace({ id, nome, onVoltar }: { id: string; nome: string; o
   if (!pronto) return null;
   return (
     <Suspense fallback={null}>
-      <Editor workspace={{ nome, onVoltar }} />
+      <Editor workspace={{ nome, onVoltar, onWorkspaces }} />
     </Suspense>
   );
 }

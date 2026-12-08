@@ -1,6 +1,7 @@
-// Um workspace: enquanto está em onboarding mostra o onboarding; depois, abas de site, identidade, back-end e configurações.
+// Um workspace: enquanto está em onboarding mostra o onboarding; depois, visão geral, identidade, back-end e configurações.
+// A navegação entre essas telas fica na barra lateral do estúdio.
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Code2, Globe, Palette, PenLine, Server, Settings } from 'lucide-react';
+import { ArrowLeft, Code2, PenLine } from 'lucide-react';
 import { api, fmtTokens, somaUso, type IaConfig, type Workspace } from './api';
 import { QuadroIdentidade } from './Identidade';
 import { Onboarding } from './Onboarding';
@@ -15,27 +16,17 @@ export function WorkspaceView({ ws, ia, aba, irPara, onMudou, onVoltar }: {
 }) {
   if (ws.status === 'onboarding') return <Onboarding ws={ws} ia={ia} onMudou={onMudou} abrirEditor={() => irPara('editor')} />;
 
-  const abas = [
-    { id: 'site', nome: 'Site', icon: <Globe size={14} /> },
-    { id: 'identidade', nome: 'Identidade', icon: <Palette size={14} /> },
-    ...(ws.tipo === 'plataforma' ? [{ id: 'backend', nome: 'Back-end', icon: <Server size={14} /> }] : []),
-    { id: 'config', nome: 'Configurações', icon: <Settings size={14} /> },
-  ];
+  const titulo: Record<string, string> = { site: 'Visão geral', identidade: 'Identidade', backend: 'Back-end', config: 'Configurações' };
   return (
     <div>
       <div className="st-wshead">
         <button className="st-btn ghost sm" onClick={onVoltar} aria-label="Voltar"><ArrowLeft size={15} /></button>
-        <h1>{ws.nome}</h1>
+        <h1>{titulo[aba] || ws.nome}</h1>
         <span className="st-badge">{ws.tipo === 'site' ? 'Site' : 'Plataforma'}</span>
         {ws.cliente && <span className="st-badge">{ws.cliente}</span>}
         <span style={{ flex: 1 }} />
         <button className="st-btn pri" onClick={() => irPara('editor')}><PenLine size={14} /> Abrir no editor</button>
       </div>
-      <nav className="st-tabs">
-        {abas.map((a) => (
-          <button key={a.id} className={`st-tab ${aba === a.id ? 'on' : ''}`} onClick={() => irPara(a.id)}>{a.icon} {a.nome}</button>
-        ))}
-      </nav>
       <div className="st-wsbody">
         {aba === 'identidade' ? (
           ws.onboarding.direcao ? <QuadroIdentidade d={ws.onboarding.direcao} /> : <p className="st-sub">Sem identidade registrada.</p>

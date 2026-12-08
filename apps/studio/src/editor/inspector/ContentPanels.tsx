@@ -1,7 +1,6 @@
 // Content-level panels: image source, link, icon, and the raw "Avançado" escape hatch.
 import { useEffect, useState } from 'react';
-import { Shapes, Upload } from 'lucide-react';
-import { IconPicker, type IconPick } from '../IconPicker';
+import { Upload } from 'lucide-react';
 import type { ElementInfo } from '../../shared/protocol';
 import { ColorField, num, Row, ScrubNumber, Section, Segmented, type Apply, type Swatch } from '../fields';
 import { uploadImage } from '../server';
@@ -93,16 +92,11 @@ export function LinkPanel({ info, setAttr }: { info: ElementInfo; setAttr: SetAt
 }
 
 export function IconPanel({
-  info, apply, setAttr, swatches, onReplace,
-}: { info: ElementInfo; apply: Apply; setAttr: SetAttr; swatches: Swatch[]; onReplace: (p: IconPick) => void }) {
+  info, apply, setAttr, swatches,
+}: { info: ElementInfo; apply: Apply; setAttr: SetAttr; swatches: Swatch[] }) {
   const size = num(info.computed['--box-width']);
-  const [picking, setPicking] = useState(false);
   return (
     <Section title="Ícone">
-      <button className="btn btn-sm ip-swap" onClick={() => setPicking((x) => !x)}>
-        <Shapes size={13} /> {picking ? 'Fechar a galeria' : info.multi ? `Trocar os ${info.multi.count} ícones` : 'Trocar ícone'}
-      </button>
-      {picking && <IconPicker autoFocus onPick={onReplace} hint="Mantém o tamanho, a cor e o lugar. ⌘Z desfaz." />}
       <Row label="Cor">
         <ColorField value={v(info, 'color')} swatches={swatches} allowNone={false} onPreview={(c) => apply({ color: c }, 'preview')} onCommit={(c) => apply({ color: c }, 'commit')} />
       </Row>

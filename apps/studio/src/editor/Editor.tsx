@@ -1,23 +1,45 @@
-// Estúdio editor shell: top bar · left (layers/add/site) · canvas · right inspector.
+// Editor do site, no formato do Site Editor do deco:
+// topo com trilha e salvar · barra com Visual/Conteúdo, aparelho, endereço e página ·
+// painel da esquerda (seções ou propriedades) · prévia grande à direita.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ExternalLink, Eye, FolderOpen, Laptop, MousePointer2, PanelLeft, PanelRight, Redo2, RefreshCw, RotateCcw, Save, Smartphone, Sparkles, Tablet, Undo2, Wand2 } from 'lucide-react';
-import { CANVAS_SOURCE, EDITOR_SOURCE, type ElementInfo, type FromCanvas, type PageToken, type SlopFinding, type ToCanvas, type TreeNode } from '../shared/protocol';
-import { AiModal, AiReviewBar, ENGINE_LABEL, QUALITY_LABEL, useAi } from './ai';
+import { ChevronDown, ChevronRight, ExternalLink, FileText, Laptop, MousePointer2, Redo2, RefreshCw, Smartphone, Tablet, Undo2 } from 'lucide-react';
+import { CANVAS_SOURCE, EDITOR_SOURCE, type ElementInfo, type FieldSection, type FromCanvas, type PageToken, type ToCanvas, type TreeNode } from '../shared/protocol';
+import { AiModal, AiReviewBar, useAi } from './ai';
 import type { Apply, Swatch } from './fields';
-import { Inspector } from './inspector/Inspector';
-import { EdgeToggle } from './EdgeToggle';
-import { Library, PreviewBar, type LibLook, type LibOption } from './Library';
-import { MyGallery, type GalleryItem } from './MyGallery';
-import { DarkModeCard, StateBanner, StatesMenu, TriggerPanel } from './States';
-import { LeftPanel, type LeftTab } from './LeftPanel';
-import { SlopPanel } from './Slop';
-import { diag, getWorkspace, post, saveFile, setWorkspace, type WorkspaceInfo } from './server';
+import { Props } from './Props';
+import { Sections } from './Sections';
+import { Content } from './Content';
+import { diag, getWorkspace, post, saveFile, type WorkspaceInfo } from './server';
 
 type Viewport = 'desktop' | 'tablet' | 'mobile';
+type Modo = 'visual' | 'conteudo';
 const VIEWPORT_W: Record<Viewport, number | null> = { desktop: null, tablet: 820, mobile: 390 };
 
-/** Quando vem de um workspace, o topo mostra o nome e um botão de voltar no lugar da marca e da pasta. */
-export interface EditorProps { workspace?: { nome: string; onVoltar: () => void } }
+/** Vindo de um workspace: a trilha do topo mostra Workspaces › nome › Editor. */
+export interface EditorProps { workspace?: { nome: string; onVoltar: () => void; onWorkspaces?: () => void } }
+
+const nomeDaPagina = (f: string) => {
+  const base = f.replace(/\.html?$/i, '');
+  if (!base || base === 'index') return 'Início';
+  return base.charAt(0).toUpperCase() + base.slice(1).replace(/[-_]/g, ' ');
+};
+const caminhoDa = (f: string) => {
+  const base = f.replace(/\.html?$/i, '');
+  return !base || base === 'index' ? '/' : `/${base}`;
+};
+
+const lsGet = (k: string) => {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+const lsSet = (k: string, v: string) => {
+  try {
+    localStorage.setItem(k, v);
+  } catch {}
+};
 
 export default function Editor({ workspace }: EditorProps = {}) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -28,55 +50,27 @@ export default function Editor({ workspace }: EditorProps = {}) {
   const [ws, setWs] = useState<WorkspaceInfo | null>(null);
   const [file, setFile] = useState<string>(() => new URLSearchParams(location.search).get('file') || '');
   const [frameKey, setFrameKey] = useState(0);
-  const [mode, setMode] = useState<'edit' | 'preview'>('edit');
+  const [modo, setModo] = useState<Modo>('visual');
   const [viewport, setViewport] = useState<Viewport>('desktop');
   const [info, setInfo] = useState<ElementInfo | null>(null);
   const [tree, setTree] = useState<TreeNode | null>(null);
+  const [fields, setFields] = useState<FieldSection[] | null>(null);
   const [tokens, setTokens] = useState<PageToken[]>([]);
   const [hist, setHist] = useState({ canUndo: false, canRedo: false, dirty: false });
-  const [leftTab, setLeftTab] = useState<LeftTab>('layers');
   const [toastMsg, setToastMsg] = useState('');
   const [diskChanged, setDiskChanged] = useState(false);
-  const [folderOpen, setFolderOpen] = useState(false);
-  const [folderText, setFolderText] = useState('');
+  const [connectIssue, setConnectIssue] = useState(false);
+  const [camadas, setCamadas] = useState(() => lsGet('ed-camadas') === '1');
+  const [largura, setLargura] = useState(() => Math.min(480, Math.max(260, Number(lsGet('ed-largura')) || 320)));
+  const [paginas, setPaginas] = useState(false);
   const toastTimer = useRef<number>(0);
   const visitWin = useRef<Window | null>(null);
-  const [libMode, setLibMode] = useState<'after' | 'replace' | null>(null); // null = closed
-  const [libLook, setLibLook] = useState<LibLook | null>(null);
-  const [gallery, setGallery] = useState<GalleryItem[]>([]);
-  const [stList, setStList] = useState<string[]>([]);
-  const [stEditing, setStEditing] = useState<string | null>(null);
-  const [viewPoke, setViewPoke] = useState(0);
-  const [pv, setPv] = useState<{ options: LibOption[]; index: number; mode: 'after' | 'replace' } | null>(null);
-  const loadGallery = useCallback(() => {
-    fetch('/api/library')
-      .then((r) => r.json())
-      .then((d) => setGallery(Array.isArray(d.blocks) ? d.blocks : []))
-      .catch(() => {});
-  }, []);
-  useEffect(() => loadGallery(), [loadGallery]);
-
-  const [connectIssue, setConnectIssue] = useState(false);
-  const firstSelected = useRef(true);
   const readyAt = useRef(0);
-  const lsGet = (k: string) => {
-    try {
-      return localStorage.getItem(k);
-    } catch {
-      return null;
-    }
-  };
-  const [leftOpen, setLeftOpen] = useState(() => lsGet('es-left') !== '0');
-  const [rightOpen, setRightOpen] = useState(() => lsGet('es-right') !== '0');
-  const [slop, setSlop] = useState<{ findings: SlopFinding[] | null; busy: boolean } | null>(null);
-  useEffect(() => {
-    try {
-      localStorage.setItem('es-left', leftOpen ? '1' : '0');
-      localStorage.setItem('es-right', rightOpen ? '1' : '0');
-    } catch {}
-  }, [leftOpen, rightOpen]);
 
-  // Diagnostics: what happens in the user's real browser lands in data/client.log
+  useEffect(() => lsSet('ed-camadas', camadas ? '1' : '0'), [camadas]);
+  useEffect(() => lsSet('ed-largura', String(largura)), [largura]);
+
+  // Diagnóstico: o que acontece no navegador de quem usa vai para data/client.log
   useEffect(() => {
     diag('boot', { ua: navigator.userAgent, w: innerWidth, h: innerHeight });
     const onErr = (e: ErrorEvent) => diag('error', { message: String(e.message || e.error), file: e.filename, line: e.lineno });
@@ -104,57 +98,14 @@ export default function Editor({ workspace }: EditorProps = {}) {
   }, []);
 
   const ai = useAi(send, file, toast);
-  const openLibrary = useCallback(
-    (mode: 'after' | 'replace' = 'after') => {
-      setLibLook(null);
-      setLibMode(mode);
-      loadGallery();
-      send({ type: 'GET_LOOK' });
-    },
-    [send, loadGallery]
-  );
-  const openLibraryRef = useRef(openLibrary);
-  openLibraryRef.current = openLibrary;
-
-  // Previewing a section in the page: ‹ › flip, Aprovar keeps it, Cancelar restores
-  const showPreview = useCallback(
-    (options: LibOption[], index: number) => {
-      const mode = libModeRef.current || 'after';
-      setLibMode(null);
-      setPv({ options, index, mode });
-      send({ type: 'PREVIEW_SECTION', html: options[index].html, mode });
-    },
-    [send]
-  );
-  const movePreview = useCallback(
-    (dir: -1 | 1) =>
-      setPv((p) => {
-        if (!p) return p;
-        const index = (p.index + dir + p.options.length) % p.options.length;
-        send({ type: 'PREVIEW_SECTION', html: p.options[index].html, mode: p.mode });
-        return { ...p, index };
-      }),
-    [send]
-  );
-  const endPreview = useCallback(
-    (commit: boolean, reopen = false) => {
-      send({ type: 'PREVIEW_END', commit });
-      const mode = pv?.mode || 'after';
-      setPv(null);
-      if (commit) toast(mode === 'replace' ? 'Seção trocada. ⌘Z desfaz.' : 'Seção inserida. Clique duas vezes nos textos para editar.');
-      if (reopen) setTimeout(() => openLibrary(mode), 80);
-    },
-    [send, pv, toast, openLibrary]
-  );
   const aiRef = useRef(ai);
   aiRef.current = ai;
 
-  // ── Workspace ──
+  // ── Páginas do workspace ──
   const loadWs = useCallback(async () => {
     const w = await getWorkspace();
     setWs(w);
-    setFolderText(w.workspaceDir);
-    setFile((f) => (w.files.some((x) => x.name === f) ? f : w.files[0]?.name || ''));
+    setFile((f) => (w.files.some((x) => x.name === f) ? f : w.files.find((x) => x.name === 'index.html')?.name || w.files[0]?.name || ''));
   }, []);
   useEffect(() => {
     loadWs();
@@ -163,6 +114,7 @@ export default function Editor({ workspace }: EditorProps = {}) {
     readyRef.current = false;
     setTree(null);
     setInfo(null);
+    setFields(null);
     if (!file) return;
     const u = new URL(location.href);
     u.searchParams.set('file', file);
@@ -178,7 +130,7 @@ export default function Editor({ workspace }: EditorProps = {}) {
     }, 60);
   }, [send]);
 
-  // ── Handshake: keep saying HELLO until the page's canvas answers READY ──
+  // ── Aperto de mão: manda HELLO até o canvas da página responder READY ──
   useEffect(() => {
     if (!file) return;
     setConnectIssue(false);
@@ -196,15 +148,11 @@ export default function Editor({ workspace }: EditorProps = {}) {
     return () => window.clearInterval(iv);
   }, [file, frameKey]);
 
-  // ── Live reload when the file changes on disk (agent writing the page) ──
-  const libModeRef = useRef(libMode);
-  libModeRef.current = libMode;
-  const loadGalleryRef = useRef(loadGallery);
-  loadGalleryRef.current = loadGallery;
-  const modeRef = useRef(mode);
-  modeRef.current = mode;
+  // ── Recarrega quando o arquivo muda no disco (a IA escrevendo a página) ──
   const histRef = useRef(hist);
   histRef.current = hist;
+  const modoRef = useRef(modo);
+  modoRef.current = modo;
   useEffect(() => {
     const es = new EventSource('/api/events');
     es.addEventListener('file-changed', (e) => {
@@ -220,13 +168,17 @@ export default function Editor({ workspace }: EditorProps = {}) {
     return () => es.close();
   }, [file, loadWs, reloadFrame]);
 
-  // ── Messages from the canvas ──
+  const canvasMode = modo === 'visual' ? 'edit' : 'preview';
+
+  // ── Mensagens do canvas ──
   useEffect(() => {
     const onMsg = async (e: MessageEvent) => {
       const d = e.data;
       if (!d || d.source !== CANVAS_SOURCE || !d.msg) return;
       if (e.source !== iframeRef.current?.contentWindow) return;
       const m = d.msg as FromCanvas;
+      const w = iframeRef.current?.contentWindow;
+      const direct = (msg: ToCanvas) => w?.postMessage({ source: EDITOR_SOURCE, msg }, '*');
       switch (m.type) {
         case 'READY': {
           if (!readyRef.current) diag('ready', { file, ms: Math.round(performance.now() - readyAt.current), nodes: m.tree.children.length });
@@ -235,43 +187,27 @@ export default function Editor({ workspace }: EditorProps = {}) {
           setTree(m.tree);
           setTokens(m.tokens);
           setHist({ canUndo: false, canRedo: false, dirty: false });
-          const w = iframeRef.current?.contentWindow;
-          w?.postMessage({ source: EDITOR_SOURCE, msg: { type: 'SET_MODE', mode } }, '*');
+          direct({ type: 'SET_MODE', mode: modoRef.current === 'visual' ? 'edit' : 'preview' });
           if (pendingScroll.current !== null) {
-            w?.postMessage({ source: EDITOR_SOURCE, msg: { type: 'SET_SCROLL', y: pendingScroll.current } }, '*');
+            direct({ type: 'SET_SCROLL', y: pendingScroll.current });
             pendingScroll.current = null;
           }
-          queue.current.splice(0).forEach((q) => w?.postMessage({ source: EDITOR_SOURCE, msg: q }, '*'));
+          direct({ type: 'GET_FIELDS' });
+          queue.current.splice(0).forEach(direct);
           break;
         }
         case 'SELECTED':
-          document.body.dataset.esSelected = m.info?.id || '';
-          if (firstSelected.current && m.info) {
-            firstSelected.current = false;
-            diag('first-selected', { kind: m.info.kind, label: m.info.label });
-          }
           setInfo(m.info);
           break;
         case 'TREE':
           setTree(m.tree);
+          direct({ type: 'GET_FIELDS' });
           break;
-        case 'PREVIEW_POKE':
-          setViewPoke((n) => n + 1);
-          if (m.strong) toast('Você está no modo Ver. Para editar, clique em Editar lá em cima (ou aperte P).');
-          break;
-        case 'STATES':
-          setStList(m.list);
-          setStEditing(m.editing);
+        case 'FIELDS':
+          setFields(m.sections);
           break;
         case 'TOKENS':
           setTokens(m.tokens);
-          break;
-        case 'SLOP_REPORT':
-          setSlop((o) => (o ? { findings: m.findings, busy: false } : o));
-          if (m.fixed != null) toast(m.fixed ? `${m.fixed} ${m.fixed === 1 ? 'ponto corrigido' : 'pontos corrigidos'}. ⌘Z desfaz.` : 'Nada mudou.');
-          break;
-        case 'THEME_RESULT':
-          toast(m.changed ? 'Aplicado na página inteira. ⌘Z desfaz.' : 'Esta página não tem cores que eu consiga trocar daqui.');
           break;
         case 'HISTORY':
           setHist({ canUndo: m.canUndo, canRedo: m.canRedo, dirty: m.dirty });
@@ -284,33 +220,6 @@ export default function Editor({ workspace }: EditorProps = {}) {
           break;
         case 'KEY':
           if (m.key === 's') save();
-          break;
-        case 'LOOK':
-          setLibLook({
-            look: m.look, resolved: m.resolved, fill: m.fill, fontLinks: m.fontLinks,
-            sectionSelected: m.sectionSelected, sectionCat: m.sectionCat, sectionName: m.sectionName, pageCss: m.pageCss,
-          });
-          break;
-        case 'OPEN_LIBRARY':
-          openLibraryRef.current(m.mode);
-          break;
-        case 'PACKED':
-          if (!m.item) {
-            toast(m.reason || 'Nada para salvar.');
-            break;
-          }
-          post('/api/library/block', { ...m.item, sourceFile: file })
-            .then(() => {
-              loadGalleryRef.current();
-              const where = m.item!.kind === 'fx' ? 'Estilos' : m.item!.kind === 'section' ? 'Seções' : 'Blocos';
-              toast(`Salvo na sua galeria (Adicionar → Minha galeria → ${where})`);
-            })
-            .catch((err) => toast(`Não deu para salvar: ${(err as Error).message}`));
-          break;
-        case 'SECTION_HTML':
-          post('/api/library/block', { name: m.name.replace(/^Seção( pronta)? · /, ''), html: m.html, sourceFile: file })
-            .then(() => (loadGalleryRef.current(), toast('Salva na sua galeria (Seções → Minha galeria)')))
-            .catch((err) => toast(`Não deu para salvar: ${(err as Error).message}`));
           break;
         case 'SWAP_REQUEST':
           aiRef.current.setDraft(m.payload);
@@ -332,7 +241,7 @@ export default function Editor({ workspace }: EditorProps = {}) {
           try {
             await saveFile(file, m.html);
             setDiskChanged(false);
-            toast(`Salvo em ${file}`);
+            toast('Salvo');
           } catch (err) {
             toast(`Erro ao salvar: ${(err as Error).message}`);
           }
@@ -342,17 +251,18 @@ export default function Editor({ workspace }: EditorProps = {}) {
     };
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
-  }, [file, mode, toast]);
+  }, [file, toast]);
 
   useEffect(() => {
-    send({ type: 'SET_MODE', mode });
-  }, [mode, send]);
+    send({ type: 'SET_MODE', mode: canvasMode });
+    if (canvasMode === 'preview') send({ type: 'SELECT', id: null });
+  }, [canvasMode, send]);
 
   const save = useCallback(() => {
     if (file) send({ type: 'EXPORT', requestId: 'save' });
   }, [file, send]);
 
-  // ── Editor-level shortcuts (when focus is in the editor, not in an input) ──
+  // ── Atalhos (quando o foco está no editor, fora de um campo) ──
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
@@ -363,39 +273,29 @@ export default function Editor({ workspace }: EditorProps = {}) {
         save();
         return;
       }
-      if (typing) return;
+      if (typing || modoRef.current !== 'visual') return;
       if (meta && e.key.toLowerCase() === 'z') {
         e.preventDefault();
         send({ type: e.shiftKey ? 'REDO' : 'UNDO' });
       } else if (meta && e.key.toLowerCase() === 'd') {
         e.preventDefault();
         send({ type: 'DUPLICATE' });
-      } else if (meta && !e.altKey && ['KeyC', 'KeyX', 'KeyV', 'KeyA', 'KeyL'].includes(e.code) && !window.getSelection()?.toString()) {
-        const sh = e.shiftKey;
-        const msg: ToCanvas | null =
-          e.code === 'KeyC' ? { type: sh ? 'COPY_FX' : 'COPY' } :
-          e.code === 'KeyV' ? { type: sh ? 'PASTE_FX' : 'PASTE' } :
-          e.code === 'KeyX' && !sh ? { type: 'CUT' } :
-          e.code === 'KeyA' && !sh ? { type: 'SELECT_ALL' } :
-          e.code === 'KeyL' && sh ? { type: 'TOGGLE_LOCK' } : null;
-        if (msg) {
-          e.preventDefault();
-          send(msg);
-        }
+      } else if (meta && !e.altKey && !e.shiftKey && ['KeyC', 'KeyX', 'KeyV', 'KeyA'].includes(e.code) && !window.getSelection()?.toString()) {
+        e.preventDefault();
+        send({ type: e.code === 'KeyC' ? 'COPY' : e.code === 'KeyX' ? 'CUT' : e.code === 'KeyV' ? 'PASTE' : 'SELECT_ALL' });
       } else if ((e.key === 'Delete' || e.key === 'Backspace') && info && info.kind !== 'body') {
         e.preventDefault();
         send({ type: 'DELETE' });
-      } else if (e.key === 'Escape') send({ type: 'SELECT_PARENT' });
-      else if (e.key.toLowerCase() === 'p' && !meta) setMode((m) => (m === 'edit' ? 'preview' : 'edit'));
-      else if (e.key.toLowerCase() === 'r' && !meta && modeRef.current === 'preview') send({ type: 'REPLAY' });
-      else if (e.key === '[') setLeftOpen((o) => !o);
-      else if (e.key === ']') setRightOpen((o) => !o);
+      } else if (e.key === 'Escape') {
+        if (info && info.kind !== 'body' && info.path.length > 1) send({ type: 'SELECT_PARENT' });
+        else send({ type: 'SELECT', id: null });
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [info, save, send]);
 
-  // warn before closing with unsaved changes
+  // avisa antes de fechar com mudança não salva
   useEffect(() => {
     const h = (e: BeforeUnloadEvent) => {
       if (histRef.current.dirty) e.preventDefault();
@@ -404,8 +304,23 @@ export default function Editor({ workspace }: EditorProps = {}) {
     return () => window.removeEventListener('beforeunload', h);
   }, []);
 
-  const apply: Apply = useCallback((styles, phase) => info && send({ type: 'SET_STYLE', id: info.id, styles, phase }), [info, send]);
+  // Arrastar a borda do painel para mudar a largura
+  const startResize = (e: React.PointerEvent) => {
+    e.preventDefault();
+    const x0 = e.clientX;
+    const w0 = largura;
+    document.body.classList.add('ed-resizing');
+    const move = (ev: PointerEvent) => setLargura(Math.min(480, Math.max(260, w0 + ev.clientX - x0)));
+    const up = () => {
+      document.body.classList.remove('ed-resizing');
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
 
+  const apply: Apply = useCallback((styles, phase) => info && send({ type: 'SET_STYLE', id: info.id, styles, phase }), [info, send]);
   const swatches: Swatch[] = useMemo(() => tokens.filter((t) => t.kind === 'color').map((t) => ({ name: t.name, value: t.value })), [tokens]);
   const fonts = useMemo(
     () => [...new Set(tokens.filter((t) => t.kind === 'font').map((t) => t.value.split(',')[0].replace(/["']/g, '').trim()))],
@@ -413,234 +328,125 @@ export default function Editor({ workspace }: EditorProps = {}) {
   );
 
   const vw = VIEWPORT_W[viewport];
+  const pagina = nomeDaPagina(file);
+  const caminho = caminhoDa(file);
+  const trilhaSel = info && modo === 'visual' ? info.path.filter((p) => p.kind !== 'body').slice(-2) : [];
+  const trocarPagina = (f: string) => {
+    setPaginas(false);
+    if (f === file) return;
+    if (hist.dirty && !window.confirm('Você tem mudanças não salvas nesta página. Trocar mesmo assim?')) return;
+    setFile(f);
+  };
 
   return (
-    <div className="app">
-      <header className="top">
-        <button className={`icon-btn ${leftOpen ? '' : 'on'}`} title={leftOpen ? 'Esconder painel da esquerda ( [ )' : 'Mostrar painel da esquerda ( [ )'} onClick={() => setLeftOpen((o) => !o)}>
-          <PanelLeft size={16} />
-        </button>
-        {workspace ? (
-          <button className="brand brand-back" title="Voltar ao workspace" onClick={workspace.onVoltar}>
-            <ArrowLeft size={15} />
-            {workspace.nome}
-          </button>
-        ) : (
-          <div className="brand">
-            <img className="brand-mark" src="/logo.svg" alt="" />
-            Estúdio
-          </div>
-        )}
-        <div className="file">
-          <select className="select" value={file} onChange={(e) => (hist.dirty && !confirmSwitch() ? null : setFile(e.target.value))}>
-            {ws?.files.map((f) => <option key={f.name} value={f.name}>{f.name}</option>)}
-            {!ws?.files.length && <option value="">Nenhum .html na pasta</option>}
-          </select>
-          {!workspace && (
-          <button className="icon-btn" title={ws?.workspaceDir} onClick={() => setFolderOpen((o) => !o)}>
-            <FolderOpen size={15} />
-          </button>
-          )}
-          {!workspace && folderOpen && (
-            <div className="popover folder-pop">
-              <label className="row-label">Pasta da página</label>
-              <input
-                className="input mono"
-                value={folderText}
-                onChange={(e) => setFolderText(e.target.value)}
-                onKeyDown={async (e) => {
-                  if (e.key !== 'Enter') return;
-                  try {
-                    const w = await setWorkspace(folderText);
-                    setWs(w);
-                    setFile(w.files[0]?.name || '');
-                    setFolderOpen(false);
-                  } catch (err) {
-                    toast((err as Error).message);
-                  }
-                }}
-              />
-            </div>
-          )}
+    <div className="ed">
+      <header className="ed-top">
+        <nav className="ed-trail" aria-label="Trilha">
+          {workspace ? (
+            <>
+              {workspace.onWorkspaces && (
+                <>
+                  <button onClick={workspace.onWorkspaces}>Workspaces</button>
+                  <ChevronRight size={13} aria-hidden />
+                </>
+              )}
+              <button onClick={workspace.onVoltar}>{workspace.nome}</button>
+              <ChevronRight size={13} aria-hidden />
+            </>
+          ) : null}
+          <button className={trilhaSel.length ? '' : 'cur'} onClick={() => send({ type: 'SELECT', id: null })}>Editor</button>
+          {trilhaSel.map((p, i) => (
+            <span key={p.id} className="ed-trail-seg">
+              <ChevronRight size={13} aria-hidden />
+              <button className={i === trilhaSel.length - 1 ? 'cur' : ''} onClick={() => send({ type: 'SELECT', id: p.id })}>
+                {p.label.split(' · ')[0]}
+              </button>
+            </span>
+          ))}
+        </nav>
+        <div className="ed-top-right">
+          <span className={`ed-status ${hist.dirty ? 'dirty' : ''}`} title={hist.dirty ? 'Há mudanças que ainda não foram salvas' : 'Tudo salvo'}>
+            <span className="ed-dot" />
+            {hist.dirty ? 'Não salvo' : 'Salvo'}
+          </span>
+          {ai.status.running > 0 && <span className="ed-status ai">IA trabalhando ({ai.status.running})</span>}
+          <span className="ed-sep" />
+          <button className="ed-icon" disabled={!hist.canUndo} onClick={() => send({ type: 'UNDO' })} title="Desfazer (⌘Z)" aria-label="Desfazer"><Undo2 size={15} /></button>
+          <button className="ed-icon" disabled={!hist.canRedo} onClick={() => send({ type: 'REDO' })} title="Refazer (⇧⌘Z)" aria-label="Refazer"><Redo2 size={15} /></button>
+          <button className="ed-btn ed-btn-pri" onClick={save} disabled={!file}>Salvar</button>
         </div>
+      </header>
 
-        <div className="top-center">
-          <div className={`seg mode-switch is-${mode}`} role="radiogroup" aria-label="Modo">
-            <button role="radio" aria-checked={mode === 'edit'} className={`m-edit ${mode === 'edit' ? 'on' : ''}`} onClick={() => setMode('edit')} title="Editar: mexer na página (P)">
-              <MousePointer2 size={14} /> Editar
-            </button>
-            <span className="mode-div" aria-hidden />
-            <button role="radio" aria-checked={mode === 'preview'} className={`m-view ${mode === 'preview' ? 'on' : ''}`} onClick={() => setMode('preview')} title="Ver: a página como o visitante vê (P)">
-              <Eye size={14} /> Ver
-            </button>
+      <div className="ed-bar">
+        <div className="ed-seg" role="radiogroup" aria-label="Modo">
+          <button role="radio" aria-checked={modo === 'visual'} className={modo === 'visual' ? 'on' : ''} onClick={() => setModo('visual')} title="Clique na página para selecionar e mudar o visual">
+            <MousePointer2 size={14} /> Visual
+          </button>
+          <button role="radio" aria-checked={modo === 'conteudo'} className={modo === 'conteudo' ? 'on' : ''} onClick={() => setModo('conteudo')} title="Textos, links e imagens por formulário">
+            <FileText size={14} /> Conteúdo
+          </button>
+        </div>
+        <div className="ed-address">
+          <div className="ed-devices" role="radiogroup" aria-label="Aparelho">
+            <button role="radio" aria-checked={viewport === 'desktop'} className={viewport === 'desktop' ? 'on' : ''} onClick={() => setViewport('desktop')} title="Computador" aria-label="Computador"><Laptop size={14} /></button>
+            <button role="radio" aria-checked={viewport === 'tablet'} className={viewport === 'tablet' ? 'on' : ''} onClick={() => setViewport('tablet')} title="Tablet" aria-label="Tablet"><Tablet size={14} /></button>
+            <button role="radio" aria-checked={viewport === 'mobile'} className={viewport === 'mobile' ? 'on' : ''} onClick={() => setViewport('mobile')} title="Celular" aria-label="Celular"><Smartphone size={14} /></button>
           </div>
-          {mode === 'edit' && <StatesMenu list={stList} editing={stEditing} send={send} />}
-          {mode === 'preview' && (
-            <button className="btn btn-sm" onClick={() => send({ type: 'REPLAY' })} title="Volta ao topo e toca todos os efeitos do zero (R)">
-              <RotateCcw size={13} /> Recarregar
-            </button>
-          )}
+          <div className="ed-url">
+            <span className="ed-host">{location.host}</span>
+            <div className="ed-rel">
+              <button className="ed-page" onClick={() => setPaginas((o) => !o)} aria-expanded={paginas} aria-haspopup="listbox">
+                <strong>{pagina}</strong>
+                <span>{caminho}</span>
+                <ChevronDown size={13} />
+              </button>
+              {paginas && (
+                <div className="ed-pop ed-pages" role="listbox" aria-label="Páginas">
+                  {ws?.files.map((f) => (
+                    <button key={f.name} role="option" aria-selected={f.name === file} className={f.name === file ? 'on' : ''} onClick={() => trocarPagina(f.name)}>
+                      <strong>{nomeDaPagina(f.name)}</strong>
+                      <span>{caminhoDa(f.name)}</span>
+                    </button>
+                  ))}
+                  {!ws?.files.length && <p className="ed-empty">Nenhuma página .html.</p>}
+                </div>
+              )}
+            </div>
+          </div>
           <button
-            className="icon-btn"
-            title="Abrir como visitante numa aba nova (sem nada do editor)"
+            className="ed-icon"
+            title="Abrir como visitante numa aba nova"
+            aria-label="Abrir numa aba nova"
             disabled={!file}
             onClick={() => {
-              // open synchronously (Safari blocks pop-ups opened after an await)
+              // abre já (o Safari bloqueia pop-up aberto depois de um await)
               visitWin.current = window.open('about:blank', '_blank');
               send({ type: 'EXPORT', requestId: 'visit' });
             }}
           >
             <ExternalLink size={15} />
           </button>
-          <div className="seg">
-            <button className={viewport === 'desktop' ? 'on' : ''} onClick={() => setViewport('desktop')} title="Computador"><Laptop size={14} /></button>
-            <button className={viewport === 'tablet' ? 'on' : ''} onClick={() => setViewport('tablet')} title="Tablet"><Tablet size={14} /></button>
-            <button className={viewport === 'mobile' ? 'on' : ''} onClick={() => setViewport('mobile')} title="Celular"><Smartphone size={14} /></button>
-          </div>
-        </div>
-
-        <div className="top-right">
-          <button className="icon-btn" disabled={!hist.canUndo} onClick={() => send({ type: 'UNDO' })} title="Desfazer (⌘Z)"><Undo2 size={15} /></button>
-          <button className="icon-btn" disabled={!hist.canRedo} onClick={() => send({ type: 'REDO' })} title="Refazer (⇧⌘Z)"><Redo2 size={15} /></button>
-          <span className="ai-chip" title="A IA só roda quando você pede, num processo novo que vê só o elemento.">
-            <Sparkles size={12} />
-            {ai.status.running > 0
-              ? `IA gerando (${ai.status.running})`
-              : ai.status.engine === 'terminal'
-                ? ai.status.listening ? 'IA no terminal' : 'IA offline'
-                : `${ENGINE_LABEL[ai.status.engine]} · ${QUALITY_LABEL[ai.status.quality] || ''}`}
-          </span>
-          <button
-            className={`btn btn-sm ${slop ? 'on' : ''}`}
-            disabled={!file}
-            title="Acha e corrige os vícios de página feita por IA (sem gastar IA)"
-            onClick={() => {
-              if (slop) return setSlop(null);
-              setRightOpen(true);
-              setSlop({ findings: null, busy: true });
-              send({ type: 'SLOP_SCAN' });
-            }}
-          >
-            <Wand2 size={13} /> Tirar slop
-          </button>
-          <button className="btn btn-primary" onClick={save} disabled={!file}>
-            <Save size={14} /> Salvar{hist.dirty && <span className="dot" />}
-          </button>
-          <button className={`icon-btn ${rightOpen ? '' : 'on'}`} title={rightOpen ? 'Esconder painel da direita ( ] )' : 'Mostrar painel da direita ( ] )'} onClick={() => setRightOpen((o) => !o)}>
-            <PanelRight size={16} />
+          <button className="ed-icon" title="Recarregar a prévia" aria-label="Recarregar a prévia" onClick={reloadFrame}>
+            <RefreshCw size={15} />
           </button>
         </div>
-      </header>
+        <div className="ed-bar-end" />
+      </div>
 
-      <div className="main" style={{ gridTemplateColumns: `${leftOpen ? '252px' : '0px'} minmax(0, 1fr) ${rightOpen ? '304px' : '0px'}` }}>
-        <EdgeToggle side="left" open={leftOpen} width={252} onToggle={() => setLeftOpen((o) => !o)} />
-        <EdgeToggle side="right" open={rightOpen} width={304} onToggle={() => setRightOpen((o) => !o)} />
-        {leftOpen ? <LeftPanel
-          tab={leftTab}
-          setTab={setLeftTab}
-          tree={tree}
-          selectedId={info?.id || null}
-          tokens={tokens}
-          swatches={swatches}
-          onSelect={(id, add) => send({ type: 'SELECT', id, add })}
-          onLock={(id) => send({ type: 'TOGGLE_LOCK', id })}
-          multiIds={info?.multi?.ids || null}
-          onHover={(id) => send({ type: 'HOVER', id })}
-          onHide={(id) => send({ type: 'TOGGLE_HIDDEN', id })}
-          onInsert={(item) => send({ type: 'INSERT', item })}
-          onInsertShape={(shape) => send({ type: 'INSERT_SHAPE', shape })}
-          onOpenLibrary={() => openLibrary('after')}
-          onSwapSection={(id) => {
-            send({ type: 'SELECT', id });
-            setTimeout(() => openLibrary('replace'), 60);
-          }}
-          onToken={(name, value, phase) => send({ type: 'SET_TOKEN', name, value, phase })}
-          ensureFont={(family) => send({ type: 'ENSURE_FONT', family })}
-          onTheme={(t) => send({ type: 'APPLY_THEME', ...t })}
-          sitePanel={<DarkModeCard states={stList} editing={stEditing} send={send} />}
-          galleryPanel={
-            <MyGallery
-              items={gallery}
-              hasSelection={!!info && info.kind !== 'body'}
-              onSave={(what) => send({ type: 'PACK', what })}
-              onInsert={(g) => send({ type: 'INSERT_ITEM', html: g.html || '', asSection: (g.kind || 'section') === 'section' })}
-              onApply={(g) => g.fx && send({ type: 'APPLY_FX_PRESET', fx: g.fx })}
-              onDelete={(id) => fetch(`/api/library/block/${id}`, { method: 'DELETE' }).then(loadGallery)}
-              onRename={(id, name) =>
-                fetch(`/api/library/block/${id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) }).then(loadGallery)
-              }
-              onImport={(items) =>
-                post('/api/library/import', { items })
-                  .then((r: any) => {
-                    loadGallery();
-                    toast(`${r?.added ?? items.length} ${(r?.added ?? items.length) === 1 ? 'item importado' : 'itens importados'} para a sua galeria.`);
-                  })
-                  .catch((err) => toast(`Não deu para importar: ${(err as Error).message}`))
-              }
+      <div className="ed-body" style={{ gridTemplateColumns: `${largura}px minmax(0, 1fr)` }}>
+        <aside className="ed-left">
+          {modo === 'conteudo' ? (
+            <Content
+              pagina={pagina}
+              caminho={caminho}
+              sections={fields}
+              onText={(id, text) => send({ type: 'SET_TEXT', id, text })}
+              onAttr={(id, name, value) => send({ type: 'SET_ATTR', id, name, value })}
+              onFocus={(id) => send({ type: 'SCROLL_TO', id })}
               toast={toast}
             />
-          }
-        /> : <div className="panel-placeholder" />}
-
-        <main className={`stage ${viewport}`}>
-          {connectIssue && (
-            <div className="banner warn">
-              O editor não conseguiu se conectar a esta página.
-              <button className="btn btn-sm" onClick={() => (setConnectIssue(false), reloadFrame())}>
-                <RefreshCw size={13} /> Tentar de novo
-              </button>
-            </div>
-          )}
-          {diskChanged && (
-            <div className="banner">
-              O arquivo mudou no disco (alguém editou fora do editor).
-              <button className="btn btn-sm" onClick={() => (setDiskChanged(false), reloadFrame())}>Recarregar (perde o que não salvou)</button>
-              <button className="btn btn-sm" onClick={() => setDiskChanged(false)}>Manter o meu</button>
-            </div>
-          )}
-          {mode === 'edit' && <StateBanner editing={stEditing} send={send} />}
-          {mode === 'preview' && (
-            <div className={`banner view-banner ${viewPoke ? 'poke' : ''}`} key={viewPoke}>
-              <Eye size={14} />
-              <span>
-                <strong>Modo Ver:</strong> é assim que o visitante vê. Aqui não dá para editar.
-              </span>
-              <button className="btn btn-sm" onClick={() => setMode('edit')}>
-                <MousePointer2 size={13} /> Ir para Editar
-              </button>
-            </div>
-          )}
-          {file ? (
-            <div className="frame-wrap" style={vw ? { width: vw } : undefined}>
-              <iframe
-                key={`${file}-${frameKey}`}
-                ref={iframeRef}
-                title={file}
-                src={`/preview/${encodeURIComponent(file)}?t=${frameKey}`}
-                onLoad={() => setInfo(null)}
-              />
-            </div>
-          ) : (
-            <div className="empty-stage">
-              <p>Nenhuma página .html nesta pasta.</p>
-              <p className="muted">Volte para os workspaces e crie um novo, ou adicione um arquivo .html nesta pasta.</p>
-            </div>
-          )}
-        </main>
-
-        {!rightOpen && <div className="panel-placeholder" />}
-        {rightOpen && <aside className="right">
-          {slop ? (
-            <SlopPanel
-              findings={slop.findings}
-              busy={slop.busy}
-              onClose={() => setSlop(null)}
-              onRescan={() => (setSlop({ findings: null, busy: true }), send({ type: 'SLOP_SCAN' }))}
-              onFix={(rules, id) => (setSlop((o) => (o ? { ...o, busy: true } : o)), send({ type: 'SLOP_FIX', rules, id }))}
-              onShow={(id) => send({ type: 'SELECT', id })}
-            />
           ) : info ? (
-            <Inspector
+            <Props
               info={info}
               apply={apply}
               swatches={swatches}
@@ -648,84 +454,70 @@ export default function Editor({ workspace }: EditorProps = {}) {
               ensureFont={(family) => send({ type: 'ENSURE_FONT', family })}
               setAttr={(name, value) => send({ type: 'SET_ATTR', id: info.id, name, value })}
               setCssText={(cssText) => send({ type: 'SET_CSS_TEXT', id: info.id, cssText })}
-              setClip={(clip, fade, phase, scope) => send({ type: 'SET_CLIP', id: info.id, clip, fade, phase, scope: scope ?? info.decor?.scope ?? 'all' })}
-              setEdge={(edge, cfg, phase) => send({ type: 'SET_EDGE', id: info.id, edge, cfg, phase })}
-              setBlend={(cfg, phase) => send({ type: 'SET_BLEND', ids: info.multi?.ids || [info.id], cfg, phase })}
-              setEffects={(effects) => send({ type: 'SET_EFFECTS', id: info.id, effects })}
-              setMotion={(motion) => {
-                send({ type: 'SET_MOTION', id: info.id, motion });
-                setTimeout(() => send({ type: 'PLAY_MOTION', id: info.id }), 60);
-              }}
-              playMotion={() => send({ type: 'PLAY_MOTION', id: info.id })}
-              selectId={(id) => send({ type: 'SELECT', id })}
+              onBack={() => send({ type: 'SELECT', id: null })}
               action={(a) => {
                 if (a === 'duplicate') send({ type: 'DUPLICATE' });
                 if (a === 'delete') send({ type: 'DELETE' });
                 if (a === 'up') send({ type: 'MOVE', dir: -1 });
                 if (a === 'down') send({ type: 'MOVE', dir: 1 });
                 if (a === 'hide') send({ type: 'TOGGLE_HIDDEN', id: info.id });
-                if (a === 'copyStyle') send({ type: 'COPY_STYLE' });
-                if (a === 'pasteStyle') send({ type: 'PASTE_STYLE' });
                 if (a === 'ai') send({ type: 'REQUEST_SWAP' });
-                if (a === 'swapSection') openLibrary('replace');
-                if (a === 'saveGallery') send({ type: 'PACK', what: 'selection' });
-                if (a === 'saveStyle') send({ type: 'PACK', what: 'fx' });
-                if (a === 'lock') send({ type: 'TOGGLE_LOCK' });
-                if (a === 'copyFx') send({ type: 'COPY_FX' });
-                if (a === 'pasteFx') send({ type: 'PASTE_FX' });
               }}
-              align={(how) => send({ type: 'ALIGN', how })}
-              triggerPanel={<TriggerPanel info={info} states={stList} send={send} />}
-              replaceIcon={(ic) => send({ type: 'REPLACE_ICON', id: info.id, inner: ic.inner, viewBox: ic.viewBox, mode: ic.mode })}
             />
           ) : (
-            <div className="right-empty">
-              <MousePointer2 size={22} />
-              <p><strong>Clique em qualquer coisa na página.</strong></p>
-              <ul>
-                <li>1º clique: o bloco (card, botão, seção)</li>
-                <li>Clique de novo: o que está dentro</li>
-                <li>Duplo clique no texto: escrever</li>
-                <li>Arraste: mover · Esc: bloco de fora</li>
-                <li>Arraste no fundo da seção: selecionar vários</li>
-                <li>⇧ ou ⌘ + clique: juntar à seleção</li>
-                <li>⌥ + clique: o elemento exato</li>
-                <li>⌘C / ⌘V: copiar e colar (até em outra página)</li>
-                <li>⌘⇧C / ⌘⇧V: copiar e colar efeito</li>
-              </ul>
-              <button className="btn btn-sm" onClick={() => send({ type: 'SELECT', id: tree?.id || null })}>Editar o fundo da página</button>
+            <Sections
+              pagina={pagina}
+              caminho={caminho}
+              tree={tree}
+              camadas={camadas}
+              setCamadas={setCamadas}
+              onSelect={(id) => send({ type: 'SELECT', id })}
+              onHover={(id) => send({ type: 'HOVER', id })}
+              onHide={(id) => send({ type: 'TOGGLE_HIDDEN', id })}
+              onMove={(id, by) => send({ type: 'MOVE_BY', id, by })}
+              onInsert={(item) => send({ type: 'INSERT', item })}
+            />
+          )}
+          <div className="ed-resize" onPointerDown={startResize} role="separator" aria-orientation="vertical" aria-label="Largura do painel" />
+        </aside>
+
+        <main className={`ed-stage ${viewport}`}>
+          {connectIssue && (
+            <div className="ed-banner warn">
+              O editor não conseguiu se conectar a esta página.
+              <button className="ed-btn ed-btn-sm" onClick={() => (setConnectIssue(false), reloadFrame())}>
+                <RefreshCw size={13} /> Tentar de novo
+              </button>
             </div>
           )}
-        </aside>}
+          {diskChanged && (
+            <div className="ed-banner">
+              A página mudou fora do editor.
+              <button className="ed-btn ed-btn-sm" onClick={() => (setDiskChanged(false), reloadFrame())}>Recarregar (perde o que não salvou)</button>
+              <button className="ed-btn ed-btn-sm" onClick={() => setDiskChanged(false)}>Manter o meu</button>
+            </div>
+          )}
+          {file ? (
+            <div className="ed-frame" style={vw ? { width: vw } : undefined}>
+              <iframe
+                key={`${file}-${frameKey}`}
+                ref={iframeRef}
+                title={`Prévia de ${pagina}`}
+                src={`/preview/${encodeURIComponent(file)}?t=${frameKey}`}
+                onLoad={() => setInfo(null)}
+              />
+            </div>
+          ) : (
+            <div className="ed-nofile">
+              <p>Este workspace ainda não tem página.</p>
+            </div>
+          )}
+        </main>
       </div>
 
-      {libMode && (
-        <Library
-          look={libLook}
-          mode={libMode}
-          gallery={gallery}
-          onClose={() => setLibMode(null)}
-          onPreview={showPreview}
-          onDeleteGallery={(id) => fetch(`/api/library/block/${id}`, { method: 'DELETE' }).then(loadGallery)}
-        />
-      )}
-      {pv && (
-        <PreviewBar
-          options={pv.options}
-          index={pv.index}
-          onMove={movePreview}
-          onApprove={() => endPreview(true)}
-          onCancel={() => endPreview(false)}
-          onBack={() => endPreview(false, true)}
-        />
-      )}
       {ai.draft && <AiModal draft={ai.draft} status={ai.status} file={file} onClose={() => ai.setDraft(null)} onConfig={ai.config} toast={toast} />}
       {ai.review && <AiReviewBar review={ai.review} onPick={ai.pick} onFinish={ai.finish} />}
       {toastMsg && <div className="toast" role="status">{toastMsg}</div>}
     </div>
   );
-}
-
-function confirmSwitch() {
-  return window.confirm('Você tem mudanças não salvas nesta página. Trocar de arquivo mesmo assim?');
 }

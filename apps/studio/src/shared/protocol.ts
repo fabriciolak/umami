@@ -97,7 +97,23 @@ export interface PageToken {
 export interface InsertKind {
   kind:
     | 'section'
+    | 'section-empty'
+    | 'section-cols2'
+    | 'section-cols3'
     | 'container'
+    | 'box'
+    | 'stack'
+    | 'row'
+    | 'grid'
+    | 'link'
+    | 'list'
+    | 'quote'
+    | 'video'
+    | 'form'
+    | 'input'
+    | 'textarea'
+    | 'checkbox'
+    | 'select'
     | 'heading'
     | 'text'
     | 'button'
@@ -182,6 +198,10 @@ export type ToCanvas =
   | { type: 'DELETE' }
   | { type: 'DUPLICATE' }
   | { type: 'MOVE'; dir: -1 | 1 }
+  | { type: 'MOVE_BY'; id: string; by: number }
+  | { type: 'GET_FIELDS' }
+  | { type: 'SCROLL_TO'; id: string }
+  | { type: 'SET_TEXT'; id: string; text: string }
   | { type: 'TOGGLE_HIDDEN'; id: string }
   | { type: 'COPY_STYLE' }
   | { type: 'PASTE_STYLE' }
@@ -240,7 +260,25 @@ export type FromCanvas =
   | { type: 'SECTION_HTML'; html: string; name: string }
   | { type: 'PACKED'; item: PackedItem | null; reason?: string }
   | { type: 'STATES'; list: string[]; editing: string | null }
-  | { type: 'PREVIEW_POKE'; strong: boolean };
+  | { type: 'PREVIEW_POKE'; strong: boolean }
+  | { type: 'FIELDS'; sections: FieldSection[] };
+
+/** Modo Conteúdo: textos, links e imagens de cada seção, editáveis por formulário. */
+export interface Field {
+  id: string;
+  kind: 'text' | 'link' | 'image';
+  label: string;
+  /** texto (text/link) ou src (image) */
+  value: string;
+  href?: string;
+  alt?: string;
+  long?: boolean;
+}
+export interface FieldSection {
+  id: string;
+  label: string;
+  fields: Field[];
+}
 
 export const CANVAS_SOURCE = 'estudio-canvas';
 export const EDITOR_SOURCE = 'estudio-editor';

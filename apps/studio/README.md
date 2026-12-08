@@ -12,7 +12,7 @@ Estúdio da agência: home com os workspaces, onboarding de novos projetos e o e
 
 | Arquivo | Papel |
 | --- | --- |
-| `index.mjs` | servidor do editor (arquivos, salvar, biblioteca, IA pontual) e ponto de entrada |
+| `index.mjs` | servidor do editor (arquivos, salvar, IA pontual) e ponto de entrada |
 | `workspaces.mjs` | cria e lê workspaces, referências, registro de uso e arquivos de back-end |
 | `onboarding.mjs` | rotas `/api/ws/*`, `/api/ia` e `/api/skills`; chamadas de identidade e de seção |
 | `ai.mjs` | motores (API, Claude, Codex, sem IA), modelos por qualidade, cache e custo |

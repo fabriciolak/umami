@@ -99,12 +99,29 @@ const SHAPE_LABEL: Record<string, string> = {
   glow: 'Brilho', blob: 'Bolha', ring: 'Anel', dots: 'Pontos', grid: 'Grade', sparkle: 'Estrela', arc: 'Arco', stripe: 'Faixa', square: 'Quadrado',
 };
 
+/** Nome curto de uma seção, como num construtor: Cabeçalho, Rodapé ou o título que ela mostra. */
+function sectionName(el: HTMLElement, esb: string | null): string {
+  const tag = el.tagName;
+  const r = el.getBoundingClientRect();
+  if (tag === 'HEADER' || tag === 'NAV' || (el.querySelector('nav') && r.top < 40 && r.height < 200)) return 'Cabeçalho';
+  if (tag === 'FOOTER') return 'Rodapé';
+  const h = el.querySelector('h1, h2, h3');
+  const t = (h?.textContent || '').replace(/\s+/g, ' ').trim();
+  const corta = (x: string) => (x.length > 34 ? `${x.slice(0, 33)}…` : x);
+  if (t) return corta(t);
+  // sem título: o primeiro texto que aparece (citação, frase, rodapé)
+  const p = el.querySelector('blockquote, p, figcaption, li, a');
+  const pt = (p?.textContent || '').replace(/\s+/g, ' ').replace(/^[“"]+/, '').trim();
+  if (pt) return corta(pt);
+  return esb || 'Seção';
+}
+
 export function labelOf(el: Element): string {
   const fx = el.getAttribute('data-esfx');
   if (fx === 'shape') return `Forma · ${SHAPE_LABEL[el.getAttribute('data-shape') || ''] || 'decorativa'}`;
   if (fx === 'bg') return 'Fundo separado do card';
   const esb = el.getAttribute('data-esb-name');
-  if (esb) return `Seção pronta · ${esb}`;
+  if (kindOf(el) === 'section' || esb) return sectionName(el as HTMLElement, esb);
   if (fx === 'blend') return `Degradê entre seções · ${el.getAttribute('data-edge') === 'top' ? 'em cima' : 'embaixo'}`;
   if (fx === 'edge') return `Transição · ${el.getAttribute('data-edge') === 'top' ? 'em cima' : 'embaixo'}`;
   const kind = kindOf(el);

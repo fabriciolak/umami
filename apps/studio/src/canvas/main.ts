@@ -9,7 +9,7 @@ import { align, bake, copyElements, copyFx, freeObjects, fxSummary, pasteElement
 import { applyFxPreset, fxPreset, kindFor, nameFor, packElements } from './gallery';
 import { attrSet, domRecord, grouped, historyState, markClean, redo, setHistoryListener, styleCommit, stylePreview, styleBegin, tokenCommit, tokenPreview, undo, domChange } from './history';
 import { mountOverlay, setHovered, setOverlayVisible, setSelected, startMarquee, startMove, isDragging } from './overlay';
-import { accentColor, copyStyle, deleteElement, detectSectionCat, duplicateElement, endPreview, insertElement, insertSectionHtml, moveElement, pageBlockLook, pageCssText, pasteStyle, previewSection, scanTokens, toggleHidden, topSectionOf } from './ops';
+import { accentColor, contentFields, moveElementBy, copyStyle, deleteElement, detectSectionCat, duplicateElement, endPreview, insertElement, insertSectionHtml, moveElement, pageBlockLook, pageCssText, pasteStyle, previewSection, scanTokens, toggleHidden, topSectionOf } from './ops';
 import { labelOf } from './dom';
 import { applyBlend, applyClip, applyEdge, insertShape, readBlend, readDecor } from './decor';
 import { createFx } from '../fx/runtime';
@@ -343,9 +343,6 @@ function boot() {
     if (el && (kindOf(el) === 'text' || kindOf(el) === 'button')) {
       select(el);
       startEditing(el, e.clientX, e.clientY);
-    } else if (selected && kindOf(selected) === 'section') {
-      // double-click on a section's background: swap it for a ready-made one
-      post({ type: 'OPEN_LIBRARY', mode: 'replace' });
     }
   });
 
@@ -904,6 +901,27 @@ function boot() {
         }));
         const live = copies.map((c) => byId(idOf(c)) || c).filter((c) => c.isConnected);
         selectMany(live);
+        emitTree();
+        break;
+      }
+      case 'MOVE_BY': {
+        const el = byId(m.id);
+        if (el && moveElementBy(el, m.by)) {
+          select(byId(m.id));
+          emitTree();
+        }
+        break;
+      }
+      case 'SCROLL_TO':
+        byId(m.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        break;
+      case 'GET_FIELDS':
+        post({ type: 'FIELDS', sections: contentFields() });
+        break;
+      case 'SET_TEXT': {
+        const el = byId(m.id);
+        if (!el) break;
+        domChange(el, () => (el.textContent = m.text));
         emitTree();
         break;
       }

@@ -34,9 +34,9 @@ Para forçar um motor: `ESTUDIO_ENGINE=local pnpm dev`. A troca também fica na 
 ```
 apps/studio/
   src/studio/      home, workspaces, onboarding, quadro da identidade
-  src/editor/      editor visual (camadas, inspector, biblioteca, temas, efeitos)
+  src/editor/      editor do site (seções, propriedades, modo Conteúdo)
   src/canvas/      runtime que roda dentro da página editada
-  src/shared/      seções prontas, paletas, protocolo editor/canvas
+  src/shared/      blocos e paletas do onboarding, protocolo editor/canvas
   server/          servidor Node: arquivos, workspaces, onboarding, skills e IA
   workspaces/      um diretório por projeto (fora do git)
 skills/

@@ -1,8 +1,8 @@
 // Structural operations and page-level tokens. New elements borrow the page's own look
 // (fonts are inherited; colors, radius and button classes are read from the page).
-import type { InsertKind, PageToken } from '../shared/protocol';
-import { editableChildren, idOf, isBoxLike, kindOf } from './dom';
-import { domChange, domRecord, styleBegin, styleCommit } from './history';
+import type { Field, FieldSection, InsertKind, PageToken } from '../shared/protocol';
+import { editableChildren, idOf, INTERNAL_ATTR, isBoxLike, kindOf, labelOf } from './dom';
+import { domChange, domRecord, grouped, styleBegin, styleCommit } from './history';
 
 const transparent = (c: string) => !c || c === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(c);
 
@@ -90,11 +90,45 @@ const PLACEHOLDER_IMG =
     '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><rect width="800" height="500" fill="#e5e7eb"/><g fill="none" stroke="#9ca3af" stroke-width="10" stroke-linejoin="round"><rect x="300" y="170" width="200" height="160" rx="16"/><path d="m300 300 60-60 50 50 30-30 60 60"/></g><circle cx="455" cy="215" r="14" fill="#9ca3af"/></svg>'
   );
 
+const FIELD_CSS = 'padding:10px 12px;border:1px solid rgba(0,0,0,.2);border-radius:8px;font:inherit;background:transparent;color:inherit';
+
 function templateFor(item: InsertKind): string {
   const L = pageLook();
   switch (item.kind) {
     case 'section':
       return `<section style="padding:96px 24px;position:relative"><div style="max-width:1100px;margin:0 auto"><h2>Nova seção</h2><p>Clique duas vezes para editar este texto.</p></div></section>`;
+    case 'section-empty':
+      return `<section style="padding:96px 24px;min-height:240px;position:relative"></section>`;
+    case 'section-cols2':
+      return `<section style="padding:96px 24px;position:relative"><div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px;align-items:center"><div><h2>Título</h2><p>Texto da primeira coluna.</p></div><div><p>Texto da segunda coluna.</p></div></div></section>`;
+    case 'section-cols3':
+      return `<section style="padding:96px 24px;position:relative"><div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px"><div><h3>Item um</h3><p>Texto.</p></div><div><h3>Item dois</h3><p>Texto.</p></div><div><h3>Item três</h3><p>Texto.</p></div></div></section>`;
+    case 'box':
+      return `<div style="min-height:80px;padding:16px"></div>`;
+    case 'stack':
+      return `<div style="display:flex;flex-direction:column;gap:16px;min-height:80px;padding:16px"></div>`;
+    case 'row':
+      return `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;min-height:80px;padding:16px"></div>`;
+    case 'grid':
+      return `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-height:80px;padding:16px"></div>`;
+    case 'link':
+      return `<a href="#">Link novo</a>`;
+    case 'list':
+      return `<ul><li>Primeiro item</li><li>Segundo item</li><li>Terceiro item</li></ul>`;
+    case 'quote':
+      return `<blockquote style="margin:0;padding-left:20px;border-left:3px solid currentColor">Uma citação.</blockquote>`;
+    case 'video':
+      return `<video controls playsinline style="display:block;width:100%;max-width:720px;aspect-ratio:16/9;background:rgba(0,0,0,.06);border-radius:${L.cardRadius}"></video>`;
+    case 'form':
+      return `<form style="display:flex;flex-direction:column;gap:12px;max-width:420px" onsubmit="return false"><label style="display:flex;flex-direction:column;gap:6px">Nome<input type="text" name="nome" style="${FIELD_CSS}"></label><label style="display:flex;flex-direction:column;gap:6px">E-mail<input type="email" name="email" style="${FIELD_CSS}"></label><button type="submit" style="align-self:flex-start;padding:12px 20px;border:0;border-radius:999px;background:${L.accent};color:${L.accentInk};font:inherit;font-weight:600">Enviar</button></form>`;
+    case 'input':
+      return `<label style="display:flex;flex-direction:column;gap:6px;max-width:420px">Campo<input type="text" name="campo" style="${FIELD_CSS}"></label>`;
+    case 'textarea':
+      return `<label style="display:flex;flex-direction:column;gap:6px;max-width:420px">Mensagem<textarea name="mensagem" rows="4" style="${FIELD_CSS}"></textarea></label>`;
+    case 'checkbox':
+      return `<label style="display:inline-flex;align-items:center;gap:8px"><input type="checkbox" name="opcao"> Opção</label>`;
+    case 'select':
+      return `<label style="display:flex;flex-direction:column;gap:6px;max-width:420px">Escolha<select name="escolha" style="${FIELD_CSS}"><option>Opção um</option><option>Opção dois</option></select></label>`;
     case 'container':
       return `<div style="padding:28px;max-width:360px;border-radius:${L.cardRadius};background:${L.cardBg};box-shadow:${L.cardShadow};${L.cardBorder ? `border:${L.cardBorder};` : ''}"><h3 style="margin:0 0 8px">Título do card</h3><p style="margin:0">Texto do card.</p></div>`;
     case 'heading':
@@ -137,12 +171,18 @@ export function insertElement(item: InsertKind, selected: HTMLElement | null): H
   const selKind = kindOf(sel);
   let parent: Element;
   let before: Node | null;
-  if (item.kind === 'section') {
+  if (item.kind.startsWith('section')) {
     // sections go at top level, after the section containing the selection
-    let top: Element = sel;
-    while (top.parentElement && top.parentElement !== document.body && top.parentElement.tagName !== 'MAIN') top = top.parentElement;
-    parent = top === document.body ? document.body : top.parentElement!;
-    before = top === document.body ? null : top.nextSibling;
+    // nada selecionado: no fim do <main> (ou do body), antes do rodapé
+    if (sel === document.body) {
+      parent = document.querySelector('main') || document.body;
+      before = Array.from(parent.children).find((c) => c.tagName === 'FOOTER' || c.tagName === 'SCRIPT') || null;
+    } else {
+      let top: Element = sel;
+      while (top.parentElement && top.parentElement !== document.body && top.parentElement.tagName !== 'MAIN') top = top.parentElement;
+      parent = top.parentElement || document.body;
+      before = top.nextSibling;
+    }
   } else if (CONTAINER_KINDS.has(selKind)) {
     // inside: into the section's inner wrapper if it has a single one
     let host: Element = sel;
@@ -181,6 +221,74 @@ export function duplicateElement(el: HTMLElement): HTMLElement | null {
   if (copy.id) copy.id = `${copy.id}-copia`;
   domChange(parent, () => el.after(copy));
   return copy;
+}
+
+/** Seções de primeiro nível (dentro do body ou do main), na ordem da página. */
+export function topSections(): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  const walk = (parent: Element, depth: number) => {
+    for (const c of Array.from(parent.children) as HTMLElement[]) {
+      if (c.hasAttribute(INTERNAL_ATTR) || /^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT)$/.test(c.tagName)) continue;
+      if (kindOf(c) === 'section' || depth > 0) out.push(c);
+      else if (c.tagName === 'MAIN' || (depth === 0 && c.children.length > 1 && Array.from(c.children).some((k) => kindOf(k) === 'section'))) walk(c, depth + 1);
+      else out.push(c);
+    }
+  };
+  walk(document.body, 0);
+  return out;
+}
+
+const SIMPLE = /^(BR|STRONG|EM|B|I|SPAN|SMALL|MARK|U|SUP|SUB)$/;
+const tagLabel = (el: Element) => {
+  const t = el.tagName;
+  if (/^H[1-6]$/.test(t)) return 'Título';
+  if (t === 'A') return 'Link';
+  if (t === 'BUTTON') return 'Botão';
+  if (t === 'LI') return 'Item';
+  if (t === 'LABEL') return 'Rótulo';
+  if (t === 'BLOCKQUOTE') return 'Citação';
+  return 'Texto';
+};
+
+/** Campos do modo Conteúdo: só texto puro (sem marcação dentro), links e imagens. */
+export function contentFields(): FieldSection[] {
+  return topSections().map((sec) => {
+    const fields: Field[] = [];
+    const seen = new Set<Element>();
+    sec.querySelectorAll<HTMLElement>('*').forEach((el) => {
+      if (el.closest(`[${INTERNAL_ATTR}]`) || el.closest('svg, style, script, noscript, template') || seen.has(el)) return;
+      if (/^(STYLE|SCRIPT|NOSCRIPT|TEMPLATE|OPTION|SELECT|TEXTAREA|INPUT)$/.test(el.tagName)) return;
+      if (el.tagName === 'IMG') {
+        const img = el as HTMLImageElement;
+        fields.push({ id: idOf(img), kind: 'image', label: 'Imagem', value: img.getAttribute('src') || '', alt: img.getAttribute('alt') || '' });
+        return;
+      }
+      const kids = Array.from(el.children);
+      const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      const pure = kids.every((k) => SIMPLE.test(k.tagName) && !k.children.length);
+      if (el.tagName === 'A') {
+        const href = el.getAttribute('href') || '';
+        if (pure && text) {
+          fields.push({ id: idOf(el), kind: 'link', label: tagLabel(el), value: text, href });
+          kids.forEach((k) => seen.add(k));
+        } else fields.push({ id: idOf(el), kind: 'link', label: 'Link', value: '', href });
+        return;
+      }
+      if (!text || !pure) return;
+      if (el.parentElement?.closest('a') && el.closest('a') !== el) return;
+      kids.forEach((k) => seen.add(k));
+      fields.push({ id: idOf(el), kind: 'text', label: tagLabel(el), value: text, long: text.length > 70 });
+    });
+    return { id: idOf(sec), label: labelOf(sec), fields };
+  });
+}
+
+export function moveElementBy(el: HTMLElement, by: number): boolean {
+  let moved = false;
+  grouped(() => {
+    for (let i = 0; i < Math.abs(by); i++) if (moveElement(el, by < 0 ? -1 : 1)) moved = true;
+  });
+  return moved;
 }
 
 export function moveElement(el: HTMLElement, dir: -1 | 1): boolean {
