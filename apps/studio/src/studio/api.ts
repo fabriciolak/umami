@@ -37,7 +37,7 @@ const send = <T>(method: string, url: string, body?: unknown) =>
 export const api = {
   list: () => fetch('/api/ws').then((r) => json<{ workspaces: Workspace[] }>(r)),
   get: (id: string) => fetch(`/api/ws/${id}`).then((r) => json<Workspace>(r)),
-  create: (b: { nome: string; tipo: Tipo; cliente: string }) => send<Workspace>('POST', '/api/ws', b),
+  create: (b: { nome: string; tipo: Tipo; cliente: string; html?: string }) => send<Workspace>('POST', '/api/ws', b),
   update: (id: string, patch: Partial<Omit<Workspace, 'onboarding'>> & { onboarding?: Partial<Workspace['onboarding']> }) => send<Workspace>('PATCH', `/api/ws/${id}`, patch),
   open: (id: string) => send<{ ok: boolean }>('POST', `/api/ws/${id}/open`),
   backend: (id: string) => fetch(`/api/ws/${id}/backend`).then((r) => json<{ files: { path: string; content: string }[] }>(r)),

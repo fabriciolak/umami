@@ -112,6 +112,21 @@ function direcaoResumo(d) {
   ].join('\n');
 }
 
+/** Até 15 linhas: o que a IA do editor precisa saber para não destoar da identidade aprovada. */
+export function designDna(ws) {
+  const d = normalizeDirecao(ws.onboarding.direcao);
+  const b = ws.onboarding.briefing || {};
+  return [
+    `# ${d.marca}`,
+    b.descricao && `Negócio: ${str(b.descricao, 240)}`,
+    b.publico && `Público: ${str(b.publico, 160)}`,
+    ...direcaoResumo(d).split('\n').slice(0, 9),
+    'Use sempre as variáveis do :root (--cor-*, --fonte-*, --raio, --respiro). Nada de cor ou fonte solta.',
+  ]
+    .filter((l) => l && !/: $/.test(l))
+    .join('\n') + '\n';
+}
+
 export function createOnboarding({ workspaces, skillsDir, readBody, sendJson, sendFile, openDir }) {
   const ia = { engine: defaultEngine(), quality: process.env.ESTUDIO_QUALITY || 'good' };
 
@@ -212,7 +227,16 @@ export function createOnboarding({ workspaces, skillsDir, readBody, sendJson, se
         return true;
       }
       if (pathname === '/api/ws' && req.method === 'POST') {
-        sendJson(res, 200, workspaces.create(await readBody(req)));
+        const b = await readBody(req, 8 * 1024 * 1024);
+        const ws = workspaces.create(b);
+        // importar: o HTML já veio pronto (de outra IA, do v0, de um site antigo). Pula o onboarding.
+        if (b.html) {
+          const html = String(b.html);
+          if (!/<html[\s>]|<body[\s>]|<section[\s>]/i.test(html)) throw new Error('Esse arquivo não parece um HTML de página.');
+          fs.writeFileSync(path.join(workspaces.dirOf(ws.id), 'index.html'), html, 'utf8');
+          return sendJson(res, 200, workspaces.update(ws.id, { status: 'pronto', onboarding: { etapa: 'pronto', importado: true } })), true;
+        }
+        sendJson(res, 200, ws);
         return true;
       }
       const m = /^\/api\/ws\/([a-z0-9-]+)(?:\/(.*))?$/.exec(pathname);
@@ -258,6 +282,12 @@ export function createOnboarding({ workspaces, skillsDir, readBody, sendJson, se
         const html = String(b.html || '');
         if (!/<html[\s>]/i.test(html)) return sendJson(res, 400, { error: 'HTML inválido.' }), true;
         fs.writeFileSync(path.join(workspaces.dirOf(id), 'index.html'), html, 'utf8');
+        // a identidade aprovada vira o DNA de design que a IA do editor lê a cada pedido
+        if (ws.onboarding?.direcao) {
+          const dir = path.join(workspaces.dirOf(id), '.estudio');
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(path.join(dir, 'design.md'), designDna(ws), 'utf8');
+        }
         return sendJson(res, 200, workspaces.update(id, { status: 'pronto', onboarding: { etapa: 'pronto' } })), true;
       }
       sendJson(res, 404, { error: 'Rota não encontrada.' });

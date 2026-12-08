@@ -267,3 +267,13 @@ textarea.st-input { resize: vertical; min-height: 84px; line-height: 1.5; }
 .ob-dir .mini { flex: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .st :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* caixa de pedido da home e origem do workspace */
+.st-pedido { display: flex; gap: 10px; align-items: flex-end; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin: 0 0 22px; }
+.st-pedido textarea { border: 0; box-shadow: none; resize: none; min-height: 0; padding: 6px 8px; }
+.st-pedido textarea:focus { box-shadow: none; }
+.st-pedido:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.st-origem { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--panel-2); border-radius: 10px; padding: 4px; }
+.st-origem button { border: 0; background: none; border-radius: 7px; padding: 8px 10px; text-align: left; display: grid; gap: 2px; color: var(--ink-2); }
+.st-origem button.on { background: var(--panel); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.st-origem small { font-size: 11.5px; color: var(--ink-3); }

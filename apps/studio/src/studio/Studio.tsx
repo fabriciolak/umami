@@ -35,7 +35,7 @@ export default function Studio() {
   const [rota, setRota] = useState<Rota>(lerRota);
   const [lista, setLista] = useState<Workspace[]>([]);
   const [ia, setIaState] = useState<IaConfig | null>(null);
-  const [novo, setNovo] = useState(false);
+  const [novo, setNovo] = useState<false | { descricao?: string }>(false);
 
   const ir = useCallback((r: Rota) => {
     history.pushState(null, '', urlDe(r));
@@ -84,7 +84,7 @@ export default function Studio() {
           </div>
         )}
         <div className="st-side-foot">
-          <button className="st-btn pri full" onClick={() => setNovo(true)}>
+          <button className="st-btn pri full" onClick={() => setNovo({})}>
             <Plus size={15} /> Novo workspace
           </button>
         </div>
@@ -102,12 +102,13 @@ export default function Studio() {
         ) : rota.p === 'ia' ? (
           <IaPagina ia={ia} onMudou={setIaState} lista={lista} />
         ) : (
-          <Hoje lista={lista} ia={ia} soLista={rota.p === 'workspaces'} abrir={(id) => ir({ ws: id, v: 'site' })} novo={() => setNovo(true)} />
+          <Hoje lista={lista} ia={ia} soLista={rota.p === 'workspaces'} abrir={(id) => ir({ ws: id, v: 'site' })} novo={(descricao) => setNovo({ descricao })} />
         )}
       </main>
 
       {novo && (
         <NovoWorkspace
+          descricao={novo.descricao}
           fechar={() => setNovo(false)}
           criado={(w) => {
             setNovo(false);
@@ -151,7 +152,8 @@ function saudacao() {
 }
 const usd = (n: number) => `US$ ${n < 10 ? n.toFixed(2) : n.toFixed(0)}`;
 
-function Hoje({ lista, ia, soLista, abrir, novo }: { lista: Workspace[]; ia: IaConfig | null; soLista: boolean; abrir: (id: string) => void; novo: () => void }) {
+function Hoje({ lista, ia, soLista, abrir, novo }: { lista: Workspace[]; ia: IaConfig | null; soLista: boolean; abrir: (id: string) => void; novo: (descricao?: string) => void }) {
+  const [pedido, setPedido] = useState('');
   const inicioMes = useMemo(() => {
     const d = new Date();
     return new Date(d.getFullYear(), d.getMonth(), 1);
@@ -183,6 +185,31 @@ function Hoje({ lista, ia, soLista, abrir, novo }: { lista: Workspace[]; ia: IaC
             ? `${emOnboarding.length} ${emOnboarding.length === 1 ? 'workspace espera' : 'workspaces esperam'} uma decisão sua.`
             : 'Nada parado esperando você.'}
       </p>
+
+      <form
+        className="st-pedido"
+        onSubmit={(e) => {
+          e.preventDefault();
+          novo(pedido.trim() || undefined);
+          setPedido('');
+        }}
+      >
+        <textarea
+          className="st-input"
+          aria-label="Descreva o próximo projeto"
+          rows={2}
+          value={pedido}
+          placeholder="Descreva o próximo projeto. Ex.: site para uma clínica de fisioterapia em Curitiba, com agendamento."
+          onChange={(e) => setPedido(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              (e.currentTarget.form as HTMLFormElement).requestSubmit();
+            }
+          }}
+        />
+        <button className="st-btn pri" type="submit"><Plus size={14} /> Começar</button>
+      </form>
 
       <div className="st-cards">
         <div className="st-card">
@@ -230,12 +257,12 @@ function Hoje({ lista, ia, soLista, abrir, novo }: { lista: Workspace[]; ia: IaC
   );
 }
 
-function Grade({ lista, abrir, novo }: { lista: Workspace[]; abrir: (id: string) => void; novo: () => void }) {
+function Grade({ lista, abrir, novo }: { lista: Workspace[]; abrir: (id: string) => void; novo: (descricao?: string) => void }) {
   if (!lista.length)
     return (
       <div className="st-list">
         <div className="st-empty">
-          Nenhum workspace ainda. <button className="st-btn sm" style={{ marginLeft: 8 }} onClick={novo}><Plus size={13} /> Criar</button>
+          Nenhum workspace ainda. <button className="st-btn sm" style={{ marginLeft: 8 }} onClick={() => novo()}><Plus size={13} /> Criar</button>
         </div>
       </div>
     );
@@ -289,8 +316,16 @@ const TIPOS: { id: Tipo; nome: string; dica: string; itens: string[] }[] = [
   { id: 'plataforma', nome: 'Plataforma', dica: 'Front e back. Formulários, dados, área do cliente.', itens: ['Tudo do site', 'API em Worker com banco D1', 'Skills de back-end'] },
 ];
 
-function NovoWorkspace({ fechar, criado }: { fechar: () => void; criado: (w: Workspace) => void }) {
-  const [tipo, setTipo] = useState<Tipo>('site');
+const RECURSOS_POR_PALAVRA: [RegExp, string][] = [
+  [/agend|reserva|consulta marcada|horário/i, 'agendamento'],
+  [/newsletter|novidades|lista de e-?mail/i, 'novidades'],
+  [/cat[aá]logo|produtos|card[aá]pio|loja/i, 'catalogo'],
+];
+
+function NovoWorkspace({ descricao, fechar, criado }: { descricao?: string; fechar: () => void; criado: (w: Workspace) => void }) {
+  const [tipo, setTipo] = useState<Tipo>(() => (/(agend|login|cadastr|área do cliente|area do cliente|catálogo|catalogo|banco|sistema|plataforma)/i.test(descricao || '') ? 'plataforma' : 'site'));
+  const [origem, setOrigem] = useState<'zero' | 'importar'>('zero');
+  const [arquivo, setArquivo] = useState<{ nome: string; html: string } | null>(null);
   const [nome, setNome] = useState('');
   const [cliente, setCliente] = useState('');
   const [erro, setErro] = useState('');
@@ -302,9 +337,16 @@ function NovoWorkspace({ fechar, criado }: { fechar: () => void; criado: (w: Wor
   }, [fechar]);
   const criar = async () => {
     if (!nome.trim()) return setErro('Dê um nome ao projeto.');
+    if (origem === 'importar' && !arquivo) return setErro('Escolha o arquivo HTML.');
     setIndo(true);
     try {
-      criado(await api.create({ nome: nome.trim(), tipo, cliente: cliente.trim() }));
+      let w = await api.create({ nome: nome.trim(), tipo, cliente: cliente.trim(), html: origem === 'importar' ? arquivo?.html : undefined });
+      // o que foi escrito na home já entra como a conversa inicial
+      if (origem === 'zero' && descricao) {
+        const recursos = ['contato', ...RECURSOS_POR_PALAVRA.filter(([re]) => re.test(descricao)).map(([, id]) => id)];
+        w = await api.update(w.id, { onboarding: { briefing: { descricao }, ...(tipo === 'plataforma' ? { recursos } : {}) } });
+      }
+      criado(w);
     } catch (e) {
       setErro((e as Error).message);
       setIndo(false);
@@ -326,6 +368,33 @@ function NovoWorkspace({ fechar, criado }: { fechar: () => void; criado: (w: Wor
             </button>
           ))}
         </div>
+        <div className="st-origem" role="radiogroup" aria-label="Como começar">
+          <button role="radio" aria-checked={origem === 'zero'} className={origem === 'zero' ? 'on' : ''} onClick={() => setOrigem('zero')}>
+            <b>Começar do zero</b>
+            <small>Onboarding curto com identidade visual</small>
+          </button>
+          <button role="radio" aria-checked={origem === 'importar'} className={origem === 'importar' ? 'on' : ''} onClick={() => setOrigem('importar')}>
+            <b>Importar HTML</b>
+            <small>A página já veio pronta de outra IA ou de um site antigo</small>
+          </button>
+        </div>
+        {origem === 'importar' && (
+          <label className="st-field">
+            <span>Arquivo da página</span>
+            <input
+              className="st-input"
+              type="file"
+              accept=".html,.htm,text/html"
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                if (!f) return setArquivo(null);
+                setArquivo({ nome: f.name, html: await f.text() });
+                if (!nome.trim()) setNome(f.name.replace(/\.html?$/i, '').replace(/[-_]+/g, ' '));
+              }}
+            />
+          </label>
+        )}
+        {origem === 'zero' && descricao && <p className="st-sub" style={{ margin: 0 }}>A conversa inicial já começa com: “{descricao.slice(0, 140)}{descricao.length > 140 ? '…' : ''}”</p>}
         <div className="st-two">
           <label className="st-field">
             <span>Nome do projeto</span>
@@ -339,7 +408,7 @@ function NovoWorkspace({ fechar, criado }: { fechar: () => void; criado: (w: Wor
         <div className="st-actions">
           {erro && <span className="st-erro" style={{ marginRight: 'auto' }}>{erro}</span>}
           <button className="st-btn ghost" onClick={fechar}>Cancelar</button>
-          <button className="st-btn pri" disabled={indo} onClick={criar}>Começar onboarding</button>
+          <button className="st-btn pri" disabled={indo} onClick={criar}>{origem === 'importar' ? 'Importar e abrir' : 'Começar onboarding'}</button>
         </div>
       </div>
     </div>
