@@ -19,8 +19,10 @@ export function sectionsOf(tree: TreeNode | null): TreeNode[] {
   if (!tree) return [];
   const out: TreeNode[] = [];
   for (const c of tree.children) {
-    const temSecoes = c.children.filter((k) => k.kind === 'section').length > 1;
-    if (c.kind !== 'section' && temSecoes) out.push(...c.children);
+    const secoes = c.children.filter((k) => k.kind === 'section').length;
+    // um <main> ou wrapper que só junta seções: mostra as seções de dentro
+    const soJunta = secoes > 1 && (c.kind !== 'section' || secoes === c.children.length);
+    if (soJunta) out.push(...c.children);
     else out.push(c);
   }
   return out;
