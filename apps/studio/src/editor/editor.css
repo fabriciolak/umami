@@ -572,7 +572,7 @@ body.scrubbing, body.scrubbing * { cursor: ew-resize !important; user-select: no
 @media (prefers-color-scheme: dark) { .view-banner { background: #052e2b; color: #a7f3d0; border-color: #065f46; } .view-banner strong { color: #d1fae5; } }
 
 
-/* ══ Editor no formato do Site Editor (deco): trilha · barra · painel da esquerda · prévia ══ */
+/* ══ Classes .ed-* ainda usadas pelas camadas, menus de inserir e Conteúdo (a casca nova está em tokens.css) ══ */
 .ed { height: 100%; display: grid; grid-template-rows: 48px 46px minmax(0, 1fr); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13px; }
 .ed button { cursor: pointer; }
 .ed-top { display: flex; align-items: center; gap: 12px; padding: 0 10px 0 12px; border-bottom: 1px solid var(--line); min-width: 0; }

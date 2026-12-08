@@ -443,6 +443,12 @@ function boot() {
     return `${doctype}\n${clone.outerHTML}\n`;
   };
 
+  const pageMeta = () => ({
+    title: document.title || '',
+    description: document.head.querySelector('meta[name="description"]')?.getAttribute('content') || '',
+    lang: document.documentElement.getAttribute('lang') || '',
+  });
+
   // ── Messages from the editor ──
   function handle(m: ToCanvas) {
     switch (m.type) {
@@ -915,6 +921,31 @@ function boot() {
       case 'SCROLL_TO':
         byId(m.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         break;
+      case 'GET_META':
+        post({ type: 'META', ...pageMeta() });
+        break;
+      case 'SET_META': {
+        if (m.field === 'title') {
+          let t = document.head.querySelector('title');
+          if (!t) {
+            t = document.createElement('title');
+            document.head.prepend(t);
+          }
+          const el = t;
+          domChange(el, () => (el.textContent = m.value));
+        } else if (m.field === 'lang') attrSet(document.documentElement, 'lang', m.value || null);
+        else {
+          let meta = document.head.querySelector<HTMLMetaElement>('meta[name="description"]');
+          if (!meta) {
+            meta = document.createElement('meta');
+            meta.name = 'description';
+            document.head.appendChild(meta);
+          }
+          attrSet(meta, 'content', m.value);
+        }
+        post({ type: 'META', ...pageMeta() });
+        break;
+      }
       case 'GET_FIELDS':
         post({ type: 'FIELDS', sections: contentFields() });
         break;

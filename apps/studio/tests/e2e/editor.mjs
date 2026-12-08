@@ -1,5 +1,5 @@
-// Dirige o editor (formato Site Editor) num Chromium headless e confere o básico:
-// lista de seções, adicionar seção, propriedades, modo Conteúdo editando texto e nenhum erro na página.
+// Dirige o editor num Chromium headless e confere o básico: camadas, inserir seção e elemento,
+// selecionar um texto (Design com tipografia), Dados da página, zoom, visão de cliente e nenhum erro.
 // Uso: node editor.mjs http://127.0.0.1:4174 <id-do-workspace> [pasta-dos-prints]
 import { createRequire } from 'node:module';
 
@@ -23,24 +23,50 @@ const shot = async (n) => OUT && p.screenshot({ path: `${OUT}/${n}.png` });
 await p.goto(`${BASE}/?ws=${WS}&v=editor`);
 await p.locator('.ed-sec').first().waitFor({ timeout: 15000 });
 await p.waitForTimeout(500);
+const frame = p.frameLocator('.pl-frame iframe');
 const antes = await p.locator('.ed-sec').count();
-ok(antes > 0, `lista ${antes} seções`);
-await shot('01-secoes');
+ok(antes > 0, `camadas listam ${antes} seções`);
+await shot('01-camadas');
 
 await p.getByRole('button', { name: 'Adicionar seção' }).click();
 await p.getByRole('menuitem', { name: /Duas colunas/ }).click();
-await p.locator('.ed-props').waitFor();
-ok(true, 'seção nova fica selecionada e abre as propriedades');
-await p.getByRole('button', { name: 'Voltar para as seções' }).click();
+await p.locator('.pl-el').waitFor();
+ok(await p.getByRole('tab', { name: 'Design' }).getAttribute('aria-selected') === 'true', 'seção nova fica selecionada com a aba Design');
 await p.locator('.ed-sec').nth(antes).waitFor({ timeout: 3000 }).catch(() => {});
-ok((await p.locator('.ed-sec').count()) === antes + 1, 'a seção nova entra na lista');
-await shot('02-secao-nova');
+ok((await p.locator('.ed-sec').count()) === antes + 1, 'a seção nova entra nas camadas');
 
-await p.getByRole('button', { name: 'Adicionar elemento' }).click();
-ok(await p.getByRole('dialog', { name: 'Adicionar elemento' }).isVisible(), 'menu de elementos abre');
-await p.keyboard.press('Escape');
+await p.getByRole('button', { name: 'Inserir', exact: true }).click();
+const h2Antes = await frame.locator('h2').count();
+await p.locator('.pl-tile', { hasText: 'Título' }).click();
+await p.waitForTimeout(300);
+ok((await frame.locator('h2').count()) === h2Antes + 1, 'painel Inserir põe um título na página');
+await shot('02-inserir');
 
-await p.getByRole('radio', { name: /Conteúdo/ }).click();
+const h2 = frame.locator('h2').first();
+await h2.scrollIntoViewIfNeeded();
+await h2.click();
+await p.waitForTimeout(300);
+await h2.click();
+await p.waitForTimeout(400);
+ok(/Título/.test(await p.locator('.pl-el-txt').innerText()), 'clicar no título seleciona o texto');
+ok(await p.locator('.ins-section-toggle', { hasText: 'Texto' }).first().isVisible(), 'Design mostra a tipografia do texto');
+await shot('03-texto');
+
+await p.getByRole('tab', { name: 'Dados da página' }).click();
+const titulo = p.getByRole('textbox', { name: 'Título' });
+await titulo.fill('Título trocado pelo teste');
+await titulo.blur();
+await p.waitForTimeout(400);
+const docTitle = await p.locator('.pl-frame iframe').evaluate((f) => f.contentDocument?.title);
+ok(docTitle === 'Título trocado pelo teste', 'Dados da página muda o <title>');
+await shot('04-dados');
+
+await p.getByRole('button', { name: 'Zoom' }).click();
+await p.getByRole('menuitemradio', { name: '50%' }).click();
+ok((await p.getByRole('button', { name: 'Zoom' }).innerText()).includes('50%'), 'zoom em 50%');
+
+await p.getByRole('button', { name: 'Vendo como' }).click();
+await p.getByRole('menuitemradio', { name: /Cliente/ }).click();
 await p.locator('.ed-csec-head').first().click();
 const campo = p.locator('.ed-csec-body input.ed-input, .ed-csec-body textarea.ed-input').first();
 await campo.waitFor();
@@ -48,10 +74,10 @@ const id = (await campo.getAttribute('id'))?.replace(/^f-/, '');
 await campo.fill('Texto trocado pelo teste');
 await campo.blur();
 await p.waitForTimeout(400);
-const noCanvas = await p.frameLocator('iframe').locator(`[data-es-id="${id}"]`).innerText().catch(() => '');
-ok(noCanvas.includes('Texto trocado pelo teste'), 'modo Conteúdo muda o texto na página');
+const noCanvas = await frame.locator(`[data-es-id="${id}"]`).innerText().catch(() => '');
+ok(noCanvas.includes('Texto trocado pelo teste'), 'visão de cliente muda o texto pelo formulário');
 ok(await p.getByText('Não salvo').isVisible(), 'mostra que há mudança não salva');
-await shot('03-conteudo');
+await shot('05-cliente');
 
 ok(erros.length === 0, `sem erro na página${erros.length ? `: ${erros.join(' | ')}` : ''}`);
 await b.close();

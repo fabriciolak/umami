@@ -1,6 +1,6 @@
 # Testes no navegador
 
-`editor.mjs` dirige o editor num Chromium headless (Playwright) e confere a lista de seções, adicionar seção, as propriedades, o modo Conteúdo editando texto e se a página não deu erro. Ele não salva nada.
+`editor.mjs` dirige o editor num Chromium headless (Playwright) e confere as camadas, inserir seção e elemento, a seleção de um texto com a tipografia no Design, Dados da página mudando o `<title>`, o zoom, a visão de cliente editando texto e se a página não deu erro. Ele não salva nada.
 
 ```bash
 cd apps/studio

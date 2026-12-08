@@ -127,6 +127,9 @@ export default function Studio() {
             nome={atual?.nome || 'Workspace'}
             onVoltar={() => { recarregar(); ir({ ws: rota.ws, v: 'site' }); }}
             onWorkspaces={() => { recarregar(); ir({ p: 'workspaces' }); }}
+            onConfig={() => ir({ ws: rota.ws, v: 'config' })}
+            outros={lista.filter((w) => w.id !== rota.ws).map((w) => ({ id: w.id, nome: w.nome }))}
+            onAbrir={(id) => ir({ ws: id, v: 'editor' })}
           />
         ) : 'ws' in rota ? (
           atual ? (
@@ -167,7 +170,9 @@ function Item({ icon, on, onClick, children }: { icon: React.ReactNode; on?: boo
   );
 }
 
-function EditorDoWorkspace({ id, nome, onVoltar, onWorkspaces }: { id: string; nome: string; onVoltar: () => void; onWorkspaces: () => void }) {
+function EditorDoWorkspace({ id, nome, onVoltar, onWorkspaces, onConfig, outros, onAbrir }: {
+  id: string; nome: string; onVoltar: () => void; onWorkspaces: () => void; onConfig: () => void; outros: { id: string; nome: string }[]; onAbrir: (id: string) => void;
+}) {
   const [pronto, setPronto] = useState(false);
   const [erro, setErro] = useState('');
   useEffect(() => {
@@ -177,7 +182,7 @@ function EditorDoWorkspace({ id, nome, onVoltar, onWorkspaces }: { id: string; n
   if (!pronto) return null;
   return (
     <Suspense fallback={null}>
-      <Editor workspace={{ nome, onVoltar, onWorkspaces }} />
+      <Editor workspace={{ nome, onVoltar, onWorkspaces, onConfig, outros, onAbrir }} />
     </Suspense>
   );
 }

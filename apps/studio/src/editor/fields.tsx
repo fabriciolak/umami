@@ -44,7 +44,7 @@ function readOpenSections(): Record<string, boolean> {
 
 /** Collapsible inspector section. Closed unless the user opened it before (remembered). */
 export function Section({ title, children, right }: { title: string; children: ReactNode; defaultOpen?: boolean; right?: ReactNode }) {
-  const [open, setOpenState] = useState(() => readOpenSections()[title] === true);
+  const [open, setOpenState] = useState(() => readOpenSections()[title] !== false);
   const setOpen = (fn: (o: boolean) => boolean) =>
     setOpenState((o) => {
       const next = fn(o);

@@ -201,6 +201,8 @@ export type ToCanvas =
   | { type: 'MOVE_BY'; id: string; by: number }
   | { type: 'GET_FIELDS' }
   | { type: 'SCROLL_TO'; id: string }
+  | { type: 'GET_META' }
+  | { type: 'SET_META'; field: 'title' | 'description' | 'lang'; value: string }
   | { type: 'SET_TEXT'; id: string; text: string }
   | { type: 'TOGGLE_HIDDEN'; id: string }
   | { type: 'COPY_STYLE' }
@@ -261,7 +263,8 @@ export type FromCanvas =
   | { type: 'PACKED'; item: PackedItem | null; reason?: string }
   | { type: 'STATES'; list: string[]; editing: string | null }
   | { type: 'PREVIEW_POKE'; strong: boolean }
-  | { type: 'FIELDS'; sections: FieldSection[] };
+  | { type: 'FIELDS'; sections: FieldSection[] }
+  | { type: 'META'; title: string; description: string; lang: string };
 
 /** Modo Conteúdo: textos, links e imagens de cada seção, editáveis por formulário. */
 export interface Field {

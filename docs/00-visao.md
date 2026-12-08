@@ -82,13 +82,15 @@ O motor que veio do fork trabalha direto no HTML da página: seleção, guias, s
 
 ## Editor
 
-A interface segue o Site Editor do deco e traz só o básico de um construtor como Framer e Webflow, sem galeria de seções prontas, temas, ícones ou efeitos. O editor fica dentro da casca do estúdio: a barra lateral mostra a navegação do workspace (visão geral, editor, identidade, back-end, configurações) e pode ser recolhida só em ícones.
+O editor segue o formato do Plasmic e abre em tela cheia, com só o básico de um construtor como Framer e Webflow (sem galeria de seções prontas, temas, ícones ou efeitos). As cores, tamanhos e medidas da interface vêm do arquivo de tokens aberto do Plasmic (escalas sand e blue, que são as escalas do Radix, MIT) e estão em `apps/studio/src/editor/tokens.css`. O CSS é nosso; o código da plataforma deles é AGPL e não foi copiado.
 
-- **Topo**: trilha (Workspaces › projeto › Editor › elemento), estado de salvo, desfazer, refazer e Salvar.
-- **Barra**: Visual ou Conteúdo, aparelho (computador, tablet, celular), endereço com o seletor de página, abrir numa aba nova e recarregar.
-- **Painel da esquerda**: o nome e o caminho da página, a lista de seções (arrastar para reordenar, ocultar) e "Adicionar seção" com quatro estruturas (com título, duas colunas, três colunas, vazia). O botão de camadas mostra a árvore inteira. O "+" abre os elementos básicos: estrutura (bloco, pilha, linha, grade, card, espaço, divisor), texto (título, parágrafo, link, botão, lista, citação), mídia (imagem, vídeo) e formulário (formulário, campo, texto longo, caixa de marcar, lista de opções).
-- **Propriedades**: ao selecionar algo, o painel troca para as propriedades dele: conteúdo (link, imagem), organizar o que está dentro, espaçamento, tamanho, posição, texto, fundo, borda, cantos, sombra, opacidade e avançado.
-- **Conteúdo**: textos, links e imagens de cada seção em formulário, com a página ao lado como o visitante vê. É a base do modo cliente.
+- **Topo**: logo (volta ao workspace), menu do projeto (visão geral, configurações, todos os workspaces, abrir outro), branch, página, estado de salvo. À direita: desfazer e refazer, "Vendo como" (Agência ou Cliente), zoom (50% a 125% ou ajustar à tela), Ver (mostrar painéis, árvore completa, recarregar), prévia, abrir numa aba nova, comentários, Código (copiar ou baixar o HTML), Compartilhar (link da prévia) e Publicar.
+- **Trilho da esquerda**: o "+" azul abre Inserir (quatro estruturas de seção e os elementos básicos de estrutura, texto, mídia e formulário, com busca). Depois vêm Camadas (seções da página, arrastar para reordenar, ocultar, ou a árvore inteira), Páginas, Tokens (as variáveis de cor e fonte do `:root` da página, com troca de cor ao vivo) e Conteúdo. Embaixo, configurações do workspace e voltar. O painel aberto tem 250px.
+- **Palco**: a página num quadro de 1280px (computador), 820px (tablet) ou 390px (celular), escolhido no menu em cima do quadro, com zoom.
+- **Painel da direita**: abas Configurações, Design e Dados da página. Com um elemento selecionado, Design mostra tamanho, organizar o que está dentro, espaçamento, posição, texto, fundo, borda, cantos, sombra e opacidade; num texto, a tipografia vem primeiro. Configurações tem link, imagem e atributos. Dados da página tem título, descrição (com prévia no buscador) e idioma, gravados no próprio HTML.
+- **Vendo como Cliente**: a página fica só para ver e a esquerda mostra Conteúdo (textos, links e imagens de cada seção em formulário) e Páginas. É a base do modo cliente.
+
+Ainda não existem: branches, comentários e publicação em domínio próprio. Os menus dizem isso. Publicar hoje salva a página no workspace, que é o que o site serve.
 
 ## Decisão: HTML como fonte
 
