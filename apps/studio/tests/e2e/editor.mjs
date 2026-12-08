@@ -1,5 +1,6 @@
 // Dirige o editor num Chromium headless e confere o básico: camadas, inserir seção e elemento,
-// selecionar um texto (Design com tipografia), Dados da página, zoom, visão de cliente e nenhum erro.
+// selecionar um texto (Design com tipografia), Dados da página, zoom, chat da IA (motor Terminal,
+// respondido pelo próprio teste, sem gastar token), visão de cliente e nenhum erro.
 // Uso: node editor.mjs http://127.0.0.1:4174 <id-do-workspace> [pasta-dos-prints]
 import { createRequire } from 'node:module';
 
@@ -61,6 +62,23 @@ const docTitle = await p.locator('.pl-frame iframe').evaluate((f) => f.contentDo
 ok(docTitle === 'Título trocado pelo teste', 'Dados da página muda o <title>');
 await shot('04-dados');
 
+// chat da IA: pedido para o título selecionado, respondido aqui como se fosse o terminal, e descartado
+await p.getByRole('tab', { name: 'IA' }).click();
+const motorAntes = await p.getByLabel('Motor da IA').inputValue();
+await p.getByLabel('Motor da IA').selectOption('terminal');
+const pedido = p.waitForResponse((r) => r.url().endsWith('/api/agent/request'));
+await p.getByLabel('Pedido para a IA').fill('Teste: só responda');
+await p.keyboard.press('Enter');
+const { id: job } = await (await pedido).json();
+await p.request.post(`${BASE}/api/agent/reply`, { data: { id: job, html: '<h2>Título do teste</h2>' } });
+await p.locator('.pl-msg.ia', { hasText: 'Pronto' }).waitFor({ timeout: 5000 }).catch(() => {});
+ok(await p.locator('.pl-msg.ia', { hasText: 'Pronto' }).isVisible(), 'chat da IA envia o pedido do elemento e mostra a resposta');
+ok(await p.locator('.ai-review').isVisible(), 'a resposta abre a revisão para aceitar ou descartar');
+await p.locator('.ai-review button', { hasText: 'Descartar' }).click();
+await shot('05-chat');
+await p.getByRole('button', { name: 'Limpar' }).click();
+if (motorAntes !== 'terminal') await p.request.post(`${BASE}/api/agent/config`, { data: { engine: motorAntes } });
+
 await p.getByRole('button', { name: 'Zoom' }).click();
 await p.getByRole('menuitemradio', { name: '50%' }).click();
 ok((await p.getByRole('button', { name: 'Zoom' }).innerText()).includes('50%'), 'zoom em 50%');
@@ -77,7 +95,7 @@ await p.waitForTimeout(400);
 const noCanvas = await frame.locator(`[data-es-id="${id}"]`).innerText().catch(() => '');
 ok(noCanvas.includes('Texto trocado pelo teste'), 'visão de cliente muda o texto pelo formulário');
 ok(await p.getByText('Não salvo').isVisible(), 'mostra que há mudança não salva');
-await shot('05-cliente');
+await shot('06-cliente');
 
 ok(erros.length === 0, `sem erro na página${erros.length ? `: ${erros.join(' | ')}` : ''}`);
 await b.close();

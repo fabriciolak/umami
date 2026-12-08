@@ -15,6 +15,7 @@ import { RightPanel, type Aba, type PageMeta } from './Props';
 import { Sections } from './Sections';
 import { Content } from './Content';
 import { InsertPanel, PagesPanel, TokensPanel } from './LeftPanels';
+import { AiChat, useChat } from './AiChat';
 import { diag, getWorkspace, post, saveFile, type WorkspaceInfo } from './server';
 import './tokens.css';
 
@@ -170,9 +171,15 @@ export default function Editor({ workspace }: EditorProps = {}) {
     iframeRef.current?.contentWindow?.postMessage({ source: EDITOR_SOURCE, msg }, '*');
   }, []);
 
-  const ai = useAi(send, file, toast);
+  const chat = useChat(file);
+  const ai = useAi(send, file, toast, chat.onEvento);
+  /** pedido do chat esperando o canvas devolver o elemento (SWAP_REQUEST) */
+  const chatPend = useRef<{ texto: string; msg: string } | null>(null);
+  const salvoResolve = useRef<(() => void) | null>(null);
   const aiRef = useRef(ai);
   aiRef.current = ai;
+  const chatRef = useRef(chat);
+  chatRef.current = chat;
 
   // ── Páginas do workspace ──
   const loadWs = useCallback(async () => {
@@ -280,6 +287,8 @@ export default function Editor({ workspace }: EditorProps = {}) {
       try {
         await saveFile(file, html);
         setDiskChanged(false);
+        salvoResolve.current?.();
+        salvoResolve.current = null;
         toast(requestId === 'publish' ? 'Publicado: o site já mostra esta versão' : 'Salvo');
       } catch (err) {
         toast(`Erro ao salvar: ${(err as Error).message}`);
@@ -313,7 +322,7 @@ export default function Editor({ workspace }: EditorProps = {}) {
         case 'SELECTED':
           setInfo(m.info);
           if (m.info) setAba((a) => (a === 'pagina' ? 'design' : a));
-          else setAba('pagina');
+          else setAba((a) => (a === 'ia' ? 'ia' : 'pagina'));
           break;
         case 'TREE':
           setTree(m.tree);
@@ -341,9 +350,19 @@ export default function Editor({ workspace }: EditorProps = {}) {
         case 'KEY':
           if (m.key === 's') saveRef.current();
           break;
-        case 'SWAP_REQUEST':
-          aiRef.current.setDraft(m.payload);
+        case 'SWAP_REQUEST': {
+          const pend = chatPend.current;
+          chatPend.current = null;
+          if (!pend) {
+            aiRef.current.setDraft(m.payload);
+            break;
+          }
+          aiRef.current
+            .pedir({ kind: 'swap', instruction: pend.texto, variants: 2, ...m.payload })
+            .then((r) => chatRef.current.patch(pend.msg, { job: r.id }))
+            .catch((err) => chatRef.current.patch(pend.msg, { estado: 'erro', texto: `Não deu para enviar: ${(err as Error).message}` }));
           break;
+        }
         case 'AI_SWAP_RESULT':
           aiRef.current.onApplyResult(m.id, m.ok, m.reason);
           break;
@@ -426,6 +445,33 @@ export default function Editor({ workspace }: EditorProps = {}) {
     // abre já (o Safari bloqueia pop-up aberto depois de um await)
     visitWin.current = window.open('about:blank', '_blank');
     send({ type: 'EXPORT', requestId: 'visit' });
+  };
+
+  // ── Chat da IA ──
+  const salvarEEsperar = () =>
+    new Promise<void>((resolve) => {
+      salvoResolve.current = resolve;
+      send({ type: 'EXPORT', requestId: 'save' });
+      setTimeout(resolve, 4000);
+    });
+  const enviarChat = async (texto: string) => {
+    const el = info && info.kind !== 'body' && !info.multi ? info : null;
+    const alvo = el ? el.label.split(' · ')[0] : 'Página inteira';
+    chat.add({ de: 'voce', texto, alvo });
+    const msg = chat.add({ de: 'ia', texto: el ? `Trabalhando em ${alvo}…` : 'Trabalhando na página…', estado: 'esperando', nome: alvo });
+    if (el) {
+      // o canvas devolve o elemento com o contexto mínimo (SWAP_REQUEST) e o pedido segue de lá
+      chatPend.current = { texto, msg };
+      send({ type: 'REQUEST_SWAP' });
+      return;
+    }
+    try {
+      if (hist.dirty) await salvarEEsperar();
+      const r = await ai.pedir({ kind: 'brief', taskType: 'adjust', customPrompt: texto });
+      chat.patch(msg, { job: r.id });
+    } catch (err) {
+      chat.patch(msg, { estado: 'erro', texto: `Não deu para enviar: ${(err as Error).message}` });
+    }
   };
 
   // ── Zoom e aparelho ──
@@ -731,6 +777,7 @@ export default function Editor({ workspace }: EditorProps = {}) {
             caminho={caminho}
             arquivo={file}
             setMeta={(field, value) => send({ type: 'SET_META', field, value })}
+            chat={<AiChat chat={chat} info={info} status={ai.status} onConfig={ai.config} onEnviar={enviarChat} onLimparSel={() => send({ type: 'SELECT', id: null })} />}
             {...(info
               ? {
                   info,

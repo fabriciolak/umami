@@ -11,7 +11,7 @@ import { ChildrenPanel, PositionPanel, SizePanel, SpacingPanel } from './inspect
 import { BackgroundPanel, BorderPanel, CornersPanel, EffectsPanel, ShadowPanel, TypographyPanel } from './inspector/StylePanels';
 
 export type PropAction = 'duplicate' | 'delete' | 'up' | 'down' | 'hide' | 'ai';
-export type Aba = 'config' | 'design' | 'pagina';
+export type Aba = 'config' | 'design' | 'pagina' | 'ia';
 export interface PageMeta { title: string; description: string; lang: string }
 
 export const ICONE: Record<ElementKind, typeof Box> = {
@@ -186,10 +186,11 @@ export function RightPanel(props: Partial<ElProps> & {
   caminho: string;
   arquivo: string;
   setMeta: (f: keyof PageMeta, v: string) => void;
+  chat: React.ReactNode;
 }) {
   const { aba, setAba, info } = props;
   const el = info ? (props as ElProps) : null;
-  const abas: [Aba, string][] = [['config', 'Configurações'], ['design', 'Design'], ['pagina', 'Dados da página']];
+  const abas: [Aba, string][] = [['config', 'Configurações'], ['design', 'Design'], ['pagina', 'Dados da página'], ['ia', 'IA']];
   return (
     <aside className="pl-right" aria-label="Propriedades">
       <div className="pl-tabs" role="tablist">
@@ -197,7 +198,9 @@ export function RightPanel(props: Partial<ElProps> & {
           <button key={id} role="tab" aria-selected={aba === id} onClick={() => setAba(id)}>{nome}</button>
         ))}
       </div>
-      {aba === 'pagina' ? (
+      {aba === 'ia' ? (
+        props.chat
+      ) : aba === 'pagina' ? (
         <ScrollArea className="pl-pscroll">
           <DadosDaPagina meta={props.meta} pagina={props.pagina} caminho={props.caminho} arquivo={props.arquivo} setMeta={props.setMeta} />
         </ScrollArea>

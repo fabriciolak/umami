@@ -113,6 +113,12 @@ function run(bin, args, { input, cwd, timeoutMs, withStderr = false }) {
  * @returns {Promise<{text:string, usage:{inputTokens:number, outputTokens:number, costUsd:number|null}}>}
  */
 export async function runWorker({ engine, quality = 'good', system, prompt, editDir, readDir, timeoutMs = 240000 }) {
+  if (engine === 'api') {
+    // API da Anthropic: responde em texto, sem mexer em arquivo
+    if (editDir) throw new Error('Mudar a página inteira precisa do Claude ou do Codex instalado. Com a API, selecione um elemento e peça para ele.');
+    const { runAI } = await import('./ai.mjs');
+    return runAI({ engine: 'api', quality, system: { fixo: system }, prompt, maxTokens: 12000 });
+  }
   const model = QUALITY_MODELS[engine]?.[quality] || '';
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'estudio-job-'));
   try {

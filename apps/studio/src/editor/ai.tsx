@@ -43,7 +43,12 @@ function formatUsage(u: AiUsage) {
 const ack = (id: string) => post('/api/agent/ack', { id }).catch(() => {});
 
 /** Owns AI status, replies and review. */
-export function useAi(send: (m: ToCanvas) => void, activeFile: string, toast: (m: string) => void) {
+/** O que o chat recebe de volta: resposta pronta ou erro de um pedido que ele fez. */
+export type AiEvento = { id: string; reply?: AiReply; erro?: string };
+
+export function useAi(send: (m: ToCanvas) => void, activeFile: string, toast: (m: string) => void, onEvento?: (e: AiEvento) => void) {
+  const onEventoRef = useRef(onEvento);
+  onEventoRef.current = onEvento;
   const [status, setStatus] = useState<AiStatus>({ listening: false, engine: 'terminal', quality: 'good', engines: ['terminal'], running: 0 });
   const [draft, setDraft] = useState<SwapRequestPayload | null>(null);
   const [review, setReview] = useState<(AiReply & { idx: number }) | null>(null);
@@ -57,6 +62,7 @@ export function useAi(send: (m: ToCanvas) => void, activeFile: string, toast: (m
   };
 
   const onReply = (r: AiReply) => {
+    onEventoRef.current?.({ id: r.id, reply: r });
     if (r.file && activeFile && r.file !== activeFile) return toast(`A IA respondeu para ${r.file}. Abra esse arquivo para ver.`);
     if (r.kind === 'brief') {
       ack(r.id);
@@ -86,7 +92,10 @@ export function useAi(send: (m: ToCanvas) => void, activeFile: string, toast: (m
     es.addEventListener('agent-job', (e) => {
       try {
         const j = JSON.parse((e as MessageEvent).data);
-        if (j.status === 'error') toast(`A IA falhou: ${j.error}`);
+        if (j.status === 'error') {
+          toast(`A IA falhou: ${j.error}`);
+          onEventoRef.current?.({ id: j.id, erro: String(j.error || 'erro') });
+        }
       } catch {}
     });
     es.addEventListener('agent-reply', (e) => {
@@ -128,7 +137,11 @@ export function useAi(send: (m: ToCanvas) => void, activeFile: string, toast: (m
     setStatus(s);
   };
 
-  return { status, draft, setDraft, review, finish, pick, onApplyResult, config };
+  /** Pedido direto, sem o modal: troca de um elemento (com o payload do canvas) ou ajuste na página. */
+  const pedir = (body: Record<string, unknown>) =>
+    post<{ ok: boolean; id: string; elemTokens: number; engine: string; listening: boolean }>('/api/agent/request', { file: activeFile, includeTheme: true, ...body });
+
+  return { status, draft, setDraft, review, finish, pick, onApplyResult, config, pedir };
 }
 
 export function AiModal({
