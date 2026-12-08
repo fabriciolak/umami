@@ -13,6 +13,7 @@ Este diretório organiza a ideia em documentos que dá para discutir, cortar e t
 | [06-eventos-automacao.md](06-eventos-automacao.md) | O extra: eventos, ações, segmentos e A/B |
 | [07-arquitetura.md](07-arquitetura.md) | Stack, pacotes, serviços e como tudo se conecta |
 | [08-roadmap.md](08-roadmap.md) | Fases, ordem de construção, riscos e decisões em aberto |
+| [09-infraestrutura.md](09-infraestrutura.md) | Cloudflare por cliente, onde guardar cada coisa, exportação e contrato |
 
 ## A ideia em uma frase
 
