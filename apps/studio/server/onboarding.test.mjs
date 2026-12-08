@@ -43,3 +43,31 @@ describe('extractJson', () => {
     expect(extractJson('Aqui vai:\n```json\n{"a": {"b": 1}}\n```\nfim')).toEqual({ a: { b: 1 } });
   });
 });
+
+describe('back-end da plataforma por recursos', () => {
+  it('gera rotas e tabelas dos recursos escolhidos e ignora os desconhecidos', async () => {
+    const fs = await import('node:fs');
+    const os = await import('node:os');
+    const { createWorkspaces } = await import('./workspaces.mjs');
+    const w = createWorkspaces(fs.mkdtempSync(path.join(os.tmpdir(), 'ws-')));
+    const ws = w.create({ nome: 'Clínica', tipo: 'plataforma', cliente: '' });
+    w.update(ws.id, { onboarding: { recursos: ['agendamento', 'nada'] } });
+    const files = Object.fromEntries(w.backendFiles(ws.id).map((f) => [f.path, f.content]));
+    expect(files['api/index.js']).toContain('/api/agendamentos');
+    expect(files['api/index.js']).not.toContain('/api/contato');
+    expect(files['db/schema.sql']).toContain('CREATE TABLE IF NOT EXISTS agendamentos');
+    expect(w.get(ws.id).onboarding.recursos).toEqual(['agendamento']);
+  });
+  it('não mexe no back-end depois que o onboarding terminou', async () => {
+    const fs = await import('node:fs');
+    const os = await import('node:os');
+    const { createWorkspaces } = await import('./workspaces.mjs');
+    const w = createWorkspaces(fs.mkdtempSync(path.join(os.tmpdir(), 'ws-')));
+    const ws = w.create({ nome: 'Loja', tipo: 'plataforma', cliente: '' });
+    w.update(ws.id, { status: 'pronto' });
+    w.update(ws.id, { onboarding: { recursos: ['catalogo'] } });
+    const api = w.backendFiles(ws.id).find((f) => f.path === 'api/index.js').content;
+    expect(api).toContain('/api/contato');
+    expect(api).not.toContain('/api/itens');
+  });
+});

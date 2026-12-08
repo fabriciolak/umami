@@ -90,7 +90,7 @@ const PAPEIS: [keyof Direcao['cores'], string][] = [
   ['sobreDestaque', 'Sobre o destaque'],
   ['linha', 'Linha'],
 ];
-const ESTRATEGIA = { contida: 'Contida: neutros e um destaque raro', comprometida: 'Comprometida: uma cor forte em boa parte', paleta: 'Paleta: cores com papéis', banhada: 'Banhada: a cor é o fundo' };
+const ESTRATEGIA = { contida: 'Contida: neutros e um destaque raro', comprometida: 'Comprometida: uma cor forte em boa parte', paleta: 'Paleta: cores com papéis', banhada: 'Cor no fundo: o fundo é a cor' };
 
 /** Quadro da identidade: substitui o documento de direção em slides por uma página só, viva. */
 export function QuadroIdentidade({ d, rascunho, onSecoes }: { d: Direcao; rascunho?: boolean; onSecoes?: (s: Secao[]) => void }) {
@@ -173,12 +173,13 @@ export function QuadroIdentidade({ d, rascunho, onSecoes }: { d: Direcao; rascun
                 {onSecoes ? (
                   <>
                     <select
+                      aria-label={`Tipo da seção ${i + 1}`}
                       value={s.tipo}
                       onChange={(e) => onSecoes(d.secoes.map((x, k) => (k === i ? { ...x, tipo: e.target.value as TipoSecao } : x)))}
                     >
                       {TIPOS_SECAO.map((t) => <option key={t} value={t}>{SECAO_LABEL[t]}</option>)}
                     </select>
-                    <input value={s.titulo} onChange={(e) => onSecoes(d.secoes.map((x, k) => (k === i ? { ...x, titulo: e.target.value } : x)))} />
+                    <input aria-label={`Título da seção ${i + 1}`} value={s.titulo} onChange={(e) => onSecoes(d.secoes.map((x, k) => (k === i ? { ...x, titulo: e.target.value } : x)))} />
                   </>
                 ) : (
                   <>
@@ -191,9 +192,9 @@ export function QuadroIdentidade({ d, rascunho, onSecoes }: { d: Direcao; rascun
               </div>
               {onSecoes && (
                 <span className="q-acoes">
-                  <button title="Subir" onClick={() => mover(i, -1)}><ArrowUp size={13} /></button>
-                  <button title="Descer" onClick={() => mover(i, 1)}><ArrowDown size={13} /></button>
-                  <button title="Tirar" onClick={() => onSecoes(d.secoes.filter((_, k) => k !== i))}><Trash2 size={13} /></button>
+                  <button title="Subir" aria-label="Subir" onClick={() => mover(i, -1)}><ArrowUp size={13} /></button>
+                  <button title="Descer" aria-label="Descer" onClick={() => mover(i, 1)}><ArrowDown size={13} /></button>
+                  <button title="Tirar" aria-label="Tirar" onClick={() => onSecoes(d.secoes.filter((_, k) => k !== i))}><Trash2 size={13} /></button>
                 </span>
               )}
             </li>

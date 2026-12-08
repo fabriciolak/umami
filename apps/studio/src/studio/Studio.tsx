@@ -295,6 +295,11 @@ function NovoWorkspace({ fechar, criado }: { fechar: () => void; criado: (w: Wor
   const [cliente, setCliente] = useState('');
   const [erro, setErro] = useState('');
   const [indo, setIndo] = useState(false);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && fechar();
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [fechar]);
   const criar = async () => {
     if (!nome.trim()) return setErro('Dê um nome ao projeto.');
     setIndo(true);
@@ -307,14 +312,14 @@ function NovoWorkspace({ fechar, criado }: { fechar: () => void; criado: (w: Wor
   };
   return (
     <div className="st-modal-bg" onMouseDown={(e) => e.target === e.currentTarget && fechar()}>
-      <div className="st-modal" role="dialog" aria-label="Novo workspace">
+      <div className="st-modal" role="dialog" aria-modal="true" aria-label="Novo workspace">
         <div className="st-actions" style={{ justifyContent: 'space-between' }}>
           <h2>Novo workspace</h2>
           <button className="st-btn ghost sm" onClick={fechar} aria-label="Fechar"><X size={15} /></button>
         </div>
         <div className="st-tipos">
           {TIPOS.map((t) => (
-            <button key={t.id} className={`st-tipo ${tipo === t.id ? 'on' : ''}`} onClick={() => setTipo(t.id)}>
+            <button key={t.id} className={`st-tipo ${tipo === t.id ? 'on' : ''}`} aria-pressed={tipo === t.id} onClick={() => setTipo(t.id)}>
               <b>{t.id === 'site' ? <Globe size={16} /> : <Blocks size={16} />} {t.nome}</b>
               <small>{t.dica}</small>
               <ul>{t.itens.map((i) => <li key={i}>{i}</li>)}</ul>

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { availableEngines, defaultEngine, extractHtml, extractJson, runAI } from './ai.mjs';
 import { loadSkills, skillsFor, skillsText } from './skills.mjs';
-import { TIPOS } from './workspaces.mjs';
+import { RECURSOS_BACK, recursosValidos, TIPOS } from './workspaces.mjs';
 
 export const TIPOS_SECAO = [
   'cabecalho', 'abertura', 'apresentacao', 'sobre', 'recursos', 'vitrine', 'como-funciona', 'numeros', 'trabalhos',
@@ -159,6 +159,7 @@ export function createOnboarding({ workspaces, skillsDir, readBody, sendJson, se
       s.efeito && `Movimento: ${s.efeito}`,
       s.tipo === 'abertura' && 'Esta seção tem o único h1 da página.',
       ws.onboarding?.briefing?.contato && `Contato real: ${str(ws.onboarding.briefing.contato, 200)}`,
+      ws.tipo === 'plataforma' && `API disponível (use fetch com JSON quando a seção tiver formulário ou lista): ${recursosValidos(ws.onboarding?.recursos).flatMap((r) => RECURSOS_BACK[r].rotas).join('; ')}`,
       '',
       `Responda SOMENTE com o HTML, começando por <${tag} class="s-${s.id}" id="${s.id}"> e com um <style> logo no início, todos os seletores dentro de .s-${s.id}.`,
     ]
@@ -178,6 +179,13 @@ export function createOnboarding({ workspaces, skillsDir, readBody, sendJson, se
     const html = extractHtml(r.text);
     if (!/<(section|header|footer)\b/i.test(html)) throw new Error('A IA não devolveu a seção.');
     workspaces.logUso(ws.id, { etapa: `seção ${s.id}`, engine: ia.engine, ...r.usage });
+    // guarda a seção paga: se a página recarregar no meio da construção, ela não é pedida de novo
+    const chave = str(body.chave, 40);
+    if (chave) {
+      const atual = workspaces.get(ws.id)?.onboarding?.secoesIa;
+      const html0 = atual?.chave === chave ? atual.html || {} : {};
+      workspaces.update(ws.id, { onboarding: { secoesIa: { chave, html: { ...html0, [s.id]: html } } } });
+    }
     return { html, usage: r.usage };
   }
 

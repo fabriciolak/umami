@@ -15,8 +15,10 @@ export interface Workspace {
     briefing: Briefing;
     orientacao: Orientacao;
     referencias: { file: string; nota: string }[];
+    recursos?: string[];
     direcao: Direcao | null;
     aprovadoEm: string | null;
+    secoesIa?: { chave: string; html: Record<string, string> };
   };
   config: { dominio: string };
   uso: Uso[];
@@ -43,7 +45,7 @@ export const api = {
   delRef: (id: string, file: string) => send<{ referencias: Workspace['onboarding']['referencias'] }>('DELETE', `/api/ws/${id}/referencias/${encodeURIComponent(file)}`),
   identidade: (id: string, body: { briefing: Briefing; orientacao: Orientacao; rascunho: Direcao; ajuste?: string; atual?: Direcao }) =>
     send<{ direcao: Direcao; usage: Uso }>('POST', `/api/ws/${id}/ia/identidade`, body),
-  secao: (id: string, direcao: Direcao, indice: number) => send<{ html: string; usage: Uso }>('POST', `/api/ws/${id}/ia/secao`, { direcao, indice }),
+  secao: (id: string, direcao: Direcao, indice: number, chave: string) => send<{ html: string; usage: Uso }>('POST', `/api/ws/${id}/ia/secao`, { direcao, indice, chave }),
   publicar: (id: string, html: string) => send<Workspace>('POST', `/api/ws/${id}/publicar-rascunho`, { html }),
   ia: () => fetch('/api/ia').then((r) => json<IaConfig>(r)),
   setIa: (b: Partial<IaConfig>) => send<IaConfig>('POST', '/api/ia', b),
@@ -85,3 +87,19 @@ export function somaUso(uso: Uso[], desde?: Date) {
 }
 
 export const fmtTokens = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} mi` : n >= 1000 ? `${(n / 1000).toFixed(1)} mil` : String(n));
+
+/** O que a plataforma precisa fazer. Cada item vira rotas no Worker e tabelas no D1 (ver server/workspaces.mjs). */
+export const RECURSOS = [
+  { id: 'contato', nome: 'Formulário de contato', dica: 'mensagens guardadas no banco' },
+  { id: 'agendamento', nome: 'Agendamento', dica: 'horários livres e reservas' },
+  { id: 'novidades', nome: 'Lista de novidades', dica: 'e-mails para avisos' },
+  { id: 'catalogo', nome: 'Catálogo', dica: 'produtos ou serviços vindos do banco' },
+] as const;
+
+/** Chave curta da direção: muda quando a identidade aprovada muda. */
+export function chaveDe(v: unknown) {
+  const t = JSON.stringify(v);
+  let h = 2166136261;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
+}

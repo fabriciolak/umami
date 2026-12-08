@@ -99,14 +99,14 @@ O site é guardado como HTML. Qualquer página gerada por IA abre direto no edit
 Cada projeto é um workspace com pasta própria (`apps/studio/workspaces/<id>`). Ao criar, escolhe-se o tipo:
 
 - **site**: só o front (`index.html`);
-- **plataforma**: front e back. Além do `index.html`, recebe `api/index.js` (Worker da Cloudflare), `db/schema.sql` (D1), `wrangler.toml` e `BACKEND.md`.
+- **plataforma**: front e back. Além do `index.html`, recebe `api/index.js` (Worker da Cloudflare), `db/schema.sql` (D1), `wrangler.toml` e `BACKEND.md`. Na conversa inicial a pessoa marca o que a plataforma precisa fazer (contato, agendamento, lista de novidades, catálogo), e as rotas e tabelas saem conforme essa escolha.
 
 O onboarding tem quatro passos e foi desenhado para gastar pouco token:
 
 1. **Conversa**: duas ou três frases sobre o projeto, ação principal, contato e referências opcionais (imagens reduzidas no navegador para 1024 px). Uma prévia do site muda enquanto a pessoa digita, montada localmente, sem IA.
 2. **Orientação**: clima, cor, letra, fundo, cantos, ritmo e movimento em chips. O clima sugere o resto. A prévia muda na hora.
-3. **Identidade**: uma única chamada de IA devolve a identidade visual e a estrutura do site em JSON. Enquanto ela roda, o quadro mostra o rascunho local. A pessoa aprova ("segue a ideia"), ajusta com IA (chamada curta) ou ajusta na hora sem IA (outra cor, outra fonte, fundo, cantos, mexer nas seções).
-4. **Construção**: o esqueleto sai da biblioteca de seções na hora. Depois a IA escreve uma seção por chamada; a primeira roda sozinha para gravar o cache das skills e da direção, e as outras rodam três por vez lendo esse cache. Se uma falhar, fica a seção da biblioteca.
+3. **Identidade**: uma única chamada de IA devolve a identidade visual e a estrutura do site em JSON. Enquanto ela roda, o quadro mostra o rascunho local, com um trecho de site aplicado ao lado. A conferência tem quatro itens (conceito, cores e forma, letra, estrutura); a criação só começa com todos marcados, e o botão mostra a estimativa de tokens. Dá para ajustar com IA (chamada curta) ou na hora, sem IA, com desfazer.
+4. **Construção**: o esqueleto sai da biblioteca de seções na hora. Depois a IA escreve uma seção por chamada; a primeira roda sozinha para gravar o cache das skills e da direção, e as outras rodam três por vez lendo esse cache. Se uma falhar, fica a seção da biblioteca. Cada seção paga fica gravada no workspace; se a página recarregar, a construção retoma sem pedir de novo.
 
 Motores: Claude ou Codex no terminal (assinatura), API da Anthropic (por token, com cache) ou "sem IA", que monta tudo com a biblioteca e não gasta nada. O uso de cada chamada fica registrado no workspace.
 

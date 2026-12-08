@@ -1,6 +1,6 @@
 // Identidade visual: tipos, rascunho local (zero token), CSS do tema e montagem da página.
 import { PALETTES } from '../shared/themes';
-import { BLOCKS, blockHtml, type BlockCat, type BlockLook } from '../shared/blocks';
+import { BLOCKS, blockHtml, type BlockCat, type BlockDef, type BlockLook } from '../shared/blocks';
 
 export const TIPOS_SECAO = [
   'cabecalho', 'abertura', 'apresentacao', 'sobre', 'recursos', 'vitrine', 'como-funciona', 'numeros', 'trabalhos',
@@ -56,7 +56,7 @@ export const ORIENTACOES: { key: keyof Orientacao; titulo: string; opcoes: Opcao
     { id: 'contida', label: 'Contida', dica: 'neutros e um destaque' },
     { id: 'comprometida', label: 'Comprometida', dica: 'uma cor forte' },
     { id: 'paleta', label: 'Paleta', dica: 'três cores com papéis' },
-    { id: 'banhada', label: 'Banhada', dica: 'a cor é o fundo' },
+    { id: 'banhada', label: 'Cor no fundo', dica: 'o fundo é a cor' },
   ] },
   { key: 'tipografia', titulo: 'Letra', opcoes: [
     { id: 'classica', label: 'Clássica', dica: 'serifa com personalidade' },
@@ -248,7 +248,7 @@ export function rascunho(ws: { id: string; nome: string }, b: Briefing, o: Orien
   const tipos = estruturaPara(b);
   const primeiraFrase = curta((b.descricao || '').split(/[.!?\n,;:]/)[0], 60);
   return {
-    conceito: palavras.length ? `Um site ${palavras.length > 1 ? `${palavras.slice(0, -1).join(', ')} e ${palavras[palavras.length - 1]}` : palavras[0]}.` : CONCEITO_CLIMA[o.clima || ''] || 'Claro no que oferece, fácil de agir.',
+    conceito: palavras.length ? `${(palavras.length > 1 ? `${palavras.slice(0, -1).join(', ')} e ${palavras[palavras.length - 1]}` : palavras[0]).replace(/^./, (c) => c.toUpperCase())}.` : CONCEITO_CLIMA[o.clima || ''] || 'Claro no que oferece, fácil de agir.',
     tensao: '',
     palavras,
     assinatura: '',
@@ -318,10 +318,27 @@ export function lookDe(d: Direcao): BlockLook {
   };
 }
 
+const TEXTO_EXEMPLO = /caracteres( cada| por linha)|^\s*Uma (frase|legenda) (de|sobre|em)/i;
+const SENTINELA = 'Zqzqzk';
+const marcaPropria = new Map<string, boolean>();
+/** O bloco mostra a marca fora da barra de menu que some com esb-nonav? Então ele tem cabeçalho próprio. */
+function temMarcaPropria(def: BlockDef): boolean {
+  if (marcaPropria.has(def.id)) return marcaPropria.get(def.id)!;
+  const look: BlockLook = { bg: '#fff', ink: '#000', accent: '#00f', accentInk: '#fff', display: 'serif', body: 'sans-serif', radius: '0', btnRadius: '0' };
+  const doc = new DOMParser().parseFromString(`<body>${blockHtml(def, look, { brand: SENTINELA, cta: 'x', year: '2026', hasNav: true })}</body>`, 'text/html');
+  doc.querySelectorAll('.esb-top, style').forEach((n) => n.remove());
+  const tem = (doc.body.textContent || '').replace(/[-\s]/g, '').includes(SENTINELA);
+  marcaPropria.set(def.id, tem);
+  return tem;
+}
+
 /** Seção feita com a biblioteca pronta, vestida com a identidade. Serve de rascunho e de plano B sem IA. */
 export function secaoLocal(d: Direcao, s: Secao, seed: string): string {
   const cat = BLOCK_CAT[s.tipo] || 'intro';
-  const opcoes = BLOCKS.filter((b) => b.cat === cat);
+  const daCat = BLOCKS.filter((b) => b.cat === cat);
+  // com cabeçalho na página, fora os blocos que trazem marca ou menu próprios (senão o menu aparece duas vezes)
+  const semMenu = s.tipo === 'cabecalho' || s.tipo === 'rodape' ? daCat : daCat.filter((b) => !temMarcaPropria(b));
+  const opcoes = semMenu.length ? semMenu : daCat;
   if (!opcoes.length) return `<section id="${s.id}" data-secao="${s.id}"><h2>${esc(s.titulo)}</h2></section>`;
   const def = opcoes[hash(seed + s.id) % opcoes.length];
   const temCabecalho = d.secoes.some((x) => x.tipo === 'cabecalho');
@@ -345,6 +362,15 @@ export function secaoLocal(d: Direcao, s: Secao, seed: string): string {
     h.replaceWith(h2);
   });
   root.querySelectorAll('a.esb-btn').forEach((a) => a.setAttribute('href', d.acao.destino));
+  // texto de exemplo da biblioteca ("Uma frase de apoio de até 40 caracteres...") sai: vira a mensagem da seção ou some
+  let usada = false;
+  root.querySelectorAll('p, span, small').forEach((el) => {
+    if (el.children.length || !TEXTO_EXEMPLO.test(el.textContent || '')) return;
+    if (s.mensagem && !usada) {
+      el.textContent = s.mensagem;
+      usada = true;
+    } else el.remove();
+  });
   return root.outerHTML;
 }
 

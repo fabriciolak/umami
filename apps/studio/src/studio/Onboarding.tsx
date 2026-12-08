@@ -2,8 +2,8 @@
 // O que dá para fazer sem IA acontece na hora no navegador. A IA entra em dois pontos:
 // uma chamada para a identidade (com a estrutura junto) e uma por seção na construção, com cache.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, ImagePlus, RefreshCw, Shuffle, Sparkles, Type, X, Contrast, Square, CircleSlash } from 'lucide-react';
-import { api, fmtTokens, reduzirImagem, somaUso, type IaConfig, type Uso, type Workspace } from './api';
+import { ArrowLeft, Check, ChevronDown, ImagePlus, RefreshCw, Shuffle, Sparkles, Type, Undo2, X, Contrast, Square, CircleSlash } from 'lucide-react';
+import { api, chaveDe, fmtTokens, RECURSOS, reduzirImagem, somaUso, type IaConfig, type Uso, type Workspace } from './api';
 import {
   CLIMA_PADRAO, coresPara, fundoEscuro, montarPagina, ORIENTACOES, outraCor, outraFonte, rascunho, SECAO_LABEL, secaoLocal,
   type Briefing, type Direcao, type Orientacao,
@@ -11,6 +11,13 @@ import {
 import { MiniSite, QuadroIdentidade } from './Identidade';
 
 type Etapa = 'conversa' | 'orientacao' | 'identidade' | 'construcao';
+type ItemConf = 'conceito' | 'cores' | 'letra' | 'estrutura';
+const CONF: { id: ItemConf; nome: string; pergunta: string }[] = [
+  { id: 'conceito', nome: 'Conceito', pergunta: 'A frase e as palavras descrevem o negócio?' },
+  { id: 'cores', nome: 'Cores e forma', pergunta: 'Cores e cantos combinam com o clima escolhido?' },
+  { id: 'letra', nome: 'Letra', pergunta: 'A tipografia tem a cara da marca?' },
+  { id: 'estrutura', nome: 'Estrutura', pergunta: 'As seções contam o que o visitante precisa saber?' },
+];
 const PASSOS: [Etapa, string][] = [['conversa', 'Conversa'], ['orientacao', 'Orientação'], ['identidade', 'Identidade'], ['construcao', 'Construção']];
 
 const tokensDe = (u?: Uso) => (u ? (u.inputTokens || 0) + (u.outputTokens || 0) : 0);
@@ -28,6 +35,12 @@ export function Onboarding({ ws, ia, onMudou, abrirEditor }: { ws: Workspace; ia
   const [erro, setErro] = useState('');
   const [gasto, setGasto] = useState(() => somaUso(ws.uso || []).tokens);
   const [mais, setMais] = useState(Boolean(ob.briefing?.publico || ob.briefing?.palavras));
+  const [recursos, setRecursos] = useState<string[]>(ob.recursos?.length ? ob.recursos : ['contato']);
+  const [maisOrient, setMaisOrient] = useState(Object.keys(ob.orientacao || {}).length > 1);
+  // ajustes locais e da IA ficam numa pilha para dar para desfazer
+  const [historico, setHistorico] = useState<Direcao[]>([]);
+  // conferência: cada item marcado diz que aquela parte segue a ideia
+  const [conferido, setConferido] = useState<Set<ItemConf>>(new Set());
   const local = !ia || ia.engine === 'local';
 
   const draft = useMemo(() => rascunho(ws, briefing, orient, ajuste), [ws, briefing, orient, ajuste]);
@@ -50,6 +63,8 @@ export function Onboarding({ ws, ia, onMudou, abrirEditor }: { ws: Workspace; ia
     setPensando(true);
     try {
       const r = await api.identidade(ws.id, { briefing, orientacao: orient, rascunho: draft, ajuste: pedido, atual: pedido ? direcao || draft : undefined });
+      if (direcao) setHistorico((h) => [...h.slice(-19), direcao]);
+      setConferido(new Set());
       setDirecao(r.direcao);
       setGasto((g) => g + tokensDe(r.usage));
       salvar({ direcao: r.direcao });
@@ -76,13 +91,13 @@ export function Onboarding({ ws, ia, onMudou, abrirEditor }: { ws: Workspace; ia
 
   const passoIdx = PASSOS.findIndex(([p]) => p === etapa);
   const passos = (
-    <div className="ob-passos">
+    <div className="ob-passos" aria-label={`Passo ${passoIdx + 1} de ${PASSOS.length}`}>
       {PASSOS.map(([p, nome], i) => (
         <span key={p} style={{ display: 'contents' }}>
           {i > 0 && <span className="sep" />}
-          <span className={i === passoIdx ? 'on' : i < passoIdx ? 'feito' : ''}>
+          <span className={i === passoIdx ? 'on' : i < passoIdx ? 'feito' : ''} title={nome} aria-current={i === passoIdx ? 'step' : undefined}>
             <i>{i < passoIdx ? <Check size={11} /> : i + 1}</i>
-            {nome}
+            {i === passoIdx ? nome : <span className="sr">{nome}</span>}
           </span>
         </span>
       ))}
@@ -128,6 +143,32 @@ export function Onboarding({ ws, ia, onMudou, abrirEditor }: { ws: Workspace; ia
               {campo('naoParecer', 'Não pode parecer', 'rede de padarias, site de franquia')}
               {campo('material', 'Material que já existe', 'Logo, fotos, textos, cardápio')}
             </>
+          )}
+          {ws.tipo === 'plataforma' && (
+            <div className="ob-grupo">
+              <span>O que a plataforma precisa fazer</span>
+              <div className="ob-chips">
+                {RECURSOS.map((r) => {
+                  const on = recursos.includes(r.id);
+                  return (
+                    <button
+                      key={r.id}
+                      className={`ob-chip ${on ? 'on' : ''}`}
+                      aria-pressed={on}
+                      onClick={() => {
+                        const n = on ? recursos.filter((x) => x !== r.id) : [...recursos, r.id];
+                        const final = n.length ? n : ['contato'];
+                        setRecursos(final);
+                        salvar({ recursos: final });
+                      }}
+                    >
+                      {r.nome} <small>{r.dica}</small>
+                    </button>
+                  );
+                })}
+              </div>
+              <small className="st-sub" style={{ margin: 0, fontSize: 12 }}>Cada item vira rotas na API e tabelas no banco deste cliente.</small>
+            </div>
           )}
           <div className="st-field">
             <span>Referências <em>(opcional, até 6 imagens)</em></span>
@@ -189,18 +230,24 @@ export function Onboarding({ ws, ia, onMudou, abrirEditor }: { ws: Workspace; ia
             <h2>Para onde vai o visual</h2>
             <p className="lead">Escolha o clima e ajuste o que quiser. A prévia muda na hora.</p>
           </div>
-          {ORIENTACOES.map((g) => (
+          {ORIENTACOES.filter((_, i) => i === 0 || maisOrient).map((g) => (
             <div key={g.key} className="ob-grupo">
               <span>{g.titulo}</span>
               <div className="ob-chips">
                 {g.opcoes.map((o) => (
-                  <button key={o.id} className={`ob-chip ${orient[g.key] === o.id ? 'on' : ''}`} onClick={() => escolher(g.key, o.id)}>
+                  <button key={o.id} className={`ob-chip ${orient[g.key] === o.id ? 'on' : ''}`} aria-pressed={orient[g.key] === o.id} onClick={() => escolher(g.key, o.id)}>
                     {o.label} {o.dica && <small>{o.dica}</small>}
                   </button>
                 ))}
               </div>
             </div>
           ))}
+          {!maisOrient && (
+            <button className="ob-mais" aria-expanded={false} onClick={() => setMaisOrient(true)}>
+              <ChevronDown size={13} style={{ verticalAlign: -2 }} /> Ajustar mais: cor, letra, fundo, cantos, ritmo e movimento
+              {orient.clima ? ' (o clima já escolheu por você)' : ''}
+            </button>
+          )}
           <div className="ob-rodape">
             <button className="st-btn ghost" onClick={() => irPara('conversa')}><ArrowLeft size={14} /> Voltar</button>
             <span className="grow" />
@@ -230,22 +277,49 @@ export function Onboarding({ ws, ia, onMudou, abrirEditor }: { ws: Workspace; ia
   // ── 3. Identidade ──
   if (etapa === 'identidade') {
     const d = direcao || draft;
-    const mudarLocal = (f: (x: Direcao) => Direcao) => {
+    const mudarLocal = (f: (x: Direcao) => Direcao, item: ItemConf) => {
       const n = f(d);
+      setHistorico((h) => [...h.slice(-19), d]);
+      setConferido((c) => {
+        const x = new Set(c);
+        x.delete(item);
+        return x;
+      });
       setDirecao(n);
       salvar({ direcao: n });
     };
+    const desfazer = () => {
+      const ant = historico[historico.length - 1];
+      if (!ant) return;
+      setHistorico((h) => h.slice(0, -1));
+      setDirecao(ant);
+      salvar({ direcao: ant });
+    };
+    const marcar = (id: ItemConf) =>
+      setConferido((c) => {
+        const x = new Set(c);
+        if (x.has(id)) x.delete(id);
+        else x.add(id);
+        return x;
+      });
+    const n = d.secoes.length;
+    const estimativa = local ? `${n} seções, zero token` : `${n} seções, ~${n * 6} mil tokens`;
+    const faltam = CONF.length - conferido.size;
     return (
       <div className="ob">
         <div className="ob-esq">
           {passos}
           <div>
             <h2>A identidade segue a ideia?</h2>
-            <p className="lead">{pensando ? 'Enquanto a IA trabalha, o quadro mostra o rascunho feito com as suas escolhas.' : 'Se estiver no caminho, aprove e a construção começa. Se não, ajuste.'}</p>
+            <p className="lead">
+              {pensando
+                ? 'Enquanto a IA trabalha, você já vê o rascunho feito com as suas escolhas.'
+                : 'Confira cada parte e marque o que segue a ideia. Com tudo marcado, a criação do site começa.'}
+            </p>
           </div>
           {pensando && <Pensando />}
           {erro && (
-            <div className="ob-status">
+            <div className="ob-status" role="alert">
               <span className="st-erro grow">{erro}</span>
               <button className="st-btn sm" onClick={() => gerar()}><RefreshCw size={13} /> Tentar de novo</button>
             </div>
@@ -253,38 +327,58 @@ export function Onboarding({ ws, ia, onMudou, abrirEditor }: { ws: Workspace; ia
           {!direcao && !pensando && !local && (
             <button className="st-btn acc" onClick={() => gerar()}><Sparkles size={14} /> Gerar com IA</button>
           )}
+
+          <fieldset className="ob-conf" disabled={pensando}>
+            <legend>Conferência</legend>
+            {CONF.map((c) => (
+              <label key={c.id} className={`ob-conf-item ${conferido.has(c.id) ? 'on' : ''}`}>
+                <input type="checkbox" checked={conferido.has(c.id)} onChange={() => marcar(c.id)} />
+                <span>
+                  <b>{c.nome}</b>
+                  <small>{c.pergunta}</small>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+
           <button
             className="st-btn pri full"
-            disabled={pensando}
+            disabled={pensando || faltam > 0}
             onClick={() => {
-              const final = direcao || draft;
-              setDirecao(final);
+              setDirecao(d);
               setEtapa('construcao');
-              salvar({ direcao: final, aprovadoEm: new Date().toISOString(), etapa: 'construcao' });
+              salvar({ direcao: d, aprovadoEm: new Date().toISOString(), etapa: 'construcao' });
             }}
           >
-            <Check size={15} /> Segue a ideia, pode construir
+            {faltam > 0 ? (
+              `Falta${faltam > 1 ? 'm' : ''} ${faltam} ${faltam > 1 ? 'itens' : 'item'} para começar`
+            ) : (
+              <>
+                <Check size={15} /> Começar a criação · {estimativa}
+              </>
+            )}
           </button>
 
           <div className="ob-grupo">
             <span>Ajustes na hora (sem IA)</span>
             <div className="ob-chips">
-              <button className="ob-chip" disabled={pensando} onClick={() => mudarLocal((x) => outraCor(x))}><Shuffle size={12} /> Outra cor</button>
-              <button className="ob-chip" disabled={pensando} onClick={() => mudarLocal(outraFonte)}><Type size={12} /> Outra fonte</button>
+              <button className="ob-chip" disabled={pensando} onClick={() => mudarLocal((x) => outraCor(x), 'cores')}><Shuffle size={12} /> Outra cor</button>
+              <button className="ob-chip" disabled={pensando} onClick={() => mudarLocal(outraFonte, 'letra')}><Type size={12} /> Outra fonte</button>
               <button
                 className="ob-chip"
                 disabled={pensando}
-                onClick={() => mudarLocal((x) => ({ ...x, cores: coresPara(x.cores.destaque, x.cores.apoio, x.cores.estrategia, !fundoEscuro(x)) }))}
+                onClick={() => mudarLocal((x) => ({ ...x, cores: coresPara(x.cores.destaque, x.cores.apoio, x.cores.estrategia, !fundoEscuro(x)) }), 'cores')}
               >
                 <Contrast size={12} /> {fundoEscuro(d) ? 'Fundo claro' : 'Fundo escuro'}
               </button>
               <button
                 className="ob-chip"
                 disabled={pensando}
-                onClick={() => mudarLocal((x) => ({ ...x, forma: { ...x.forma, raio: x.forma.raio === 0 ? 8 : x.forma.raio < 20 ? 24 : 0 } }))}
+                onClick={() => mudarLocal((x) => ({ ...x, forma: { ...x.forma, raio: x.forma.raio === 0 ? 8 : x.forma.raio < 20 ? 24 : 0 } }), 'cores')}
               >
                 <Square size={12} /> Cantos
               </button>
+              <button className="ob-chip" disabled={pensando || !historico.length} onClick={desfazer}><Undo2 size={12} /> Desfazer</button>
             </div>
             <small className="st-sub" style={{ margin: 0, fontSize: 12 }}>A estrutura dá para mexer direto no quadro: trocar tipo, renomear, subir, descer ou tirar.</small>
           </div>
@@ -298,7 +392,8 @@ export function Onboarding({ ws, ia, onMudou, abrirEditor }: { ws: Workspace; ia
           {custo(local ? 'Modo sem IA' : 'Cada ajuste com IA é uma chamada curta')}
         </div>
         <div className="ob-dir">
-          <QuadroIdentidade d={d} rascunho={pensando && !direcao} onSecoes={pensando ? undefined : (secoes) => mudarLocal((x) => ({ ...x, secoes }))} />
+          <MiniSite d={d} subtitulo={subtitulo} rotulo={pensando && !direcao ? 'Rascunho aplicado' : 'Identidade aplicada'} />
+          <QuadroIdentidade d={d} rascunho={pensando && !direcao} onSecoes={pensando ? undefined : (secoes) => mudarLocal((x) => ({ ...x, secoes }), 'estrutura')} />
         </div>
       </div>
     );
@@ -334,7 +429,7 @@ function Pensando() {
   const p = 1 - Math.exp(-t / 22);
   return (
     <div style={{ display: 'grid', gap: 8 }}>
-      <div className="ob-status">
+      <div className="ob-status" role="status" aria-live="polite">
         <span className="ob-spin" />
         <span className="grow"><b>{frase}</b>…</span>
         <span>{t}s</span>
@@ -393,6 +488,8 @@ function Construcao({ ws, d, local, descricao, passos, gastoInicial, voltar, con
   const secsRef = useRef(secs);
   secsRef.current = secs;
   const iniciou = useRef(false);
+  const chave = useMemo(() => chaveDe(d), [d]);
+  const [retomadas, setRetomadas] = useState(0);
 
   const pagina = useMemo(() => montarPagina(d, secs.map((s) => s.html), descricao), [d, secs, descricao]);
 
@@ -412,7 +509,7 @@ function Construcao({ ws, d, local, descricao, passos, gastoInicial, voltar, con
     if (parar.current) return;
     marcar(i, { estado: 'gerando' });
     try {
-      const r = await api.secao(ws.id, d, i);
+      const r = await api.secao(ws.id, d, i, chave);
       if (parar.current) return marcar(i, { estado: 'rascunho' });
       marcar(i, { html: r.html, estado: 'ia' });
       setGasto((g) => g + tokensDe(r.usage));
@@ -442,8 +539,22 @@ function Construcao({ ws, d, local, descricao, passos, gastoInicial, voltar, con
   useEffect(() => {
     if (iniciou.current) return;
     iniciou.current = true;
-    if (local) publicar();
-    else construir();
+    (async () => {
+      // seções que a IA já escreveu para esta mesma identidade voltam do workspace e não são pedidas de novo
+      let salvas: Record<string, string> = {};
+      try {
+        const w = await api.get(ws.id);
+        if (w.onboarding.secoesIa?.chave === chave) salvas = w.onboarding.secoesIa.html || {};
+      } catch {
+        /* segue sem as salvas */
+      }
+      const ini = d.secoes.map((s) => (salvas[s.id] ? { html: salvas[s.id], estado: 'ia' as EstadoSecao } : { html: secaoLocal(d, s, ws.id), estado: 'rascunho' as EstadoSecao }));
+      secsRef.current = ini;
+      setSecs(ini);
+      setRetomadas(ini.filter((x) => x.estado === 'ia').length);
+      if (local) publicar();
+      else construir();
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -465,13 +576,14 @@ function Construcao({ ws, d, local, descricao, passos, gastoInicial, voltar, con
         {!local && !fim && (
           <div className="ob-barra"><i style={{ width: `${Math.round((prontas / Math.max(1, secs.length)) * 100)}%` }} /></div>
         )}
-        <div className="ob-secs">
+        {retomadas > 0 && <div className="ob-status">{retomadas} {retomadas === 1 ? 'seção já pronta foi mantida' : 'seções já prontas foram mantidas'}, sem gastar de novo.</div>}
+        <div className="ob-secs" aria-live="polite">
           {d.secoes.map((s, i) => (
             <div key={s.id} className={`ob-sec ${secs[i]?.estado}`}>
               {secs[i]?.estado === 'gerando' ? <span className="ob-spin" /> : secs[i]?.estado === 'ia' ? <Check size={14} className="ok" /> : secs[i]?.estado === 'falhou' ? <X size={14} className="falhou" /> : <Square size={12} />}
               <span className="grow">{s.titulo || SECAO_LABEL[s.tipo]}</span>
               <small>
-                {secs[i]?.estado === 'gerando' ? 'escrevendo' : secs[i]?.estado === 'ia' ? 'IA' : secs[i]?.estado === 'falhou' ? 'ficou o rascunho' : 'biblioteca'}
+                {secs[i]?.estado === 'gerando' ? 'escrevendo' : secs[i]?.estado === 'ia' ? 'pronta pela IA' : secs[i]?.estado === 'falhou' ? 'ficou a da biblioteca' : 'da biblioteca'}
               </small>
             </div>
           ))}

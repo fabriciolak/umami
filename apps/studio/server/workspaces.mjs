@@ -36,40 +36,117 @@ p{color:var(--cor-apoio)}
 </html>
 `;
 
-const API_TEMPLATE = `// Back-end do workspace: Cloudflare Worker com banco D1 próprio.
-// Rotas começam em /api. O front chama fetch('/api/contato', { method: 'POST', body }).
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    if (url.pathname === '/api/saude') return json({ ok: true });
-
-    if (url.pathname === '/api/contato' && request.method === 'POST') {
-      const data = await request.json().catch(() => null);
-      const nome = String(data?.nome || '').trim().slice(0, 120);
-      const contato = String(data?.contato || '').trim().slice(0, 160);
-      const mensagem = String(data?.mensagem || '').trim().slice(0, 4000);
+// ── Back-end por recursos ──
+// Cada recurso traz as rotas do Worker e as tabelas do D1. O onboarding da plataforma escolhe quais entram.
+export const RECURSOS_BACK = {
+  contato: {
+    nome: 'Formulário de contato',
+    rotas: ['POST /api/contato {nome, contato, mensagem}'],
+    codigo: `    if (url.pathname === '/api/contato' && request.method === 'POST') {
+      const data = await corpo(request);
+      const nome = texto(data.nome, 120);
+      const contato = texto(data.contato, 160);
       if (!nome || !contato) return json({ erro: 'Preencha nome e contato.' }, 400);
-      await env.DB.prepare('INSERT INTO contatos (nome, contato, mensagem) VALUES (?, ?, ?)').bind(nome, contato, mensagem).run();
+      await env.DB.prepare('INSERT INTO contatos (nome, contato, mensagem) VALUES (?, ?, ?)').bind(nome, contato, texto(data.mensagem, 4000)).run();
       return json({ ok: true });
-    }
-
-    return json({ erro: 'Rota não encontrada.' }, 404);
-  },
-};
-
-function json(body, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
-}
-`;
-
-const SCHEMA_TEMPLATE = `-- Banco do workspace (D1 / SQLite). Rode com: wrangler d1 execute <banco> --file db/schema.sql
-CREATE TABLE IF NOT EXISTS contatos (
+    }`,
+    sql: `CREATE TABLE IF NOT EXISTS contatos (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   nome TEXT NOT NULL,
   contato TEXT NOT NULL,
   mensagem TEXT,
   criado_em TEXT NOT NULL DEFAULT (datetime('now'))
+);`,
+  },
+  agendamento: {
+    nome: 'Agendamento',
+    rotas: ['GET /api/horarios?data=AAAA-MM-DD (horários ocupados)', 'POST /api/agendamentos {nome, contato, data, horario, observacao}'],
+    codigo: `    if (url.pathname === '/api/horarios' && request.method === 'GET') {
+      const data = texto(url.searchParams.get('data'), 10);
+      const { results } = await env.DB.prepare("SELECT horario FROM agendamentos WHERE data = ? AND status != 'cancelado'").bind(data).all();
+      return json({ data, ocupados: results.map((r) => r.horario) });
+    }
+    if (url.pathname === '/api/agendamentos' && request.method === 'POST') {
+      const d = await corpo(request);
+      const nome = texto(d.nome, 120), contato = texto(d.contato, 160), data = texto(d.data, 10), horario = texto(d.horario, 5);
+      if (!nome || !contato || !/^\\d{4}-\\d{2}-\\d{2}$/.test(data) || !/^\\d{2}:\\d{2}$/.test(horario)) return json({ erro: 'Preencha nome, contato, data e horário.' }, 400);
+      const ocupado = await env.DB.prepare("SELECT 1 FROM agendamentos WHERE data = ? AND horario = ? AND status != 'cancelado'").bind(data, horario).first();
+      if (ocupado) return json({ erro: 'Esse horário acabou de ser ocupado.' }, 409);
+      await env.DB.prepare('INSERT INTO agendamentos (nome, contato, data, horario, observacao) VALUES (?, ?, ?, ?, ?)').bind(nome, contato, data, horario, texto(d.observacao, 1000)).run();
+      return json({ ok: true });
+    }`,
+    sql: `CREATE TABLE IF NOT EXISTS agendamentos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome TEXT NOT NULL,
+  contato TEXT NOT NULL,
+  data TEXT NOT NULL,
+  horario TEXT NOT NULL,
+  observacao TEXT,
+  status TEXT NOT NULL DEFAULT 'pendente',
+  criado_em TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE INDEX IF NOT EXISTS agendamentos_dia ON agendamentos (data, horario);`,
+  },
+  novidades: {
+    nome: 'Lista de novidades',
+    rotas: ['POST /api/novidades {email}'],
+    codigo: `    if (url.pathname === '/api/novidades' && request.method === 'POST') {
+      const email = texto((await corpo(request)).email, 200).toLowerCase();
+      if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) return json({ erro: 'E-mail inválido.' }, 400);
+      await env.DB.prepare('INSERT OR IGNORE INTO novidades (email) VALUES (?)').bind(email).run();
+      return json({ ok: true });
+    }`,
+    sql: `CREATE TABLE IF NOT EXISTS novidades (
+  email TEXT PRIMARY KEY,
+  criado_em TEXT NOT NULL DEFAULT (datetime('now'))
+);`,
+  },
+  catalogo: {
+    nome: 'Catálogo',
+    rotas: ['GET /api/itens (itens ativos)'],
+    codigo: `    if (url.pathname === '/api/itens' && request.method === 'GET') {
+      const { results } = await env.DB.prepare('SELECT id, nome, descricao, preco, imagem FROM itens WHERE ativo = 1 ORDER BY ordem, id').all();
+      return json({ itens: results });
+    }`,
+    sql: `CREATE TABLE IF NOT EXISTS itens (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome TEXT NOT NULL,
+  descricao TEXT,
+  preco_centavos INTEGER,
+  preco TEXT,
+  imagem TEXT,
+  ordem INTEGER NOT NULL DEFAULT 0,
+  ativo INTEGER NOT NULL DEFAULT 1
+);`,
+  },
+};
+export const recursosValidos = (lista) => {
+  const r = (Array.isArray(lista) ? lista : []).filter((x) => RECURSOS_BACK[x]);
+  return r.length ? [...new Set(r)] : ['contato'];
+};
+
+const apiDe = (recursos) => `// Back-end do workspace: Cloudflare Worker com banco D1 próprio.
+// Recursos: ${recursos.map((r) => RECURSOS_BACK[r].nome).join(', ')}.
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/saude') return json({ ok: true });
+
+${recursos.map((r) => RECURSOS_BACK[r].codigo).join('\n\n')}
+
+    return json({ erro: 'Rota não encontrada.' }, 404);
+  },
+};
+
+const corpo = (request) => request.json().catch(() => ({}));
+const texto = (v, max) => String(v ?? '').trim().slice(0, max);
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
+}
+`;
+
+const schemaDe = (recursos) => `-- Banco do workspace (D1 / SQLite). Rode com: wrangler d1 execute <banco> --file db/schema.sql
+${recursos.map((r) => `\n-- ${RECURSOS_BACK[r].nome}\n${RECURSOS_BACK[r].sql}`).join('\n')}
 `;
 
 const WRANGLER_TEMPLATE = (id) => `# Configuração do Worker deste workspace.
@@ -86,14 +163,26 @@ database_name = "site-${id}"
 database_id = "preencher-ao-provisionar"
 `;
 
-const BACK_README = `# Back-end
+const backReadme = (recursos) => `# Back-end
 
 - \`api/index.js\`: rotas da API (Cloudflare Worker).
 - \`db/schema.sql\`: tabelas do banco D1 deste workspace.
 - \`wrangler.toml\`: nome do Worker e ligação com o banco.
 
 Cada workspace tem o próprio Worker e o próprio banco. Nada aqui é compartilhado com outro cliente.
+
+## Rotas
+
+${recursos.flatMap((r) => RECURSOS_BACK[r].rotas.map((x) => `- ${x}`)).join('\n')}
 `;
+
+function escreverBackend(dir, recursos) {
+  fs.mkdirSync(path.join(dir, 'api'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'db'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'api', 'index.js'), apiDe(recursos), 'utf8');
+  fs.writeFileSync(path.join(dir, 'db', 'schema.sql'), schemaDe(recursos), 'utf8');
+  fs.writeFileSync(path.join(dir, 'BACKEND.md'), backReadme(recursos), 'utf8');
+}
 
 export function createWorkspaces(rootDir) {
   fs.mkdirSync(rootDir, { recursive: true });
@@ -141,10 +230,8 @@ export function createWorkspaces(rootDir) {
       if (tipo === 'plataforma') {
         fs.mkdirSync(path.join(dir, 'api'), { recursive: true });
         fs.mkdirSync(path.join(dir, 'db'), { recursive: true });
-        fs.writeFileSync(path.join(dir, 'api', 'index.js'), API_TEMPLATE, 'utf8');
-        fs.writeFileSync(path.join(dir, 'db', 'schema.sql'), SCHEMA_TEMPLATE, 'utf8');
         fs.writeFileSync(path.join(dir, 'wrangler.toml'), WRANGLER_TEMPLATE(id), 'utf8');
-        fs.writeFileSync(path.join(dir, 'BACKEND.md'), BACK_README, 'utf8');
+        escreverBackend(dir, ['contato']);
       }
       const now = new Date().toISOString();
       return write({
@@ -154,7 +241,7 @@ export function createWorkspaces(rootDir) {
         cliente: String(cliente || '').trim().slice(0, 80),
         status: 'onboarding',
         criadoEm: now,
-        onboarding: { etapa: 'conversa', briefing: {}, orientacao: {}, referencias: [], direcao: null, aprovadoEm: null },
+        onboarding: { etapa: 'conversa', briefing: {}, orientacao: {}, referencias: [], recursos: tipo === 'plataforma' ? ['contato'] : [], direcao: null, aprovadoEm: null },
         config: { dominio: '' },
         uso: [],
       });
@@ -163,7 +250,14 @@ export function createWorkspaces(rootDir) {
       const ws = read(id);
       if (!ws) throw new Error('Workspace não encontrado.');
       for (const k of ['nome', 'cliente', 'status']) if (patch[k] !== undefined) ws[k] = String(patch[k]).slice(0, 80);
-      if (patch.onboarding) ws.onboarding = { ...ws.onboarding, ...patch.onboarding };
+      if (patch.onboarding) {
+        ws.onboarding = { ...ws.onboarding, ...patch.onboarding };
+        // enquanto o onboarding não terminou, o back-end acompanha os recursos escolhidos
+        if (patch.onboarding.recursos && ws.tipo === 'plataforma' && ws.status === 'onboarding') {
+          ws.onboarding.recursos = recursosValidos(patch.onboarding.recursos);
+          escreverBackend(dirOf(id), ws.onboarding.recursos);
+        }
+      }
       if (patch.config) ws.config = { ...ws.config, ...patch.config };
       return write(ws);
     },
